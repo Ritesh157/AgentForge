@@ -1,0 +1,42 @@
+# ============================================================
+# AgentForge — Enterprise AI Agent Builder
+# Python 3.11 compatible
+# ============================================================
+
+# --- Core Framework ---
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.6
+pydantic-settings==2.7.1
+
+# --- Database (PostgreSQL via SQLAlchemy) ---
+sqlalchemy==2.0.37
+alembic==1.14.1
+psycopg2-binary==2.9.10
+
+# --- Authentication ---
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+python-multipart==0.0.20
+
+# --- AI / Agent Orchestration ---
+openai==1.66.3
+langchain==0.3.14
+langchain-openai==0.3.4
+langchain-community==0.3.14
+crewai==0.86.0
+
+# --- Frontend ---
+streamlit==1.42.2
+
+# --- Configuration & Utilities ---
+python-dotenv==1.0.1
+pyyaml==6.0.2
+httpx==0.28.1
+requests==2.32.3
+
+# --- Testing ---
+pytest==8.3.4
+pytest-asyncio==0.25.0
+pytest-cov==6.0.0
+pytest-mock==3.14.1
