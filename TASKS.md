@@ -13,7 +13,7 @@
 | P1-1 · Repo structure, Python packaging, `.env` / secrets setup | `feature/project-scaffold` | Done ✅ |
 | P1-2 · PostgreSQL setup, SQLAlchemy base, Alembic init | `feature/database-setup` | Done ✅ |
 | P1-3 · Core data models — User, Agent, AgentConfig, AgentLog, AuditLog, AgentTemplate | `feature/data-models` | Done ✅ |
-| P1-4 · Settings management, JSON structured logging, global error-handling middleware | `feature/core-config-logging` | Pending ❌ |
+| P1-4 · Settings management, JSON structured logging, global error-handling middleware | `feature/core-config-logging` | Done ✅ |
 | P1-5 · Docker base images and docker-compose for local dev | `feature/docker-local` | Pending ❌ |
 
 ---

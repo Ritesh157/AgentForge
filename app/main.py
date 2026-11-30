@@ -14,13 +14,16 @@ from sqlalchemy.exc import OperationalError
 
 from .config import settings
 from .database import engine, Base
+from .logging_config import setup_logging
+from .middleware import setup_middleware
 
-logger = logging.getLogger("agentforge")
+logger = logging.getLogger("agentforge.main")
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Create tables on startup (dev only); production uses Alembic migrations."""
+    setup_logging()
     if settings.APP_ENV == "development":
         try:
             Base.metadata.create_all(bind=engine)
@@ -39,6 +42,8 @@ app = FastAPI(
     version="0.1.0",
     lifespan=lifespan,
 )
+
+setup_middleware(app)
 
 
 @app.get("/health")
