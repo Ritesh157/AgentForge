@@ -1,0 +1,54 @@
+# AgentForge — Local Development
+#
+# Usage:
+#   docker-compose up -d          # start all services
+#   docker-compose up -d postgres # start DB only (run API/UI locally)
+#   docker-compose down           # stop all services
+#
+
+services:
+  # ---- PostgreSQL ----
+  postgres:
+    image: postgres:16-alpine
+    container_name: agentforge-db
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: agentforge
+      POSTGRES_PASSWORD: agentforge_dev
+      POSTGRES_DB: agentforge
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  # ---- FastAPI Backend ----
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: agentforge-api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    depends_on:
+      - postgres
+    environment:
+      DATABASE_URL: postgresql+psycopg2://agentforge:agentforge_dev@postgres:5432/agentforge
+
+  # ---- Streamlit UI ----
+  ui:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: agentforge-ui
+    restart: unless-stopped
+    ports:
+      - "8501:8501"
+    depends_on:
+      - api
+    command: streamlit run ui/app.py --server.port 8501 --server.headless true
+
+volumes:
+  pgdata:

@@ -12,7 +12,7 @@
    "kind": "test",
    "last": "2026-12-01",
    "last_code": 0,
-   "ok": 2
+   "ok": 3
   },
   "python -m pytest 2>&1": {
    "fail": 3,
