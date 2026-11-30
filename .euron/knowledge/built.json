@@ -1,0 +1,130 @@
+{
+ ".env.example": {
+  "exists": true,
+  "first": "2026-11-30 22:11",
+  "last": "2026-11-30 22:11",
+  "tasks": [
+   "You have access to all the files in my project root directory. I am following th"
+  ]
+ },
+ ".gitignore": {
+  "exists": true,
+  "first": "2026-11-30 22:11",
+  "last": "2026-11-30 23:03",
+  "tasks": [
+   "You have access to all the files in my project root directory. I am following th"
+  ]
+ },
+ "PLAN.md": {
+  "exists": true,
+  "first": "2026-11-28 07:55",
+  "last": "2026-11-28 07:55",
+  "tasks": [
+   "with the help of plan above, create PLAN.md file"
+  ]
+ },
+ "TASKS.md": {
+  "exists": true,
+  "first": "2026-11-30 22:11",
+  "last": "2026-11-30 23:03",
+  "tasks": [
+   "You have access to all the files in my project root directory. I am following th"
+  ]
+ },
+ "alembic.ini": {
+  "exists": true,
+  "first": "2026-11-30 23:03",
+  "last": "2026-11-30 23:03",
+  "tasks": [
+   "You have access to all the files in my project root directory. I am following th"
+  ]
+ },
+ "alembic/env.py": {
+  "exists": true,
+  "first": "2026-11-30 23:03",
+  "last": "2026-11-30 23:03",
+  "tasks": [
+   "You have access to all the files in my project root directory. I am following th"
+  ]
+ },
+ "app/__init__.py": {
+  "exists": true,
+  "first": "2026-11-30 22:11",
+  "last": "2026-11-30 22:11",
+  "tasks": [
+   "You have access to all the files in my project root directory. I am following th"
+  ]
+ },
+ "app/config.py": {
+  "exists": true,
+  "first": "2026-11-30 23:03",
+  "last": "2026-11-30 23:03",
+  "tasks": [
+   "You have access to all the files in my project root directory. I am following th"
+  ]
+ },
+ "app/database.py": {
+  "exists": true,
+  "first": "2026-11-30 23:03",
+  "last": "2026-11-30 23:03",
+  "tasks": [
+   "You have access to all the files in my project root directory. I am following th"
+  ]
+ },
+ "app/main.py": {
+  "exists": true,
+  "first": "2026-11-30 22:11",
+  "last": "2026-11-30 23:03",
+  "tasks": [
+   "You have access to all the files in my project root directory. I am following th"
+  ]
+ },
+ "requirements.txt": {
+  "exists": true,
+  "first": "2026-11-28 08:07",
+  "last": "2026-11-28 08:07",
+  "tasks": [
+   "You have access to all the files in my project root directory. create requiremen"
+  ]
+ },
+ "tests/__init__.py": {
+  "exists": true,
+  "first": "2026-11-30 22:11",
+  "last": "2026-11-30 22:11",
+  "tasks": [
+   "You have access to all the files in my project root directory. I am following th"
+  ]
+ },
+ "tests/conftest.py": {
+  "exists": true,
+  "first": "2026-11-30 23:03",
+  "last": "2026-11-30 23:03",
+  "tasks": [
+   "You have access to all the files in my project root directory. I am following th"
+  ]
+ },
+ "tests/test_app.py": {
+  "exists": true,
+  "first": "2026-11-30 23:03",
+  "last": "2026-11-30 23:03",
+  "tasks": [
+   "You have access to all the files in my project root directory. I am following th"
+  ]
+ },
+ "ui/__init__.py": {
+  "exists": true,
+  "first": "2026-11-30 22:11",
+  "last": "2026-11-30 22:11",
+  "tasks": [
+   "You have access to all the files in my project root directory. I am following th"
+  ]
+ },
+ "ui/app.py": {
+  "exists": true,
+  "first": "2026-11-30 22:11",
+  "last": "2026-11-30 22:11",
+  "tasks": [
+   "You have access to all the files in my project root directory. I am following th"
+  ]
+ }
+}

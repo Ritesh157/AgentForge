@@ -5,14 +5,31 @@ Run with:
     uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 """
 
+import logging
+
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+from sqlalchemy.exc import OperationalError
+
+from .config import settings
+from .database import engine, Base
+
+logger = logging.getLogger("agentforge")
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Application startup and shutdown events."""
+    """Create tables on startup (dev only); production uses Alembic migrations."""
+    if settings.APP_ENV == "development":
+        try:
+            Base.metadata.create_all(bind=engine)
+            logger.info("Database tables ready (development mode)")
+        except OperationalError as exc:
+            logger.warning(
+                "Database not reachable — start PostgreSQL or set "
+                "DATABASE_URL in .env. %s", exc
+            )
     yield
 
 
