@@ -6,6 +6,13 @@
    "last": "2026-11-30",
    "last_code": 0,
    "ok": 1
+  },
+  "python -m pytest 2>&1": {
+   "fail": 3,
+   "kind": "test",
+   "last": "2026-11-30",
+   "last_code": 0,
+   "ok": 1
   }
  }
 }
