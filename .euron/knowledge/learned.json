@@ -7,6 +7,13 @@
    "last_code": 0,
    "ok": 1
   },
+  "python -m pytest -v 2>&1": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-01",
+   "last_code": 0,
+   "ok": 2
+  },
   "python -m pytest 2>&1": {
    "fail": 3,
    "kind": "test",
