@@ -22,6 +22,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from app.database import Base
 from app.config import settings
+# Import all models so Alembic autogenerate can discover table definitions
+from app.models import *  # noqa: F401,F403
 
 target_metadata = Base.metadata
 
