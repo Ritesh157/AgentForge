@@ -22,8 +22,8 @@
    12701
   ],
   "TASKS.md": [
-   1796158951.781,
-   9212
+   1796163696.08,
+   9209
   ],
   "alembic.ini": [
    1796060729.836,
@@ -54,8 +54,8 @@
    1676
   ],
   "app/main.py": [
-   1796157577.439,
-   1473
+   1796163627.901,
+   1627
   ],
   "app/middleware.py": [
    1796064030.605,
@@ -97,13 +97,17 @@
    1796157106.592,
    2842
   ],
+  "app/routers/users.py": [
+   1796163592.351,
+   3275
+  ],
   "app/schemas/__init__.py": [
    1796157079.036,
    252
   ],
   "app/schemas/auth.py": [
-   1796157223.213,
-   1144
+   1796163563.295,
+   1577
   ],
   "docker-compose.yml": [
    1796066884.818,
@@ -148,6 +152,10 @@
   "tests/test_auth_manager.py": [
    1796156041.324,
    8199
+  ],
+  "tests/test_profile.py": [
+   1796163425.475,
+   9324
   ],
   "tests/test_rbac.py": [
    1796158851.709,
@@ -212,7 +220,7 @@
    "title": "Hard-coded password or secret"
   }
  },
- "last_scan": 1796159064.9803884,
+ "last_scan": 1796163737.5999563,
  "log": [
   {
    "at": "2026-11-28 07:14",
@@ -353,6 +361,14 @@
   {
    "at": "2026-12-02 02:34",
    "files": 3,
+   "new": 0,
+   "open": "4 open (4 medium)",
+   "resolved": 0,
+   "what": "after task: You have access to all the files in my project root director"
+  },
+  {
+   "at": "2026-12-02 03:52",
+   "files": 5,
    "new": 0,
    "open": "4 open (4 medium)",
    "resolved": 0,
