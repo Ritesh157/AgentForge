@@ -171,6 +171,48 @@ class AuthManager:
             )
         return user
 
+    def require_role(
+        self, db: Session, role: str, token: str = Depends(oauth2_scheme)
+    ) -> "User":
+        """FastAPI dependency: return the current user only if they have the required role.
+
+        Raises HTTPException(401) on invalid/missing token,
+        HTTPException(403) on insufficient role.
+        """
+        from .models.user import User  # noqa: F401
+
+        payload = self.decode_token(token)
+        user_id: str = payload["sub"]
+        user = db.query(User).filter(User.id == user_id).first()
+        if user is None:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="User not found",
+                headers={"WWW-Authenticate": "Bearer"},
+            )
+        if not user.is_active:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Inactive account",
+                headers={"WWW-Authenticate": "Bearer"},
+            )
+        if not user.has_role(role):
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail=f"Role '{role}' is required to access this resource",
+            )
+        return user
+
+    def require_admin(
+        self, db: Session, token: str = Depends(oauth2_scheme)
+    ) -> "User":
+        """FastAPI dependency: return the current user only if they have admin role.
+
+        Raises HTTPException(401) on invalid/missing token,
+        HTTPException(403) on insufficient role.
+        """
+        return self.require_role(db, "admin", token)
+
     # ------------------------------------------------------------------
     # OAuth2 password flow (used by POST /auth/login)
     # ------------------------------------------------------------------

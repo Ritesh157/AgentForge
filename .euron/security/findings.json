@@ -22,8 +22,8 @@
    12701
   ],
   "TASKS.md": [
-   1796158184.085,
-   9215
+   1796158951.781,
+   9212
   ],
   "alembic.ini": [
    1796060729.836,
@@ -38,8 +38,8 @@
    42
   ],
   "app/auth_manager.py": [
-   1796155990.917,
-   7473
+   1796158798.295,
+   9318
   ],
   "app/config.py": [
    1796060729.837,
@@ -149,6 +149,10 @@
    1796156041.324,
    8199
   ],
+  "tests/test_rbac.py": [
+   1796158851.709,
+   6215
+  ],
   "ui/__init__.py": [
    1796057859.667,
    87
@@ -208,7 +212,7 @@
    "title": "Hard-coded password or secret"
   }
  },
- "last_scan": 1796158188.494329,
+ "last_scan": 1796159064.9803884,
  "log": [
   {
    "at": "2026-11-28 07:14",
@@ -345,6 +349,14 @@
    "open": "4 open (4 medium)",
    "resolved": 0,
    "what": "after task: read @TASKS.md and Marked P2-2 done \u2705 <attached-file path=\"T"
+  },
+  {
+   "at": "2026-12-02 02:34",
+   "files": 3,
+   "new": 0,
+   "open": "4 open (4 medium)",
+   "resolved": 0,
+   "what": "after task: You have access to all the files in my project root director"
   }
  ]
 }
