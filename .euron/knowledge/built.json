@@ -10,7 +10,7 @@
  ".gitignore": {
   "exists": true,
   "first": "2026-11-30 22:11",
-  "last": "2026-12-01 00:51",
+  "last": "2026-12-02 01:46",
   "tasks": [
    "You have access to all the files in my project root directory. I am following th"
   ]
@@ -21,6 +21,14 @@
   "last": "2026-12-01 00:51",
   "tasks": [
    "You have access to all the files in my project root directory. I am following th"
+  ]
+ },
+ "EURON.md": {
+  "exists": true,
+  "first": "2026-12-01 01:04",
+  "last": "2026-12-01 01:04",
+  "tasks": [
+   "Write (or improve) EURON.md at the project root: the memory file Euron Code read"
   ]
  },
  "PLAN.md": {
@@ -34,7 +42,7 @@
  "TASKS.md": {
   "exists": true,
   "first": "2026-11-30 22:11",
-  "last": "2026-12-01 00:51",
+  "last": "2026-12-02 01:46",
   "tasks": [
    "You have access to all the files in my project root directory. I am following th"
   ]
@@ -59,6 +67,14 @@
   "exists": true,
   "first": "2026-11-30 22:11",
   "last": "2026-11-30 22:11",
+  "tasks": [
+   "You have access to all the files in my project root directory. I am following th"
+  ]
+ },
+ "app/auth_manager.py": {
+  "exists": true,
+  "first": "2026-12-02 01:46",
+  "last": "2026-12-02 01:46",
   "tasks": [
    "You have access to all the files in my project root directory. I am following th"
   ]
@@ -90,7 +106,7 @@
  "app/main.py": {
   "exists": true,
   "first": "2026-11-30 22:11",
-  "last": "2026-12-01 00:04",
+  "last": "2026-12-02 01:46",
   "tasks": [
    "You have access to all the files in my project root directory. I am following th"
   ]
@@ -167,6 +183,38 @@
    "You have access to all the files in my project root directory. I am following th"
   ]
  },
+ "internal/Infra_design_evolution/Phase1_Infra_design_evolution.md": {
+  "exists": true,
+  "first": "2026-12-01 01:19",
+  "last": "2026-12-01 01:19",
+  "tasks": [
+   "there is no Phase1_Infra_design_evolution.md file in @internal/ <attached-file p"
+  ]
+ },
+ "internal/QnA/Phase1_Interview_QnA.md": {
+  "exists": true,
+  "first": "2026-12-01 01:23",
+  "last": "2026-12-01 01:23",
+  "tasks": [
+   "In Phase 1, We have created many code components. Create the @internal/QnA/Phase"
+  ]
+ },
+ "internal/design_evolution/Phase1_Project_System_Design_Evolution.md": {
+  "exists": true,
+  "first": "2026-12-01 01:12",
+  "last": "2026-12-01 01:12",
+  "tasks": [
+   "In Phase 1, We have created many code components. Create @internal/design_evolut"
+  ]
+ },
+ "internal/explain_codebase/phase1_explained.md": {
+  "exists": true,
+  "first": "2026-12-01 01:09",
+  "last": "2026-12-01 01:09",
+  "tasks": [
+   "In Phase 1, We have created many code components. I want to explain this to the "
+  ]
+ },
  "requirements.txt": {
   "exists": true,
   "first": "2026-11-28 08:07",
@@ -195,6 +243,14 @@
   "exists": true,
   "first": "2026-11-30 23:03",
   "last": "2026-11-30 23:03",
+  "tasks": [
+   "You have access to all the files in my project root directory. I am following th"
+  ]
+ },
+ "tests/test_auth_manager.py": {
+  "exists": true,
+  "first": "2026-12-02 01:46",
+  "last": "2026-12-02 01:46",
   "tasks": [
    "You have access to all the files in my project root directory. I am following th"
   ]
