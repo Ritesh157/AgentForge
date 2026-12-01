@@ -4,8 +4,7 @@ AgentForge — User Model
 Tracks registered users with role-based access control.
 """
 
-from sqlalchemy import String, Column, Boolean, DateTime
-from sqlalchemy.dialects.postgresql import ARRAY
+from sqlalchemy import String, Column, Boolean, DateTime, JSON
 from sqlalchemy.orm import relationship
 from datetime import datetime, timezone
 
@@ -21,7 +20,7 @@ class User(Base):
     username = Column(String(50), unique=True, nullable=False, index=True)
     email = Column(String(255), unique=True, nullable=False, index=True)
     password_hash = Column(String, nullable=False)
-    roles = Column(ARRAY(String), nullable=False, server_default="{}", comment="e.g. {'admin', 'user'}")
+    roles = Column(JSON, nullable=False, default=list, comment="e.g. ['admin', 'user']")
     is_active = Column(Boolean, nullable=False, default=True)
     created_at = Column(DateTime(timezone=True), nullable=False, default=lambda: datetime.now(timezone.utc))
 

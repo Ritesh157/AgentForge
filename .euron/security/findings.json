@@ -22,8 +22,8 @@
    12701
   ],
   "TASKS.md": [
-   1796156151.022,
-   9218
+   1796158184.085,
+   9215
   ],
   "alembic.ini": [
    1796060729.836,
@@ -54,7 +54,7 @@
    1676
   ],
   "app/main.py": [
-   1796156074.891,
+   1796157577.439,
    1473
   ],
   "app/middleware.py": [
@@ -70,24 +70,40 @@
    1222
   ],
   "app/models/agent_config.py": [
-   1796062200.492,
-   993
+   1796157680.519,
+   946
   ],
   "app/models/agent_log.py": [
    1796062200.492,
    982
   ],
   "app/models/agent_template.py": [
-   1796062200.492,
-   1118
+   1796157720.72,
+   1073
   ],
   "app/models/audit_log.py": [
    1796062200.492,
    916
   ],
   "app/models/user.py": [
-   1796062200.495,
-   1221
+   1796157627.926,
+   1161
+  ],
+  "app/routers/__init__.py": [
+   1796157128.52,
+   109
+  ],
+  "app/routers/auth.py": [
+   1796157106.592,
+   2842
+  ],
+  "app/schemas/__init__.py": [
+   1796157079.036,
+   252
+  ],
+  "app/schemas/auth.py": [
+   1796157223.213,
+   1144
   ],
   "docker-compose.yml": [
    1796066884.818,
@@ -125,6 +141,10 @@
    1796060729.837,
    655
   ],
+  "tests/test_auth_endpoints.py": [
+   1796157466.483,
+   9875
+  ],
   "tests/test_auth_manager.py": [
    1796156041.324,
    8199
@@ -138,8 +158,57 @@
    293
   ]
  },
- "findings": {},
- "last_scan": 1796156200.8536012,
+ "findings": {
+  "015da7f0a063": {
+   "advice": "Move the value to an environment variable or secret manager; never commit real credentials.",
+   "file": "tests/test_auth_endpoints.py",
+   "first_seen": "2026-12-02 02:12",
+   "last_seen": "2026-12-02 02:12",
+   "line": 180,
+   "rule": "SEC004",
+   "severity": "medium",
+   "snippet": "pas\u2026\"MyS\u2026\",",
+   "status": "open",
+   "title": "Hard-coded password or secret"
+  },
+  "5e16a06c6aec": {
+   "advice": "Move the value to an environment variable or secret manager; never commit real credentials.",
+   "file": "tests/test_auth_endpoints.py",
+   "first_seen": "2026-12-02 02:12",
+   "last_seen": "2026-12-02 02:12",
+   "line": 224,
+   "rule": "SEC004",
+   "severity": "medium",
+   "snippet": "pas\u2026\"Wro\u2026!\",",
+   "status": "open",
+   "title": "Hard-coded password or secret"
+  },
+  "e521e4d0d7a7": {
+   "advice": "Move the value to an environment variable or secret manager; never commit real credentials.",
+   "file": "tests/test_auth_endpoints.py",
+   "first_seen": "2026-12-02 02:12",
+   "last_seen": "2026-12-02 02:12",
+   "line": 80,
+   "rule": "SEC004",
+   "severity": "medium",
+   "snippet": "req = Log\u2026(use\u2026\"alice\", pas\u2026\"Str\u2026!\")",
+   "status": "open",
+   "title": "Hard-coded password or secret"
+  },
+  "f4477dfaf9b6": {
+   "advice": "Move the value to an environment variable or secret manager; never commit real credentials.",
+   "file": "tests/test_auth_endpoints.py",
+   "first_seen": "2026-12-02 02:12",
+   "last_seen": "2026-12-02 02:12",
+   "line": 27,
+   "rule": "SEC004",
+   "severity": "medium",
+   "snippet": "pas\u2026\"Str\u2026!\",",
+   "status": "open",
+   "title": "Hard-coded password or secret"
+  }
+ },
+ "last_scan": 1796158188.494329,
  "log": [
   {
    "at": "2026-11-28 07:14",
@@ -260,6 +329,22 @@
    "open": "0 open",
    "resolved": 0,
    "what": "after task: You have access to all the files in my project root director"
+  },
+  {
+   "at": "2026-12-02 02:12",
+   "files": 10,
+   "new": 4,
+   "open": "4 open (4 medium)",
+   "resolved": 0,
+   "what": "after task: You have access to all the files in my project root director"
+  },
+  {
+   "at": "2026-12-02 02:19",
+   "files": 1,
+   "new": 0,
+   "open": "4 open (4 medium)",
+   "resolved": 0,
+   "what": "after task: read @TASKS.md and Marked P2-2 done \u2705 <attached-file path=\"T"
   }
  ]
 }
