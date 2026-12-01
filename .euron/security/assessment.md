@@ -4,9 +4,14 @@ Kept by Euron Code since day zero (2026-11-28 07:14). Every scan is logged at th
 
 These are automatic, pattern-based checks run on this computer. They point at places to look at, not proof of a vulnerability: review each one. To accept a line as safe, add `euron: ignore-security` in a comment on it.
 
-## Open findings (0)
+## Open findings (4)
 
-None. Keep it that way: Euron Code rescans every file it changes.
+| Severity | Where | Issue | What to do | Since |
+|---|---|---|---|---|
+| medium | `tests/test_auth_endpoints.py:27` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-02 |
+| medium | `tests/test_auth_endpoints.py:80` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-02 |
+| medium | `tests/test_auth_endpoints.py:180` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-02 |
+| medium | `tests/test_auth_endpoints.py:224` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-02 |
 
 ## Resolved (0)
 
@@ -14,6 +19,8 @@ Nothing resolved yet.
 
 ## Scan log
 
+- 2026-12-02 02:19 · after task: read @TASKS.md and Marked P2-2 done ✅ <attached-file path="T · 1 files · 0 new, 0 resolved · 4 open (4 medium)
+- 2026-12-02 02:12 · after task: You have access to all the files in my project root director · 10 files · 4 new, 0 resolved · 4 open (4 medium)
 - 2026-12-02 01:46 · after task: You have access to all the files in my project root director · 5 files · 0 new, 0 resolved · 0 open
 - 2026-12-01 01:23 · after task: In Phase 1, We have created many code components. Create the · 1 files · 0 new, 0 resolved · 0 open
 - 2026-12-01 01:19 · after task: there is no Phase1_Infra_design_evolution.md file in @intern · 1 files · 0 new, 0 resolved · 0 open
