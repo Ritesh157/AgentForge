@@ -2,6 +2,14 @@
 
 What Euron Code did in this project, newest first. Read before starting a task.
 
+## 2026-12-02 03:52 · You have access to all the files in my project root directory. I am following the TASKS.md file for structured development. Go ahead and com
+
+Files: `tests/test_profile.py`, `app/schemas/auth.py`, `app/routers/users.py`, `app/main.py`, `TASKS.md`
+Commands: `python -m pytest tests/test_profile.py -v 2>&1 | tail -10` exit 2; `python -m pytest tests/test_profile.py -v 2>&1 | tail -30` ok; `python -m pytest -v 2>&1 | tail -35` ok
+Tests: passing (`python -m pytest -v 2>&1 | tail -35`)
+Reused: nothing (written from scratch)
+Result: end_turn: All **71 tests passed** — everything is verified.
+
 ## 2026-12-02 02:34 · You have access to all the files in my project root directory. I am following the TASKS.md file for structured development. Go ahead and com
 
 Files: `tests/test_rbac.py`, `app/auth_manager.py`, `TASKS.md`

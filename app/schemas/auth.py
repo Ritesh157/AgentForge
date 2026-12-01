@@ -46,3 +46,20 @@ class TokenResponse(BaseModel):
     access_token: str
     refresh_token: str
     token_type: str = "bearer"
+
+
+class ProfileResponse(BaseModel):
+    """Public user profile (never exposes password_hash)."""
+
+    id: str
+    username: str
+    email: str
+    roles: list[str]
+    created_at: str  # ISO format string
+
+
+class ProfileUpdateRequest(BaseModel):
+    """Partial profile update (only username and email)."""
+
+    username: str | None = None
+    email: str | None = None
