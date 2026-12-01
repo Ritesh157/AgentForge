@@ -24,7 +24,7 @@
 
 | Task | Branch | Status |
 |---|---|---|
-| P2-1 · `AuthManager` — JWT token generation, verification, OAuth2 password flow | `feature/auth-jwt` | Pending ❌ |
+| P2-1 · `AuthManager` — JWT token generation, verification, OAuth2 password flow | `feature/auth-jwt` | Done ✅ |
 | P2-2 · `POST /auth/register` and `POST /auth/login` endpoints | `feature/auth-endpoints` | Pending ❌ |
 | P2-3 · RBAC middleware — `admin` / `user` role enforcement on all protected routes | `feature/rbac-middleware` | Pending ❌ |
 | P2-4 · `GET /api/users/me` and `PUT /api/users/me` — profile read / update | `feature/user-profile-api` | Pending ❌ |

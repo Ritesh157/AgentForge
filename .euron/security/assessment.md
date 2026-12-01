@@ -14,6 +14,13 @@ Nothing resolved yet.
 
 ## Scan log
 
+- 2026-12-02 01:46 · after task: You have access to all the files in my project root director · 5 files · 0 new, 0 resolved · 0 open
+- 2026-12-01 01:23 · after task: In Phase 1, We have created many code components. Create the · 1 files · 0 new, 0 resolved · 0 open
+- 2026-12-01 01:19 · after task: there is no Phase1_Infra_design_evolution.md file in @intern · 1 files · 0 new, 0 resolved · 0 open
+- 2026-12-01 01:12 · after task: In Phase 1, We have created many code components. Create @in · 1 files · 0 new, 0 resolved · 0 open
+- 2026-12-01 01:09 · after task: In Phase 1, We have created many code components. I want to  · 1 files · 0 new, 0 resolved · 0 open
+- 2026-12-01 01:04 · after task: Write (or improve) EURON.md at the project root: the memory  · 1 files · 0 new, 0 resolved · 0 open
+- 2026-12-01 01:02 · 23 files changed outside Euron Code · 23 files · 0 new, 0 resolved · 0 open
 - 2026-12-01 00:51 · after task: You have access to all the files in my project root director · 4 files · 0 new, 0 resolved · 0 open
 - 2026-12-01 00:04 · after task: You have access to all the files in my project root director · 4 files · 0 new, 0 resolved · 0 open
 - 2026-11-30 23:31 · after task: You have access to all the files in my project root director · 9 files · 0 new, 0 resolved · 0 open

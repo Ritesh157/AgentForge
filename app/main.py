@@ -16,6 +16,7 @@ from .config import settings
 from .database import engine, Base
 from .logging_config import setup_logging
 from .middleware import setup_middleware
+from .auth_manager import auth_manager
 
 logger = logging.getLogger("agentforge.main")
 

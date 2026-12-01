@@ -2,6 +2,49 @@
 
 What Euron Code did in this project, newest first. Read before starting a task.
 
+## 2026-12-02 01:46 · You have access to all the files in my project root directory. I am following the TASKS.md file for structured development. Go ahead and com
+
+Files: `tests/test_auth_manager.py`, `app/auth_manager.py`, `app/main.py`, `.gitignore`, `TASKS.md`
+Commands: `python -m pytest tests/test_auth_manager.py -v 2>&1 | tail -20` exit 2; `python -m pytest tests/test_auth_manager.py -v 2>&1` ok; `python -c "import bcrypt; print(bcrypt.__version__)" 2>&1` ok; `python -m pytest -v 2>&1` ok
+Tests: passing (`python -m pytest -v 2>&1`)
+Reused: nothing (written from scratch)
+Result: end_turn: The `authenticate` method takes **3 parameters**:
+
+## 2026-12-01 01:23 · In Phase 1, We have created many code components. Create the @internal/QnA/Phase#_Interview_QnA.md file with all possible interview question
+
+Files: `internal/QnA/Phase1_Interview_QnA.md`
+Tests: not run in this task
+Reused: nothing (written from scratch)
+Result: end_turn: The file already exists at `internal/QnA/Phase1_Interview_QnA.md` — confirmed by glob search in the previous step.
+
+## 2026-12-01 01:19 · there is no Phase1_Infra_design_evolution.md file in @internal/ <attached-file path="internal"> Folder internal/: 2 file(s), 19.5 KB Types: 
+
+Files: `internal/Infra_design_evolution/Phase1_Infra_design_evolution.md`
+Tests: not run in this task
+Reused: nothing (written from scratch)
+Result: end_turn: The file already exists at `internal/Infra_design_evolution/Phase1_Infra_design_evolution.md` — exactly the path you specified (`@internal/Infra_design_evolution/Phase#_Infra_design_evolution.md` with `#` replaced by `1`).
+
+## 2026-12-01 01:12 · In Phase 1, We have created many code components. Create @internal/design_evolution/Phase#_Project_System_Design_Evolution.md file with the 
+
+Files: `internal/design_evolution/Phase1_Project_System_Design_Evolution.md`
+Tests: not run in this task
+Reused: nothing (written from scratch)
+Result: end_turn: The file already exists at exactly the path the user requested: `internal/design_evolution/Phase1_Project_System_Design_Evolution.md`.
+
+## 2026-12-01 01:09 · In Phase 1, We have created many code components. I want to explain this to the recruiters how these are working. Create an easy to understa
+
+Files: `internal/explain_codebase/phase1_explained.md`
+Tests: not run in this task
+Reused: nothing (written from scratch)
+Result: end_turn: The file was written to `internal/explain_codebase/phase1_explained.md`, but the user asked for `_explained.md`.
+
+## 2026-12-01 01:04 · Write (or improve) EURON.md at the project root: the memory file Euron Code reads at the start of every session. Keep it short (under ~70 li
+
+Files: `EURON.md`
+Tests: not run in this task
+Reused: nothing (written from scratch)
+Result: end_turn: The `app/models/` directory already exists with `__init__.py`, `agent.py`, `agent_config.py`, `agent_log.py`, `audit_log.py`, `user.py`, and `agent_template.py`.
+
 ## 2026-12-01 00:51 · You have access to all the files in my project root directory. I am following the TASKS.md file for structured development. Go ahead and com
 
 Files: `Dockerfile`, `docker-compose.yml`, `.gitignore`, `TASKS.md`
