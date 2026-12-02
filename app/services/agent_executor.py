@@ -129,6 +129,15 @@ class AgentExecutor(BaseAgentExecutor):
             max_tokens=max_tokens,
         )
 
+        tools = []
+        if config.get("tools"):
+            try:
+                from app.tools import tool_registry
+
+                tools = tool_registry.resolve_tool_names(config["tools"])
+            except Exception:
+                logger.warning("Failed to resolve tools, continuing without them")
+
         # Build agents from roles
         agents: list[Any] = []
         for role_def in roles:
@@ -137,7 +146,7 @@ class AgentExecutor(BaseAgentExecutor):
                 goal=role_def.get("goal", "Process the input"),
                 backstory=role_def.get("backstory", "You are a helpful assistant."),
                 llm=llm,
-                tools=[],  # tools are wired in P3-3
+                tools=tools,
             )
             agents.append(agent)
 
@@ -239,7 +248,7 @@ class FakeAgentExecutor(BaseAgentExecutor):
                     goal=role_def.get("goal", "Process the input"),
                     backstory=role_def.get("backstory", "You are a helpful assistant."),
                     llm=ChatOpenAI(model_name="gpt-4o", temperature=0.7, api_key="fake"),
-                    tools=[],  # tools are wired in P3-3
+                    tools=[],
                     allow_code_execution=False,
                 )
                 agents.append(agent)

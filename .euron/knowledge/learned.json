@@ -40,7 +40,7 @@
    "kind": "test",
    "last": "2026-12-02",
    "last_code": 0,
-   "ok": 5
+   "ok": 7
   },
   "python -m pytest -v 2>&1 | tail -35": {
    "fail": 1,
@@ -170,6 +170,13 @@
   },
   "python -m pytest tests/test_rbac.py -v 2>&1 | tail -30": {
    "fail": 1,
+   "kind": "test",
+   "last": "2026-12-02",
+   "last_code": 0,
+   "ok": 1
+  },
+  "python -m pytest tests/test_tools.py -v 2>&1": {
+   "fail": 2,
    "kind": "test",
    "last": "2026-12-02",
    "last_code": 0,
