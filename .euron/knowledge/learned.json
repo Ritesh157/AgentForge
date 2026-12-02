@@ -70,6 +70,13 @@
    "last_code": 1,
    "ok": 0
   },
+  "python -m pytest -v 2>&1 | tail -60": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-02",
+   "last_code": 0,
+   "ok": 2
+  },
   "python -m pytest 2>&1": {
    "fail": 3,
    "kind": "test",
@@ -152,6 +159,13 @@
    "kind": "test",
    "last": "2026-12-02",
    "last_code": 2,
+   "ok": 0
+  },
+  "python -m pytest tests/test_openai_client.py tests/test_agent_executor.py -v 2>&1 | tail -60": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-02",
+   "last_code": 1,
    "ok": 0
   },
   "python -m pytest tests/test_profile.py -v 2>&1 | tail -10": {

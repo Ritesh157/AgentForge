@@ -4,7 +4,7 @@ Kept by Euron Code since day zero (2026-11-28 07:14). Every scan is logged at th
 
 These are automatic, pattern-based checks run on this computer. They point at places to look at, not proof of a vulnerability: review each one. To accept a line as safe, add `euron: ignore-security` in a comment on it.
 
-## Open findings (4)
+## Open findings (7)
 
 | Severity | Where | Issue | What to do | Since |
 |---|---|---|---|---|
@@ -12,6 +12,9 @@ These are automatic, pattern-based checks run on this computer. They point at pl
 | medium | `tests/test_auth_endpoints.py:80` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-02 |
 | medium | `tests/test_auth_endpoints.py:180` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-02 |
 | medium | `tests/test_auth_endpoints.py:224` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-02 |
+| medium | `tests/test_openai_client.py:109` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-02 |
+| medium | `tests/test_openai_client.py:218` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-02 |
+| medium | `tests/test_openai_client.py:294` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-02 |
 
 ## Resolved (0)
 
@@ -19,6 +22,7 @@ Nothing resolved yet.
 
 ## Scan log
 
+- 2026-12-02 23:34 · after task: You have access to all the files in my project root director · 6 files · 3 new, 0 resolved · 7 open (7 medium)
 - 2026-12-02 22:42 · after task: You have access to all the files in my project root director · 7 files · 0 new, 0 resolved · 4 open (4 medium)
 - 2026-12-02 22:16 · after task: You have access to all the files in my project root director · 4 files · 0 new, 0 resolved · 4 open (4 medium)
 - 2026-12-02 21:51 · 5 files changed outside Euron Code · 5 files · 0 new, 0 resolved · 4 open (4 medium)

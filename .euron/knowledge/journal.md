@@ -2,6 +2,15 @@
 
 What Euron Code did in this project, newest first. Read before starting a task.
 
+## 2026-12-02 23:34 · You have access to all the files in my project root directory. I am following the TASKS.md file for structured development. Go ahead and com
+
+Files: `app/services/openai_client.py`, `tests/test_openai_client.py`, `app/services/agent_executor.py`, `app/services/__init__.py`, `tests/test_agent_executor.py`, `TASKS.md`
+Commands: `python -m pytest tests/test_openai_client.py tests/test_agent_executor.py -v 2>&1 | tail …` exit 1; `python -m pytest -v 2>&1 | tail -60` ok
+Tests: passing (`python -m pytest -v 2>&1 | tail -60`)
+Reused: nothing (written from scratch)
+Security: 3 new finding(s), e.g. Hard-coded password or secret in tests/test_openai_client.py:109
+Result: end_turn: All **136 tests pass** (1 warning — a Pydantic deprecation in CrewAI's own code, not ours).
+
 ## 2026-12-02 22:42 · You have access to all the files in my project root directory. I am following the TASKS.md file for structured development. Go ahead and com
 
 Files: `tests/test_tools.py`, `app/tools/__init__.py`, `app/tools/base_tool.py`, `app/tools/registry.py`, `app/services/agent_executor.py`, `app/services/__init__.py`, `TASKS.md`

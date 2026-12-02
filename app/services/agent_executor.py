@@ -23,15 +23,16 @@ DEFAULT_TEMPERATURE = 0.7
 
 
 def _import_crewai_components():
-    """Lazy import of CrewAI/LangChain classes.
+    """Lazy import of CrewAI classes.
 
     Patchable in tests so the real CrewAI is never imported during testing.
-    Returns (Crew, Agent, Task, ChatOpenAI).
+    Returns (Crew, Agent, Task).
+
+    Note: ChatOpenAI is no longer returned here. It is created by OpenAIClient.
     """
     from crewai import Crew, Agent as CrewAgent, Task as CrewTask  # noqa: F401
-    from langchain_openai import ChatOpenAI  # noqa: F401
 
-    return Crew, CrewAgent, CrewTask, ChatOpenAI
+    return Crew, CrewAgent, CrewTask
 
 
 class BaseAgentExecutor(ABC):
@@ -115,16 +116,23 @@ class AgentExecutor(BaseAgentExecutor):
             raise ValueError("crewai_config must contain at least one task")
 
         llm_params = config.get("llm_params", {})
-        model = llm_params.get("model", DEFAULT_MODEL)
-        temperature = llm_params.get("temperature", DEFAULT_TEMPERATURE)
-        max_tokens = llm_params.get("max_tokens", DEFAULT_MAX_TOKENS)
+
+        # Sanitize: remove any per-agent key attempts (hard rule: single global key)
+        from app.services.openai_client import OpenAIClient
+
+        openai_client = OpenAIClient()
+        sanitized_params = openai_client.sanitize_llm_params(llm_params)
+
+        model = sanitized_params.get("model", DEFAULT_MODEL)
+        temperature = sanitized_params.get("temperature", DEFAULT_TEMPERATURE)
+        max_tokens = sanitized_params.get("max_tokens", DEFAULT_MAX_TOKENS)
 
         # Lazy import via patchable helper
-        CrewCls, CrewAgentCls, CrewTaskCls, ChatOpenAI = _import_crewai_components()
+        CrewCls, CrewAgentCls, CrewTaskCls = _import_crewai_components()
 
-        # Build LLM
-        llm = ChatOpenAI(
-            model_name=model,
+        # Build LLM using the global key from OpenAIClient
+        llm = openai_client.get_llm(
+            model=model,
             temperature=temperature,
             max_tokens=max_tokens,
         )
@@ -195,6 +203,16 @@ class FakeAgentExecutor(BaseAgentExecutor):
     def __init__(self, responses: list[str] | None = None) -> None:
         self._responses = responses or ["Default fake response"]
 
+    def _build_fake_llm(self) -> Any:
+        """Build a ChatOpenAI instance with a fake key for testing.
+
+        Safe because litellm.completion is patched in run() before this is used,
+        so no real API calls are made.
+        """
+        from langchain_openai import ChatOpenAI
+
+        return ChatOpenAI(model_name="gpt-4o", temperature=0.7, api_key="fake")
+
     def run(self, input_text: str, config: dict[str, Any]) -> AgentRunResponse:
         """Execute an agent run with real CrewAI and a fake LLM."""
         # Validate input
@@ -215,7 +233,7 @@ class FakeAgentExecutor(BaseAgentExecutor):
             raise ValueError("crewai_config must contain at least one task")
 
         # Import real CrewAI components
-        CrewCls, CrewAgentCls, CrewTaskCls, ChatOpenAI = _import_crewai_components()
+        CrewCls, CrewAgentCls, CrewTaskCls = _import_crewai_components()
 
         # Build the canned LLM responses in the format CrewAI's parser expects
         # (Final Answer: ...) so the agent loop terminates after one call.
@@ -247,7 +265,7 @@ class FakeAgentExecutor(BaseAgentExecutor):
                     role=role_def.get("role", "Agent"),
                     goal=role_def.get("goal", "Process the input"),
                     backstory=role_def.get("backstory", "You are a helpful assistant."),
-                    llm=ChatOpenAI(model_name="gpt-4o", temperature=0.7, api_key="fake"),
+                    llm=self._build_fake_llm(),
                     tools=[],
                     allow_code_execution=False,
                 )
