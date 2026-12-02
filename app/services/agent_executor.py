@@ -171,6 +171,109 @@ class AgentExecutor(BaseAgentExecutor):
             )
 
 
+class FakeAgentExecutor(BaseAgentExecutor):
+    """Test/CI executor: real CrewAI with patched litellm so no OpenAI call is made.
+
+    Creates real CrewAI Agent/Task/Crew components and patches
+    ``litellm.completion`` to return canned responses formatted as
+    ``Final Answer: …`` so the CrewAI parser terminates cleanly.
+
+    Ideal for integration tests and CI where you want to verify the
+    CrewAI wiring (agent creation, task assignment, crew kickoff) without
+    hitting the network.
+    """
+
+    def __init__(self, responses: list[str] | None = None) -> None:
+        self._responses = responses or ["Default fake response"]
+
+    def run(self, input_text: str, config: dict[str, Any]) -> AgentRunResponse:
+        """Execute an agent run with real CrewAI and a fake LLM."""
+        # Validate input
+        if not input_text or not input_text.strip():
+            raise ValueError("input_text must not be empty or whitespace-only")
+
+        # Validate config
+        crewai_config = config.get("crewai_config")
+        if not crewai_config:
+            raise ValueError("config must contain 'crewai_config' with roles and tasks")
+
+        roles = crewai_config.get("roles", [])
+        tasks = crewai_config.get("tasks", [])
+
+        if not roles:
+            raise ValueError("crewai_config must contain at least one role")
+        if not tasks:
+            raise ValueError("crewai_config must contain at least one task")
+
+        # Import real CrewAI components
+        CrewCls, CrewAgentCls, CrewTaskCls, ChatOpenAI = _import_crewai_components()
+
+        # Build the canned LLM responses in the format CrewAI's parser expects
+        # (Final Answer: ...) so the agent loop terminates after one call.
+        formatted_responses = [f"Final Answer: {str(r)}" for r in self._responses]
+
+        # Patch litellm.completion with a proper ModelResponse
+        from unittest.mock import patch
+
+        def _fake_litellm_completion(**kwargs: Any) -> Any:
+            content = formatted_responses.pop(0) if formatted_responses else "Final Answer: Done"
+            from litellm.types.utils import Choices, Message, ModelResponse
+
+            msg = Message(content=content, role="assistant")
+            choice = Choices(message=msg, finish_reason="stop", index=0)
+            return ModelResponse(
+                id="fake-completion-id",
+                choices=[choice],
+                created=0,
+                model="fake-model",
+                object="chat.completion",
+                usage=None,
+            )
+
+        with patch("litellm.completion", side_effect=_fake_litellm_completion):
+            # Build agents from roles
+            agents: list[Any] = []
+            for role_def in roles:
+                agent = CrewAgentCls(
+                    role=role_def.get("role", "Agent"),
+                    goal=role_def.get("goal", "Process the input"),
+                    backstory=role_def.get("backstory", "You are a helpful assistant."),
+                    llm=ChatOpenAI(model_name="gpt-4o", temperature=0.7, api_key="fake"),
+                    tools=[],  # tools are wired in P3-3
+                    allow_code_execution=False,
+                )
+                agents.append(agent)
+
+            # Build tasks
+            crew_tasks: list[Any] = []
+            for i, task_def in enumerate(tasks):
+                assignee = agents[i % len(agents)]
+                crew_task = CrewTaskCls(
+                    description=task_def.get("description", "Process the input"),
+                    expected_output=task_def.get(
+                        "expected_output", "A well-structured response."
+                    ),
+                    agent=assignee,
+                )
+                crew_tasks.append(crew_task)
+
+            # Build crew and run
+            process = crewai_config.get("process", "sequential")
+            crew = CrewCls(agents=agents, tasks=crew_tasks, process=process)
+
+            try:
+                result = crew.kickoff(inputs={"input": input_text})
+                output = getattr(result, "raw", str(result))
+                return AgentRunResponse(output=output, status="completed", error=None)
+            except Exception as exc:
+                logger.exception("Agent run failed")
+                return AgentRunResponse(
+                    output="",
+                    status="failed",
+                    error=str(exc),
+                )
+
+
 class MockAgentExecutor(BaseAgentExecutor):
     """Test double that returns a canned output without calling CrewAI."""
 

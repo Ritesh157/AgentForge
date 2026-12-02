@@ -7,6 +7,27 @@
    "last_code": 0,
    "ok": 1
   },
+  "python -c \" from unittest.mock import patch from litellm.types.utils import ModelResponse, Choices, Message from collec\u2026": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-02",
+   "last_code": 0,
+   "ok": 1
+  },
+  "python -c \" from unittest.mock import patch, MagicMock def fake_completion(**kwargs): mock_response = MagicMock() mock_\u2026": {
+   "fail": 2,
+   "kind": "test",
+   "last": "2026-12-02",
+   "last_code": 1,
+   "ok": 1
+  },
+  "python -c \" from unittest.mock import patch, MagicMock from langchain_core.messages import AIMessage def fake_completio\u2026": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-02",
+   "last_code": 1,
+   "ok": 0
+  },
   "python -m pip install fastapi==0.115.6 \"uvicorn[standard]==0.34.0\" pydantic==2.10.6 pydantic-settings==2.7.1 sqlalchemy\u2026": {
    "fail": 0,
    "kind": "test",
@@ -33,7 +54,14 @@
    "kind": "test",
    "last": "2026-12-02",
    "last_code": 0,
-   "ok": 2
+   "ok": 3
+  },
+  "python -m pytest -v 2>&1 | tail -50": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-02",
+   "last_code": 0,
+   "ok": 1
   },
   "python -m pytest -v 2>&1 | tail -55": {
    "fail": 1,
@@ -51,6 +79,34 @@
   },
   "python -m pytest tests/test_agent_executor.py -v 2>&1": {
    "fail": 2,
+   "kind": "test",
+   "last": "2026-12-02",
+   "last_code": 0,
+   "ok": 1
+  },
+  "python -m pytest tests/test_agent_executor.py::TestFakeAgentExecutor -v 2>&1": {
+   "fail": 4,
+   "kind": "test",
+   "last": "2026-12-02",
+   "last_code": 1,
+   "ok": 0
+  },
+  "python -m pytest tests/test_agent_executor.py::TestFakeAgentExecutor -v 2>&1 | head -40": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-02",
+   "last_code": 4294967295,
+   "ok": 0
+  },
+  "python -m pytest tests/test_agent_executor.py::TestFakeAgentExecutor::test_fake_handles_crewai_error -v 2>&1": {
+   "fail": 2,
+   "kind": "test",
+   "last": "2026-12-02",
+   "last_code": 1,
+   "ok": 0
+  },
+  "python -m pytest tests/test_agent_executor.py::TestFakeAgentExecutor::test_fake_handles_crewai_error -v 2>&1 | tail -10": {
+   "fail": 0,
    "kind": "test",
    "last": "2026-12-02",
    "last_code": 0,

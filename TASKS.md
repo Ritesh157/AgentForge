@@ -37,8 +37,8 @@
 
 | Task | Branch | Status |
 |---|---|---|
-| P3-1 · `AgentExecutor` service — wraps CrewAI so the framework is swappable | `feature/agent-executor` | Pending ❌ |
-| P3-2 · CrewAI integration with fake-LLM hook for tests | `feature/crewai-integration` | Pending ❌ |
+| P3-1 · `AgentExecutor` service — wraps CrewAI so the framework is swappable | `feature/agent-executor` | Done ✅ |
+| P3-2 · CrewAI integration with fake-LLM hook for tests | `feature/crewai-integration` | Done ✅ |
 | P3-3 · LangChain tool scaffolding — base `BaseTool` wiring, tool registry | `feature/langchain-tools` | Pending ❌ |
 | P3-4 · OpenAI API client — single global key from secrets, never per-agent | `feature/openai-client` | Pending ❌ |
 

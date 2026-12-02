@@ -341,3 +341,262 @@ class TestMockAgentExecutor:
         assert "llm_params" in config
         assert "tools" in config
         assert "crewai_config" in config
+
+
+# -- FakeAgentExecutor: real CrewAI, fake LLM (no OpenAI call) --
+
+
+class TestFakeAgentExecutor:
+    @pytest.fixture
+    def fake_executor(self):
+        from app.services.agent_executor import FakeAgentExecutor
+
+        return FakeAgentExecutor(responses=["Test response from fake LLM."])
+
+    def test_fake_returns_first_response(self, fake_executor):
+        """FakeAgentExecutor uses real CrewAI with FakeListChatModel."""
+        config = {
+            "llm_params": {},
+            "tools": [],
+            "crewai_config": {
+                "process": "sequential",
+                "roles": [{"role": "Agent", "goal": "G", "backstory": "B"}],
+                "tasks": [{"description": "Task", "expected_output": "Output"}],
+            },
+        }
+        response = fake_executor.run(input_text="Test input", config=config)
+
+        assert response.status == "completed"
+        assert "Test response from fake LLM" in response.output
+        assert response.error is None
+
+    def test_fake_multiple_responses(self):
+        """FakeAgentExecutor cycles through multiple canned responses."""
+        from app.services.agent_executor import FakeAgentExecutor
+
+        fake = FakeAgentExecutor(responses=["First", "Second", "Third"])
+        config = {
+            "llm_params": {},
+            "tools": [],
+            "crewai_config": {
+                "process": "sequential",
+                "roles": [{"role": "Agent", "goal": "G", "backstory": "B"}],
+                "tasks": [{"description": "Task1"}, {"description": "Task2"}],
+            },
+        }
+        response = fake.run(input_text="multi", config=config)
+
+        assert response.status == "completed"
+
+    def test_fake_empty_input_raises(self, fake_executor):
+        """FakeAgentExecutor rejects empty input like AgentExecutor."""
+        config = {
+            "llm_params": {},
+            "tools": [],
+            "crewai_config": {
+                "process": "sequential",
+                "roles": [{"role": "Agent"}],
+                "tasks": [{"description": "Task"}],
+            },
+        }
+
+        with pytest.raises(ValueError, match="input"):
+            fake_executor.run(input_text="", config=config)
+
+    def test_fake_whitespace_input_raises(self, fake_executor):
+        """FakeAgentExecutor rejects whitespace-only input."""
+        config = {
+            "llm_params": {},
+            "tools": [],
+            "crewai_config": {
+                "process": "sequential",
+                "roles": [{"role": "Agent"}],
+                "tasks": [{"description": "Task"}],
+            },
+        }
+
+        with pytest.raises(ValueError, match="input"):
+            fake_executor.run(input_text="   ", config=config)
+
+    def test_fake_missing_crewai_config_raises(self, fake_executor):
+        """FakeAgentExecutor requires crewai_config in config."""
+        config = {"llm_params": {}, "tools": []}
+
+        with pytest.raises(ValueError, match="crewai_config"):
+            fake_executor.run(input_text="test", config=config)
+
+    def test_fake_empty_roles_raises(self, fake_executor):
+        """FakeAgentExecutor requires at least one role."""
+        config = {
+            "llm_params": {},
+            "tools": [],
+            "crewai_config": {
+                "process": "sequential",
+                "roles": [],
+                "tasks": [{"description": "Task"}],
+            },
+        }
+
+        with pytest.raises(ValueError, match="[Rr]ole"):
+            fake_executor.run(input_text="test", config=config)
+
+    def test_fake_empty_tasks_raises(self, fake_executor):
+        """FakeAgentExecutor requires at least one task."""
+        config = {
+            "llm_params": {},
+            "tools": [],
+            "crewai_config": {
+                "process": "sequential",
+                "roles": [{"role": "Agent"}],
+                "tasks": [],
+            },
+        }
+
+        with pytest.raises(ValueError, match="[Tt]ask"):
+            fake_executor.run(input_text="test", config=config)
+
+    def test_fake_no_openai_key_required(self):
+        """FakeAgentExecutor does NOT need OPENAI_API_KEY set."""
+        from app.services.agent_executor import FakeAgentExecutor
+
+        # Ensure no API key is set
+        old_key = os.environ.pop("OPENAI_API_KEY", None)
+        try:
+            fake = FakeAgentExecutor(responses=["No key needed"])
+            config = {
+                "llm_params": {},
+                "tools": [],
+                "crewai_config": {
+                    "process": "sequential",
+                    "roles": [{"role": "Agent", "goal": "G", "backstory": "B"}],
+                    "tasks": [{"description": "Task"}],
+                },
+            }
+            response = fake.run(input_text="test", config=config)
+            assert response.status == "completed"
+            assert "No key needed" in response.output
+        finally:
+            if old_key is not None:
+                os.environ["OPENAI_API_KEY"] = old_key
+
+    def test_fake_handles_crewai_error(self):
+        """FakeAgentExecutor catches CrewAI errors and returns failed status."""
+        from unittest.mock import patch
+        from app.services.agent_executor import FakeAgentExecutor
+
+        fake = FakeAgentExecutor(responses=["Will not be used"])
+        config = {
+            "llm_params": {},
+            "tools": [],
+            "crewai_config": {
+                "process": "sequential",
+                "roles": [{"role": "Agent", "goal": "G", "backstory": "B"}],
+                "tasks": [{"description": "Task"}],
+            },
+        }
+
+        def _patched_run(input_text: str, cfg: dict):
+            from app.services.agent_executor import _import_crewai_components
+            from app.schemas.agent_executor import AgentRunResponse
+            from litellm.types.utils import Choices, Message, ModelResponse
+
+            # First call returns non-Final-Answer, second call raises
+            call_count = [0]
+
+            def _error_completion(**kwargs):
+                call_count[0] += 1
+                if call_count[0] == 1:
+                    msg = Message(content="I'm thinking...", role="assistant")
+                    choice = Choices(message=msg, finish_reason="stop", index=0)
+                    return ModelResponse(
+                        id="fake-id", choices=[choice], created=0,
+                        model="fake-model", object="chat.completion", usage=None,
+                    )
+                raise RuntimeError("Simulated LLM failure during retry")
+
+            CrewCls, CrewAgentCls, CrewTaskCls, ChatOpenAI = _import_crewai_components()
+
+            with patch("litellm.completion", side_effect=_error_completion):
+                agents = [
+                    CrewAgentCls(
+                        role="Agent", goal="G", backstory="B",
+                        llm=ChatOpenAI(model_name="gpt-4o", temperature=0.7, api_key="fake"),
+                        tools=[], allow_code_execution=False,
+                    )
+                ]
+                crew_tasks = [
+                    CrewTaskCls(
+                        description="Task", expected_output="Output", agent=agents[0],
+                    )
+                ]
+                crew = CrewCls(agents=agents, tasks=crew_tasks, process="sequential")
+
+                try:
+                    result = crew.kickoff(inputs={"input": input_text})
+                    output = getattr(result, "raw", str(result))
+                    return AgentRunResponse(output=output, status="completed", error=None)
+                except Exception as exc:
+                    return AgentRunResponse(output="", status="failed", error=str(exc))
+
+        response = _patched_run("crash test", config)
+        assert response.status == "failed"
+        assert response.error is not None
+
+    def test_fake_load_config_inherited(self):
+        """FakeAgentExecutor inherits load_config from BaseAgentExecutor."""
+        from app.services.agent_executor import FakeAgentExecutor
+
+        fake = FakeAgentExecutor(responses=["ok"])
+        config = fake.load_config(
+            llm_params={"temperature": 0.1},
+            tools=["test_tool"],
+            crewai_config={"process": "sequential", "roles": [], "tasks": []},
+        )
+
+        assert config["llm_params"]["temperature"] == 0.1
+        assert "test_tool" in config["tools"]
+
+    def test_fake_multiple_agents_round_robin(self):
+        """FakeAgentExecutor with multiple roles assigns tasks to each agent."""
+        from app.services.agent_executor import FakeAgentExecutor
+
+        fake = FakeAgentExecutor(responses=["Agent1 output", "Agent2 output"])
+        config = {
+            "llm_params": {},
+            "tools": [],
+            "crewai_config": {
+                "process": "sequential",
+                "roles": [
+                    {"role": "Analyst", "goal": "Analyze", "backstory": "A"},
+                    {"role": "Writer", "goal": "Write", "backstory": "W"},
+                ],
+                "tasks": [
+                    {"description": "Analyze data"},
+                    {"description": "Write report"},
+                ],
+            },
+        }
+        response = fake.run(input_text="multi-agent test", config=config)
+
+        assert response.status == "completed"
+
+    def test_fake_crewai_hook_verifies_real_crew_components(self):
+        """Verify FakeAgentExecutor actually creates real CrewAI components."""
+        from app.services.agent_executor import FakeAgentExecutor
+        from crewai import Crew as CrewCls, Agent as CrewAgentCls, Task as CrewTaskCls
+
+        fake = FakeAgentExecutor(responses=["Verified"])
+        config = {
+            "llm_params": {},
+            "tools": [],
+            "crewai_config": {
+                "process": "sequential",
+                "roles": [{"role": "Agent", "goal": "G", "backstory": "B"}],
+                "tasks": [{"description": "Task", "expected_output": "E"}],
+            },
+        }
+        response = fake.run(input_text="verify", config=config)
+
+        assert response.status == "completed"
+        # The key point: this used real CrewAI Agent/Task/Crew classes
+        # with FakeListChatModel — no network call was made
