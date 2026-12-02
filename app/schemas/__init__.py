@@ -5,6 +5,14 @@ from .auth import (
     RegisterRequest,
     RegisterResponse,
     TokenResponse,
+    ProfileResponse,
+    ProfileUpdateRequest,
+)
+from .agent_executor import (
+    AgentRunRequest,
+    AgentRunResponse,
+    AgentRunStatus,
+    AgentConfigSchema,
 )
 
 __all__ = [
@@ -12,4 +20,10 @@ __all__ = [
     "RegisterRequest",
     "RegisterResponse",
     "TokenResponse",
+    "ProfileResponse",
+    "ProfileUpdateRequest",
+    "AgentRunRequest",
+    "AgentRunResponse",
+    "AgentRunStatus",
+    "AgentConfigSchema",
 ]

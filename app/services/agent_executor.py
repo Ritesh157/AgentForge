@@ -1,0 +1,182 @@
+"""
+AgentForge — AgentExecutor Service
+
+Wraps CrewAI so the framework is swappable. Tests use MockAgentExecutor
+or patch the CrewAI imports to avoid network calls.
+
+The abstract BaseAgentExecutor defines the interface; AgentExecutor
+delegates to CrewAI; MockAgentExecutor returns canned output for tests.
+"""
+
+import logging
+from abc import ABC, abstractmethod
+from typing import Any
+
+from app.schemas import AgentRunResponse
+
+logger = logging.getLogger("agentforge.executor")
+
+# Default LLM model used when not specified in config
+DEFAULT_MODEL = "gpt-4o"
+DEFAULT_MAX_TOKENS = 2048
+DEFAULT_TEMPERATURE = 0.7
+
+
+def _import_crewai_components():
+    """Lazy import of CrewAI/LangChain classes.
+
+    Patchable in tests so the real CrewAI is never imported during testing.
+    Returns (Crew, Agent, Task, ChatOpenAI).
+    """
+    from crewai import Crew, Agent as CrewAgent, Task as CrewTask  # noqa: F401
+    from langchain_openai import ChatOpenAI  # noqa: F401
+
+    return Crew, CrewAgent, CrewTask, ChatOpenAI
+
+
+class BaseAgentExecutor(ABC):
+    """Abstract interface for agent execution backends.
+
+    Subclasses provide the concrete orchestration framework (CrewAI,
+    LangChain solo, custom, etc.). This keeps the framework swappable.
+    """
+
+    @abstractmethod
+    def run(self, input_text: str, config: dict[str, Any]) -> AgentRunResponse:
+        """Run the agent with *input_text* using *config* and return the result."""
+
+    def load_config(
+        self,
+        llm_params: dict[str, Any] | None = None,
+        tools: list[str] | None = None,
+        crewai_config: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        """Merge custom parameters into a default configuration dict.
+
+        Returns a dict with keys ``llm_params``, ``tools`` and ``crewai_config``
+        suitable for passing to :meth:`run`.
+        """
+        default_llm = {
+            "model": DEFAULT_MODEL,
+            "temperature": DEFAULT_TEMPERATURE,
+            "max_tokens": DEFAULT_MAX_TOKENS,
+        }
+        merged_llm = dict(default_llm)
+        if llm_params:
+            merged_llm.update(llm_params)
+
+        default_crew = {
+            "process": "sequential",
+            "roles": [],
+            "tasks": [],
+        }
+        merged_crew = dict(default_crew)
+        if crewai_config:
+            merged_crew.update(crewai_config)
+
+        return {
+            "llm_params": merged_llm,
+            "tools": tools if tools is not None else [],
+            "crewai_config": merged_crew,
+        }
+
+
+class AgentExecutor(BaseAgentExecutor):
+    """Production AgentExecutor that wraps CrewAI.
+
+    CrewAI is imported lazily at :meth:`run` time so tests can mock it
+    without the full CrewAI dependency graph being a problem.
+    """
+
+    def run(self, input_text: str, config: dict[str, Any]) -> AgentRunResponse:
+        """Execute an agent run using CrewAI.
+
+        *input_text* is the user input.
+        *config* is a dict with keys ``llm_params``, ``tools`` and ``crewai_config``.
+
+        Returns :class:`AgentRunResponse` with ``status='completed'`` on success
+        or ``status='failed'`` with an error message.
+        """
+        # Validate input
+        if not input_text or not input_text.strip():
+            raise ValueError("input_text must not be empty or whitespace-only")
+
+        # Validate config
+        crewai_config = config.get("crewai_config")
+        if not crewai_config:
+            raise ValueError("config must contain 'crewai_config' with roles and tasks")
+
+        roles = crewai_config.get("roles", [])
+        tasks = crewai_config.get("tasks", [])
+
+        if not roles:
+            raise ValueError("crewai_config must contain at least one role")
+        if not tasks:
+            raise ValueError("crewai_config must contain at least one task")
+
+        llm_params = config.get("llm_params", {})
+        model = llm_params.get("model", DEFAULT_MODEL)
+        temperature = llm_params.get("temperature", DEFAULT_TEMPERATURE)
+        max_tokens = llm_params.get("max_tokens", DEFAULT_MAX_TOKENS)
+
+        # Lazy import via patchable helper
+        CrewCls, CrewAgentCls, CrewTaskCls, ChatOpenAI = _import_crewai_components()
+
+        # Build LLM
+        llm = ChatOpenAI(
+            model_name=model,
+            temperature=temperature,
+            max_tokens=max_tokens,
+        )
+
+        # Build agents from roles
+        agents: list[Any] = []
+        for role_def in roles:
+            agent = CrewAgentCls(
+                role=role_def.get("role", "Agent"),
+                goal=role_def.get("goal", "Process the input"),
+                backstory=role_def.get("backstory", "You are a helpful assistant."),
+                llm=llm,
+                tools=[],  # tools are wired in P3-3
+            )
+            agents.append(agent)
+
+        # Build tasks
+        crew_tasks: list[Any] = []
+        for i, task_def in enumerate(tasks):
+            assignee = agents[i % len(agents)]
+            crew_task = CrewTaskCls(
+                description=task_def.get("description", "Process the input"),
+                expected_output=task_def.get(
+                    "expected_output", "A well-structured response."
+                ),
+                agent=assignee,
+            )
+            crew_tasks.append(crew_task)
+
+        # Build crew and run
+        process = crewai_config.get("process", "sequential")
+        crew = CrewCls(agents=agents, tasks=crew_tasks, process=process)
+
+        try:
+            result = crew.kickoff(inputs={"input": input_text})
+            output = getattr(result, "raw", str(result))
+            return AgentRunResponse(output=output, status="completed", error=None)
+        except Exception as exc:
+            logger.exception("Agent run failed")
+            return AgentRunResponse(
+                output="",
+                status="failed",
+                error=str(exc),
+            )
+
+
+class MockAgentExecutor(BaseAgentExecutor):
+    """Test double that returns a canned output without calling CrewAI."""
+
+    def __init__(self, mock_output: str = "Mock agent output") -> None:
+        self._mock_output = mock_output
+
+    def run(self, input_text: str, config: dict[str, Any]) -> AgentRunResponse:
+        """Return the canned output without any real work."""
+        return AgentRunResponse(output=self._mock_output, status="completed", error=None)
