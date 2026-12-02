@@ -22,8 +22,8 @@
    12701
   ],
   "TASKS.md": [
-   1796231499.747,
-   9200
+   1796234644.366,
+   9197
   ],
   "alembic.ini": [
    1796060729.836,
@@ -114,12 +114,16 @@
    1577
   ],
   "app/services/__init__.py": [
-   1796231345.089,
-   459
+   1796234268.363,
+   521
   ],
   "app/services/agent_executor.py": [
-   1796231333.416,
-   11328
+   1796234498.533,
+   11961
+  ],
+  "app/services/openai_client.py": [
+   1796234138.904,
+   5353
   ],
   "app/tools/__init__.py": [
    1796231237.448,
@@ -182,8 +186,8 @@
    1347
   ],
   "tests/test_agent_executor.py": [
-   1796229824.416,
-   23318
+   1796234441.895,
+   25000
   ],
   "tests/test_app.py": [
    1796060729.837,
@@ -196,6 +200,10 @@
   "tests/test_auth_manager.py": [
    1796156723.714,
    8419
+  ],
+  "tests/test_openai_client.py": [
+   1796234570.913,
+   11993
   ],
   "tests/test_profile.py": [
    1796164078.005,
@@ -231,6 +239,30 @@
    "status": "open",
    "title": "Hard-coded password or secret"
   },
+  "40ce5e884f09": {
+   "advice": "Move the value to an environment variable or secret manager; never commit real credentials.",
+   "file": "tests/test_openai_client.py",
+   "first_seen": "2026-12-02 23:34",
+   "last_seen": "2026-12-02 23:34",
+   "line": 109,
+   "rule": "SEC004",
+   "severity": "medium",
+   "snippet": "\"api\u2026\": \"sk-\u2026\",",
+   "status": "open",
+   "title": "Hard-coded password or secret"
+  },
+  "51a257861cb0": {
+   "advice": "Move the value to an environment variable or secret manager; never commit real credentials.",
+   "file": "tests/test_openai_client.py",
+   "first_seen": "2026-12-02 23:34",
+   "last_seen": "2026-12-02 23:34",
+   "line": 294,
+   "rule": "SEC004",
+   "severity": "medium",
+   "snippet": "ori\u2026 = {\"api\u2026\": \"sk-\u2026\", \"model\": \"gpt\u2026\"}",
+   "status": "open",
+   "title": "Hard-coded password or secret"
+  },
   "5e16a06c6aec": {
    "advice": "Move the value to an environment variable or secret manager; never commit real credentials.",
    "file": "tests/test_auth_endpoints.py",
@@ -240,6 +272,18 @@
    "rule": "SEC004",
    "severity": "medium",
    "snippet": "pas\u2026\"Wro\u2026!\",",
+   "status": "open",
+   "title": "Hard-coded password or secret"
+  },
+  "a970af9e463f": {
+   "advice": "Move the value to an environment variable or secret manager; never commit real credentials.",
+   "file": "tests/test_openai_client.py",
+   "first_seen": "2026-12-02 23:34",
+   "last_seen": "2026-12-02 23:34",
+   "line": 218,
+   "rule": "SEC004",
+   "severity": "medium",
+   "snippet": "api\u2026\"sk-\u2026\",",
    "status": "open",
    "title": "Hard-coded password or secret"
   },
@@ -268,7 +312,7 @@
    "title": "Hard-coded password or secret"
   }
  },
- "last_scan": 1796231570.4115355,
+ "last_scan": 1796234699.8768196,
  "log": [
   {
    "at": "2026-11-28 07:14",
@@ -499,6 +543,14 @@
    "files": 7,
    "new": 0,
    "open": "4 open (4 medium)",
+   "resolved": 0,
+   "what": "after task: You have access to all the files in my project root director"
+  },
+  {
+   "at": "2026-12-02 23:34",
+   "files": 6,
+   "new": 3,
+   "open": "7 open (7 medium)",
    "resolved": 0,
    "what": "after task: You have access to all the files in my project root director"
   }

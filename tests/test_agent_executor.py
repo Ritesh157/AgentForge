@@ -58,12 +58,22 @@ class TestAgentExecutor:
         mock_crew = MagicMock()
         mock_crew_agent = MagicMock()
         mock_crew_task = MagicMock()
-        mock_chat = MagicMock()
+        mock_llm = MagicMock()
 
-        with patch(
-            "app.services.agent_executor._import_crewai_components",
-            return_value=(mock_crew, mock_crew_agent, mock_crew_task, mock_chat),
+        with (
+            patch(
+                "app.services.agent_executor._import_crewai_components",
+                return_value=(mock_crew, mock_crew_agent, mock_crew_task),
+            ),
+            patch(
+                "app.services.openai_client.OpenAIClient",
+            ) as MockClient,
         ):
+            mock_client_instance = MagicMock()
+            MockClient.return_value = mock_client_instance
+            mock_client_instance.get_llm.return_value = mock_llm
+            mock_client_instance.sanitize_llm_params.side_effect = lambda p: p
+
             mock_crew_instance = MagicMock()
             mock_crew.return_value = mock_crew_instance
             mock_crew_instance.kickoff.return_value = mock_crew_output
@@ -88,12 +98,22 @@ class TestAgentExecutor:
         mock_crew = MagicMock()
         mock_crew_agent = MagicMock()
         mock_crew_task = MagicMock()
-        mock_chat = MagicMock()
+        mock_llm = MagicMock()
 
-        with patch(
-            "app.services.agent_executor._import_crewai_components",
-            return_value=(mock_crew, mock_crew_agent, mock_crew_task, mock_chat),
+        with (
+            patch(
+                "app.services.agent_executor._import_crewai_components",
+                return_value=(mock_crew, mock_crew_agent, mock_crew_task),
+            ),
+            patch(
+                "app.services.openai_client.OpenAIClient",
+            ) as MockClient,
         ):
+            mock_client_instance = MagicMock()
+            MockClient.return_value = mock_client_instance
+            mock_client_instance.get_llm.return_value = mock_llm
+            mock_client_instance.sanitize_llm_params.side_effect = lambda p: p
+
             mock_crew_instance = MagicMock()
             mock_crew.return_value = mock_crew_instance
             mock_crew_instance.kickoff.side_effect = RuntimeError("LLM timeout")
@@ -207,7 +227,7 @@ class TestAgentExecutor:
         mock_crew_output = MagicMock()
         mock_crew_output.raw = "done"
 
-        mock_chat = MagicMock()
+        mock_llm = MagicMock()
 
         # Track agents and tasks passed to Crew()
         captured_agents: list[SimpleNamespace] = []
@@ -223,13 +243,23 @@ class TestAgentExecutor:
             captured_tasks.append(ns)
             return ns
 
-        with patch(
-            "app.services.agent_executor._import_crewai_components",
-        ) as mock_import:
+        with (
+            patch(
+                "app.services.agent_executor._import_crewai_components",
+            ) as mock_import,
+            patch(
+                "app.services.openai_client.OpenAIClient",
+            ) as MockClient,
+        ):
             mock_crew = MagicMock()
             mock_crew_agent = MagicMock(side_effect=crew_agent_side_effect)
             mock_crew_task = MagicMock(side_effect=crew_task_side_effect)
-            mock_import.return_value = (mock_crew, mock_crew_agent, mock_crew_task, mock_chat)
+            mock_import.return_value = (mock_crew, mock_crew_agent, mock_crew_task)
+
+            mock_client_instance = MagicMock()
+            MockClient.return_value = mock_client_instance
+            mock_client_instance.get_llm.return_value = mock_llm
+            mock_client_instance.sanitize_llm_params.side_effect = lambda p: p
 
             mock_crew_instance = MagicMock()
             mock_crew.return_value = mock_crew_instance
@@ -261,18 +291,28 @@ class TestAgentExecutor:
         mock_crew_output = MagicMock()
         mock_crew_output.raw = "done"
 
-        mock_chat = MagicMock()
+        mock_llm = MagicMock()
 
         def crew_agent_side_effect(**kwargs):
             return SimpleNamespace(**kwargs)
 
-        with patch(
-            "app.services.agent_executor._import_crewai_components",
-        ) as mock_import:
+        with (
+            patch(
+                "app.services.agent_executor._import_crewai_components",
+            ) as mock_import,
+            patch(
+                "app.services.openai_client.OpenAIClient",
+            ) as MockClient,
+        ):
             mock_crew = MagicMock()
             mock_crew_agent = MagicMock(side_effect=crew_agent_side_effect)
             mock_crew_task = MagicMock(side_effect=lambda **kw: SimpleNamespace(**kw))
-            mock_import.return_value = (mock_crew, mock_crew_agent, mock_crew_task, mock_chat)
+            mock_import.return_value = (mock_crew, mock_crew_agent, mock_crew_task)
+
+            mock_client_instance = MagicMock()
+            MockClient.return_value = mock_client_instance
+            mock_client_instance.get_llm.return_value = mock_llm
+            mock_client_instance.sanitize_llm_params.side_effect = lambda p: p
 
             mock_crew_instance = MagicMock()
             mock_crew.return_value = mock_crew_instance
@@ -498,6 +538,7 @@ class TestFakeAgentExecutor:
         def _patched_run(input_text: str, cfg: dict):
             from app.services.agent_executor import _import_crewai_components
             from app.schemas.agent_executor import AgentRunResponse
+            from app.services.openai_client import OpenAIClient
             from litellm.types.utils import Choices, Message, ModelResponse
 
             # First call returns non-Final-Answer, second call raises
@@ -514,13 +555,15 @@ class TestFakeAgentExecutor:
                     )
                 raise RuntimeError("Simulated LLM failure during retry")
 
-            CrewCls, CrewAgentCls, CrewTaskCls, ChatOpenAI = _import_crewai_components()
+            CrewCls, CrewAgentCls, CrewTaskCls = _import_crewai_components()
 
             with patch("litellm.completion", side_effect=_error_completion):
+                openai_client = OpenAIClient()
+                llm = openai_client.get_llm(model="gpt-4o", temperature=0.7)
                 agents = [
                     CrewAgentCls(
                         role="Agent", goal="G", backstory="B",
-                        llm=ChatOpenAI(model_name="gpt-4o", temperature=0.7, api_key="fake"),
+                        llm=llm,
                         tools=[], allow_code_execution=False,
                     )
                 ]
