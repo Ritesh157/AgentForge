@@ -38,6 +38,13 @@ class AgentRunStatus(BaseModel):
     created_at: str = Field(..., description="ISO timestamp when the run was created.")
 
 
+class AgentRunListResponse(BaseModel):
+    """List of agent runs (logs) for an agent."""
+
+    runs: list[AgentRunStatus] = Field(default_factory=list, description="All runs for this agent, newest first.")
+    total: int = Field(..., description="Total number of runs.")
+
+
 class AgentConfigSchema(BaseModel):
     """Agent configuration as consumed by the executor (from DB row to dict)."""
 
