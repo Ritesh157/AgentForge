@@ -56,6 +56,14 @@ class AgentListResponse(BaseModel):
     total: int
 
 
+class DeployResponse(BaseModel):
+    """Response for POST /api/agents/{id}/deploy."""
+
+    id: str
+    status: str
+    message: str
+
+
 class ErrorResponse(BaseModel):
     """Standard error response."""
 

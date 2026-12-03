@@ -26,6 +26,7 @@ from ..schemas.agent import (
     UpdateAgent,
     AgentResponse,
     AgentListResponse,
+    DeployResponse,
 )
 from ..schemas.agent_executor import AgentConfigSchema
 
@@ -227,3 +228,40 @@ def delete_agent(
 
     logger.info("Agent deleted: %s by user %s", agent_id, user.id)
     return {"detail": "Agent deleted"}
+
+
+# -----------------------------------------------------------------------
+# Deploy agent
+# -----------------------------------------------------------------------
+
+@router.post("/{agent_id}/deploy", status_code=status.HTTP_200_OK)
+def deploy_agent(
+    agent_id: str,
+    user: User = Depends(auth_manager.require_user),
+    db: Session = Depends(get_db),
+) -> DeployResponse:
+    """Mark an agent as deployed (must be draft first; must be the owner)."""
+    agent = db.query(Agent).filter(Agent.id == agent_id).first()
+    if agent is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Agent not found",
+        )
+    _check_ownership(agent, user)
+
+    if agent.status != "draft":
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Cannot deploy agent with status '{agent.status}'; only 'draft' agents can be deployed.",
+        )
+
+    agent.status = "deployed"
+    db.commit()
+    db.refresh(agent)
+
+    logger.info("Agent deployed: %s by user %s", agent_id, user.id)
+    return DeployResponse(
+        id=agent.id,
+        status=agent.status,
+        message="Agent deployed successfully",
+    )
