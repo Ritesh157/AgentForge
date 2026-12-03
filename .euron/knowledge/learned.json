@@ -52,9 +52,9 @@
   "python -m pytest -v 2>&1": {
    "fail": 0,
    "kind": "test",
-   "last": "2026-12-02",
+   "last": "2026-12-04",
    "last_code": 0,
-   "ok": 7
+   "ok": 8
   },
   "python -m pytest -v 2>&1 | tail -35": {
    "fail": 1,
@@ -69,6 +69,13 @@
    "last": "2026-12-04",
    "last_code": 0,
    "ok": 4
+  },
+  "python -m pytest -v 2>&1 | tail -5": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-04",
+   "last_code": 0,
+   "ok": 1
   },
   "python -m pytest -v 2>&1 | tail -50": {
    "fail": 0,
@@ -177,6 +184,13 @@
   },
   "python -m pytest tests/test_agents_deploy.py -v 2>&1": {
    "fail": 0,
+   "kind": "test",
+   "last": "2026-12-04",
+   "last_code": 0,
+   "ok": 1
+  },
+  "python -m pytest tests/test_agents_run.py -v 2>&1": {
+   "fail": 2,
    "kind": "test",
    "last": "2026-12-04",
    "last_code": 0,

@@ -22,6 +22,7 @@ class AgentLog(Base):
     timestamp = Column(DateTime(timezone=True), nullable=False, default=lambda: datetime.now(timezone.utc))
     input = Column(Text, nullable=True)
     output = Column(Text, nullable=True)
+    error = Column(Text, nullable=True, comment="Error message on failure")
     status = Column(String(20), nullable=False, default="running", comment="running | completed | failed")
 
     # Relationships
