@@ -7,15 +7,19 @@ Endpoints:
 - GET    /api/agents/{id}/   — get agent detail
 - PUT    /api/agents/{id}/   — update agent (partial)
 - DELETE /api/agents/{id}/   — delete agent
+- POST   /api/agents/{id}/deploy — mark agent as deployed
+- POST   /api/agents/{id}/run    — run agent (async background task)
 
 All endpoints require authentication. Only the owner can modify/delete their agents.
 """
 
 import logging
+import uuid
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
+from ..config import settings
 from ..database import get_db
 from ..auth_manager import auth_manager
 from ..models.user import User
@@ -28,7 +32,8 @@ from ..schemas.agent import (
     AgentListResponse,
     DeployResponse,
 )
-from ..schemas.agent_executor import AgentConfigSchema
+from ..schemas.agent_executor import AgentConfigSchema, AgentRunRequest, AgentRunStatus
+from ..models.agent_log import AgentLog
 
 logger = logging.getLogger("agentforge.routers.agents")
 
@@ -96,8 +101,6 @@ def create_agent(
     db: Session = Depends(get_db),
 ) -> AgentResponse:
     """Create a new agent. Sets owner to the current user and status to 'draft'."""
-    import uuid
-
     agent_id = str(uuid.uuid4())
     agent = Agent(
         id=agent_id,
@@ -160,8 +163,6 @@ def update_agent(
     db: Session = Depends(get_db),
 ) -> AgentResponse:
     """Update an agent (partial — only supplied fields are changed)."""
-    import uuid
-
     agent = db.query(Agent).filter(Agent.id == agent_id).first()
     if agent is None:
         raise HTTPException(
@@ -264,4 +265,118 @@ def deploy_agent(
         id=agent.id,
         status=agent.status,
         message="Agent deployed successfully",
+    )
+
+
+# -----------------------------------------------------------------------
+# Run agent (async background task)
+# -----------------------------------------------------------------------
+
+def _execute_agent(agent_id: str, run_id: str, input_text: str, db_url: str):
+    """Background task: run the agent and update the AgentLog row.
+
+    Opens its own DB session so it works outside the request lifecycle.
+    """
+    from sqlalchemy import create_engine
+    from sqlalchemy.orm import sessionmaker
+    from ..services.agent_executor import AgentExecutor
+
+    engine = create_engine(db_url, connect_args={"check_same_thread": False})
+    SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+    db = SessionLocal()
+
+    try:
+        log_entry = db.query(AgentLog).filter(AgentLog.id == run_id).first()
+        if log_entry is None:
+            logger.error("AgentLog %s not found for agent %s", run_id, agent_id)
+            return
+
+        agent = db.query(Agent).filter(Agent.id == agent_id).first()
+        if agent is None:
+            log_entry.status = "failed"
+            log_entry.error = "Agent no longer exists"
+            db.commit()
+            return
+
+        # Build executor config from the agent's stored config
+        executor = AgentExecutor()
+        llm_params = agent.config.llm_params if agent.config else {}
+        tools = agent.config.tools if agent.config else []
+        crewai_config = agent.config.crewai_config if agent.config else {}
+        config = executor.load_config(llm_params=llm_params, tools=tools, crewai_config=crewai_config)
+
+        try:
+            result = executor.run(input_text, config)
+            log_entry.status = result.status
+            log_entry.output = result.output
+            log_entry.error = result.error
+        except Exception as exc:
+            logger.exception("Agent run failed for agent %s", agent_id)
+            log_entry.status = "failed"
+            log_entry.error = str(exc)
+
+        db.commit()
+    except Exception:
+        logger.exception("Background task error for run %s", run_id)
+        try:
+            db.rollback()
+        except Exception:
+            pass
+    finally:
+        db.close()
+        engine.dispose()
+
+
+@router.post("/{agent_id}/run", status_code=status.HTTP_202_ACCEPTED)
+def run_agent(
+    agent_id: str,
+    body: AgentRunRequest,
+    background_tasks: BackgroundTasks,
+    user: User = Depends(auth_manager.require_user),
+    db: Session = Depends(get_db),
+) -> AgentRunStatus:
+    """Start an agent run as a background task.
+
+    Writes an AgentLog row with status='running' **before** executing,
+    then returns 202 immediately. The caller polls GET /runs/{run_id}.
+    """
+    agent = db.query(Agent).filter(Agent.id == agent_id).first()
+    if agent is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Agent not found",
+        )
+    _check_ownership(agent, user)
+
+    # Write the log row BEFORE execution (status='running')
+    run_id = str(uuid.uuid4())
+    log_entry = AgentLog(
+        id=run_id,
+        agent_id=agent_id,
+        input=body.input,
+        status="running",
+    )
+    db.add(log_entry)
+    db.commit()
+    db.refresh(log_entry)
+
+    # Schedule the actual execution in the background
+    background_tasks.add_task(
+        _execute_agent,
+        agent_id=agent_id,
+        run_id=run_id,
+        input_text=body.input,
+        db_url=str(settings.DATABASE_URL),
+    )
+
+    logger.info("Agent run started: run_id=%s for agent %s by user %s", run_id, agent_id, user.id)
+
+    return AgentRunStatus(
+        id=run_id,
+        agent_id=agent_id,
+        status="running",
+        input=body.input,
+        output=None,
+        error=None,
+        created_at=log_entry.timestamp.isoformat(),
     )
