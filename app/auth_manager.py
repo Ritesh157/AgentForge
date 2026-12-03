@@ -171,6 +171,39 @@ class AuthManager:
             )
         return user
 
+    def require_user(
+        self, db: Session = Depends(get_db), token: str = Depends(oauth2_scheme)
+    ) -> "User":
+        """FastAPI dependency: return the current user if authenticated.
+
+        Raises HTTPException(401) on invalid/missing token or if the user
+        is not found or inactive. No role check — any authenticated user.
+        """
+        from .models.user import User  # noqa: F401
+
+        if token is None:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Not authenticated",
+                headers={"WWW-Authenticate": "Bearer"},
+            )
+        payload = self.decode_token(token)
+        user_id: str = payload["sub"]
+        user = db.query(User).filter(User.id == user_id).first()
+        if user is None:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="User not found",
+                headers={"WWW-Authenticate": "Bearer"},
+            )
+        if not user.is_active:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Inactive account",
+                headers={"WWW-Authenticate": "Bearer"},
+            )
+        return user
+
     def require_role(
         self, db: Session, role: str, token: str = Depends(oauth2_scheme)
     ) -> "User":
@@ -181,6 +214,12 @@ class AuthManager:
         """
         from .models.user import User  # noqa: F401
 
+        if token is None:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Not authenticated",
+                headers={"WWW-Authenticate": "Bearer"},
+            )
         payload = self.decode_token(token)
         user_id: str = payload["sub"]
         user = db.query(User).filter(User.id == user_id).first()

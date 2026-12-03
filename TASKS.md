@@ -50,7 +50,7 @@
 
 | Task | Branch | Status |
 |---|---|---|
-| P4-1 · Agent CRUD — `GET/POST /api/agents/`, `GET/PUT/DELETE /api/agents/{id}/` | `feature/agent-crud-api` | Pending ❌ |
+| P4-1 · Agent CRUD — `GET/POST /api/agents/`, `GET/PUT/DELETE /api/agents/{id}/` | `feature/agent-crud-api` | Done ✅ |
 | P4-2 · `POST /api/agents/{id}/deploy` — mark agent `deployed`; ownership check | `feature/agent-deploy-api` | Pending ❌ |
 | P4-3 · `POST /api/agents/{id}/run` — async background task; write `AgentLog` row **before** executing | `feature/agent-run-api` | Pending ❌ |
 | P4-4 · `GET /api/agents/{id}/runs/` and `GET /api/agents/{id}/runs/{run_id}/` — status & logs | `feature/agent-logs-api` | Pending ❌ |

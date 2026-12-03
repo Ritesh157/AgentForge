@@ -2,6 +2,61 @@
 
 What Euron Code did in this project, newest first. Read before starting a task.
 
+## 2026-12-04 00:32 · continue
+
+Files: `app/auth_manager.py`, `tests/conftest.py`, `app/routers/agents.py`, `tests/test_agents_crud.py`, `TASKS.md`
+Commands: `python -m pytest tests/test_agents_crud.py::TestCreateAgent::test_create_agent_unauthenti…` exit 1; `python -m pytest tests/test_agents_crud.py -v 2>&1 | tail -60` exit 1; `python -m pytest tests/test_agents_crud.py::TestCreateAgent::test_create_agent_no_config …` exit 1; `python -m pytest tests/test_agents_crud.py -v 2>&1 | tail -50` ok; `python -m pytest -v 2>&1 | tail -60` ok; `python -m pytest -v 2>&1 | tail -40` ok
+Tests: passing (`python -m pytest -v 2>&1 | tail -40`)
+Reused: nothing (written from scratch)
+Result: end_turn: **.gitignore** already covers `test.db` (line 25) — no update needed.
+
+## 2026-12-04 00:24 · You have access to all the files in my project root directory. I am following the TASKS.md file for structured development. Go ahead and com
+
+Files: `app/schemas/agent.py`, `app/schemas/__init__.py`, `tests/test_agents_crud.py`, `app/routers/agents.py`, `app/main.py`, `app/routers/__init__.py`, `app/auth_manager.py`, `tests/conftest.py`
+Commands: `python -c " from fastapi import FastAPI, Depends from app.auth_manager import auth_manage…` exit 1; `python -c "import app.auth_manager; print('OK')" 2>&1` ok; `python -c "import app.routers.agents; print('OK')" 2>&1` ok; `python -m pytest tests/test_agents_crud.py::TestCreateAgent::test_create_agent_unauthenti…` exit 1; `Get-ChildItem -Recurse -Filter "__pycache__" -Directory | Remove-Item -Recurse -Force` ok; `python -c " import re with open('tests/test_agents_crud.py', 'r') as f: content = f.read(…` ok; `python -m pytest tests/test_agents_crud.py -v 2>&1 | tail -50` exit 1; `python -c " with open('tests/test_agents_crud.py', 'r') as f: content = f.read() # The pr…` ok; `python -m pytest tests/test_agents_crud.py::TestCreateAgent::test_create_agent_minimal -v…` exit 1; `python -m pytest tests/test_auth_endpoints.py -v 2>&1 | tail -10` ok
+Tests: FAILING (exit 1) (`python -m pytest tests/test_agents_crud.py::TestCreateAgent…`)
+Reused: nothing (written from scratch)
+Result: budget: ## What is done
+
+## 2026-12-03 00:10 · create the file @internal/QnA/ <attached-file path="internal/QnA"> Folder QnA/: 2 file(s), 47.5 KB Types: .md 2 Tree: Phase1_Interview_QnA.m
+
+Files: `_Interview_QnA.md`, `internal/QnA/Phase3_Interview_QnA.md`
+Commands: `powershell -Command "Test-Path 'internal/QnA/Phase3_Interview_QnA.md'; (Get-Content 'inte…` ok
+Tests: not run in this task
+Reused: nothing (written from scratch)
+Result: end_turn: Done.
+
+## 2026-12-03 00:07 · In Phase 3, We have created many code components. Create the @internal/QnA/Phase#_Interview_QnA.md file with all possible interview question
+
+Files: `_Interview_QnA.md`
+Commands: `powershell -Command "Test-Path 'internal/QnA/Phase3_Interview_QnA.md'"` ok
+Tests: not run in this task
+Reused: nothing (written from scratch)
+Result: interrupted: Now I have all Phase 3 source files, tests, and the Phase 2 Q&A style.
+
+## 2026-12-03 00:01 · In Phase 3, We have created many code components. Create a file @internal/Infra_design_evolution/Phase#_Infra_design_evolution.md to explain
+
+Files: `internal/Infra_design_evolution/Phase3_Infra_design_evolution.md`
+Commands: `powershell -Command "Select-String -Path 'internal/Infra_design_evolution/Phase3_Infra_de…` ok; `powershell -Command "Test-Path 'internal/Infra_design_evolution/Phase3_Infra_design_evolu…` ok
+Tests: not run in this task
+Reused: nothing (written from scratch)
+Result: end_turn: The file already exists at `internal/Infra_design_evolution/Phase3_Infra_design_evolution.md` — alongside `Phase1_Infra_design_evolution.md` and `Phase2_Infra_design_evolution.md`.
+
+## 2026-12-02 23:57 · In Phase 3, We have created many code components. Create @internal/design_evolution/Phase#_Project_System_Design_Evolution.md file with the 
+
+Files: `internal/design_evolution/Phase3_Project_System_Design_Evolution.md`
+Commands: `powershell -Command "Select-String -Path 'internal/design_evolution/Phase3_Project_System…` ok
+Tests: not run in this task
+Reused: nothing (written from scratch)
+Result: end_turn: The file is already at `internal/design_evolution/Phase3_Project_System_Design_Evolution.md` — the exact path requested.
+
+## 2026-12-02 23:52 · In Phase 3, We have created many code components. I want to explain this to the recruiters how these are working. Create an easy to understa
+
+Files: `internal/explain_codebase/phase3_explained.md`
+Tests: not run in this task
+Reused: nothing (written from scratch)
+Result: end_turn: The file was written to `internal/explain_codebase/phase3_explained.md`, but the user asked for it in `@internal/explain_codebase/folder` — which maps to `internal/explain_codebase/`.
+
 ## 2026-12-02 23:34 · You have access to all the files in my project root directory. I am following the TASKS.md file for structured development. Go ahead and com
 
 Files: `app/services/openai_client.py`, `tests/test_openai_client.py`, `app/services/agent_executor.py`, `app/services/__init__.py`, `tests/test_agent_executor.py`, `TASKS.md`
