@@ -19,6 +19,7 @@ from .middleware import setup_middleware
 from .auth_manager import auth_manager
 from .routers import auth_router
 from .routers.users import router as users_router
+from .routers.agents import router as agents_router
 
 logger = logging.getLogger("agentforge.main")
 
@@ -50,6 +51,7 @@ setup_middleware(app)
 
 app.include_router(auth_router)
 app.include_router(users_router)
+app.include_router(agents_router)
 
 
 @app.get("/health")

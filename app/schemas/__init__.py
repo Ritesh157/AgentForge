@@ -14,6 +14,14 @@ from .agent_executor import (
     AgentRunStatus,
     AgentConfigSchema,
 )
+from .agent import (
+    CreateAgent,
+    UpdateAgent,
+    AgentResponse,
+    AgentListResponse,
+    AgentConfigInput,
+    ErrorResponse,
+)
 
 __all__ = [
     "LoginRequest",
@@ -25,5 +33,11 @@ __all__ = [
     "AgentRunRequest",
     "AgentRunResponse",
     "AgentRunStatus",
+    "CreateAgent",
+    "UpdateAgent",
+    "AgentResponse",
     "AgentConfigSchema",
+    "AgentListResponse",
+    "AgentConfigInput",
+    "ErrorResponse",
 ]
