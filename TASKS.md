@@ -54,7 +54,7 @@
 | P4-2 · `POST /api/agents/{id}/deploy` — mark agent `deployed`; ownership check | `feature/agent-deploy-api` | Done ✅ |
 | P4-3 · `POST /api/agents/{id}/run` — async background task; write `AgentLog` row **before** executing | `feature/agent-run-api` | Done ✅ |
 | P4-4 · `GET /api/agents/{id}/runs/` and `GET /api/agents/{id}/runs/{run_id}/` — status & logs | `feature/agent-logs-api` | Done ✅ |
-| P4-5 · `GET /api/users/` — admin-only user list; custom 422→400 handler | `feature/admin-users-api` | Pending ❌ |
+| P4-5 · `GET /api/users/` — admin-only user list; custom 422→400 handler | `feature/admin-users-api` | Done ✅ |
 
 ---
 

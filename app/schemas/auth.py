@@ -63,3 +63,10 @@ class ProfileUpdateRequest(BaseModel):
 
     username: str | None = None
     email: str | None = None
+
+
+class UserListResponse(BaseModel):
+    """Response for admin-only GET /api/users/: list of all users."""
+
+    users: list[ProfileResponse]
+    total: int

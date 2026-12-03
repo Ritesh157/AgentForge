@@ -13,7 +13,7 @@ from sqlalchemy.orm import Session
 from app.auth_manager import auth_manager, oauth2_scheme
 from app.database import get_db
 from app.models.user import User
-from app.schemas.auth import ProfileResponse, ProfileUpdateRequest
+from app.schemas.auth import ProfileResponse, ProfileUpdateRequest, UserListResponse
 
 logger = logging.getLogger("agentforge.api")
 
@@ -96,3 +96,17 @@ def update_my_profile(
     db.refresh(user)
     logger.info("Profile updated for user %s", user.id)
     return _user_to_response(user)
+
+
+@router.get("", response_model=UserListResponse)
+def list_users(
+    db: Session = Depends(get_db),
+    token: str = Depends(oauth2_scheme),
+) -> UserListResponse:
+    """Return all registered users. Admin only."""
+    current_user = auth_manager.require_admin(db, token)
+    all_users = db.query(User).all()
+    return UserListResponse(
+        users=[_user_to_response(u) for u in all_users],
+        total=len(all_users),
+    )
