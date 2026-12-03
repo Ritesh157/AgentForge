@@ -8,7 +8,9 @@ Endpoints:
 - PUT    /api/agents/{id}/   — update agent (partial)
 - DELETE /api/agents/{id}/   — delete agent
 - POST   /api/agents/{id}/deploy — mark agent as deployed
-- POST   /api/agents/{id}/run    — run agent (async background task)
+- POST   /api/agents/{id}/run       — run agent (async background task)
+- GET    /api/agents/{id}/runs/     — list all runs for an agent
+- GET    /api/agents/{id}/runs/{run_id}/ — get status of a specific run
 
 All endpoints require authentication. Only the owner can modify/delete their agents.
 """
@@ -32,7 +34,7 @@ from ..schemas.agent import (
     AgentListResponse,
     DeployResponse,
 )
-from ..schemas.agent_executor import AgentConfigSchema, AgentRunRequest, AgentRunStatus
+from ..schemas.agent_executor import AgentConfigSchema, AgentRunRequest, AgentRunStatus, AgentRunListResponse
 from ..models.agent_log import AgentLog
 
 logger = logging.getLogger("agentforge.routers.agents")
@@ -380,3 +382,85 @@ def run_agent(
         error=None,
         created_at=log_entry.timestamp.isoformat(),
     )
+
+
+# -----------------------------------------------------------------------
+# Helper: convert an AgentLog row to AgentRunStatus
+# -----------------------------------------------------------------------
+
+def _log_to_run_status(log_entry: AgentLog) -> AgentRunStatus:
+    """Convert a DB AgentLog row to an AgentRunStatus dict."""
+    return AgentRunStatus(
+        id=log_entry.id,
+        agent_id=log_entry.agent_id,
+        status=log_entry.status,
+        input=log_entry.input,
+        output=log_entry.output,
+        error=log_entry.error,
+        created_at=log_entry.timestamp.isoformat() if log_entry.timestamp else "",
+    )
+
+
+# -----------------------------------------------------------------------
+# List runs for an agent
+# -----------------------------------------------------------------------
+
+@router.get("/{agent_id}/runs/")
+def list_runs(
+    agent_id: str,
+    user: User = Depends(auth_manager.require_user),
+    db: Session = Depends(get_db),
+) -> AgentRunListResponse:
+    """List all runs for an agent. Only the owner can view their agent's runs."""
+    agent = db.query(Agent).filter(Agent.id == agent_id).first()
+    if agent is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Agent not found",
+        )
+    _check_ownership(agent, user)
+
+    logs = (
+        db.query(AgentLog)
+        .filter(AgentLog.agent_id == agent_id)
+        .order_by(AgentLog.timestamp.desc())
+        .all()
+    )
+
+    return AgentRunListResponse(
+        runs=[_log_to_run_status(log) for log in logs],
+        total=len(logs),
+    )
+
+
+# -----------------------------------------------------------------------
+# Get a specific run
+# -----------------------------------------------------------------------
+
+@router.get("/{agent_id}/runs/{run_id}/")
+def get_run(
+    agent_id: str,
+    run_id: str,
+    user: User = Depends(auth_manager.require_user),
+    db: Session = Depends(get_db),
+) -> AgentRunStatus:
+    """Get status of a specific run. Only the agent's owner can view runs."""
+    agent = db.query(Agent).filter(Agent.id == agent_id).first()
+    if agent is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Agent not found",
+        )
+    _check_ownership(agent, user)
+
+    log_entry = db.query(AgentLog).filter(
+        AgentLog.id == run_id,
+        AgentLog.agent_id == agent_id,
+    ).first()
+    if log_entry is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Run not found",
+        )
+
+    return _log_to_run_status(log_entry)
