@@ -2,6 +2,14 @@
 
 What Euron Code did in this project, newest first. Read before starting a task.
 
+## 2026-12-05 23:47 · You have access to all the files in my project root directory. I am following the TASKS.md file for structured development. Go ahead and com
+
+Files: `tests/test_finance_templates.py`, `app/templates/finance.py`, `app/templates/__init__.py`, `app/main.py`, `TASKS.md`
+Commands: `Get-ChildItem tests | Select-Object Name; Get-Content .gitignore -ErrorAction SilentlyCon…` ok; `Get-ChildItem tests | Select-Object -ExpandProperty Name; Write-Host '---gitignore---'; i…` ok; `Get-ChildItem app/tools | Select-Object -ExpandProperty Name; git log --oneline -5; git s…` ok; `Select-String -Path TASKS.md -Pattern "P5-3|Pre-built|portfolio|finance" | Out-String -Wi…` ok; `Select-String -Path tests\*.py -Pattern "from app.services.agent_library import" | Out-St…` ok; `Select-String -Path tests\*.py,app\**\*.py -Pattern "agent_library\.|global.*library|seed…` ok; `python -m pytest tests/test_finance_templates.py -v 2>&1 | Select-Object -Last 40` ok; `python -m pytest 2>&1 | Select-Object -Last 8` ok; `git status --short` ok; `python -m pytest 2>&1 | Select-Object -Last 5` ok
+Tests: passing (`python -m pytest 2>&1 | Select-Object -Last 5`)
+Reused: nothing (written from scratch)
+Result: end_turn: Verified: `python -m pytest` → **274 passed, 0 failed** (the 1 warning is a pre-existing Pydantic deprecation from CrewAI, unrelated to this change).
+
 ## 2026-12-05 23:17 · You have access to all the files in my project root directory. I am following the TASKS.md file for structured development. Go ahead and com
 
 Files: `tests/test_library_api.py`, `app/schemas/library.py`, `app/routers/library.py`, `app/routers/__init__.py`, `app/main.py`, `TASKS.md`

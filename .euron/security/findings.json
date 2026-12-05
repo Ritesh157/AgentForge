@@ -22,8 +22,8 @@
    12701
   ],
   "TASKS.md": [
-   1796492764.876,
-   9176
+   1796494566.69,
+   9173
   ],
   "_Infra_design_evolution.md": [
    1796338586.994,
@@ -62,8 +62,8 @@
    1676
   ],
   "app/main.py": [
-   1796492652.259,
-   1806
+   1796494480.072,
+   2162
   ],
   "app/middleware.py": [
    1796064030.605,
@@ -152,6 +152,14 @@
   "app/services/openai_client.py": [
    1796235621.499,
    5520
+  ],
+  "app/templates/__init__.py": [
+   1796494477.25,
+   587
+  ],
+  "app/templates/finance.py": [
+   1796494465.602,
+   11090
   ],
   "app/tools/__init__.py": [
    1796233936.498,
@@ -285,6 +293,10 @@
    1796156723.714,
    8419
   ],
+  "tests/test_finance_templates.py": [
+   1796494435.714,
+   7396
+  ],
   "tests/test_library_api.py": [
    1796492672.209,
    7717
@@ -400,7 +412,7 @@
    "title": "Hard-coded password or secret"
   }
  },
- "last_scan": 1796492850.329939,
+ "last_scan": 1796494647.9003036,
  "log": [
   {
    "at": "2026-11-28 07:14",
@@ -797,6 +809,14 @@
   {
    "at": "2026-12-05 23:17",
    "files": 6,
+   "new": 0,
+   "open": "7 open (7 medium)",
+   "resolved": 0,
+   "what": "after task: You have access to all the files in my project root director"
+  },
+  {
+   "at": "2026-12-05 23:47",
+   "files": 5,
    "new": 0,
    "open": "7 open (7 medium)",
    "resolved": 0,
