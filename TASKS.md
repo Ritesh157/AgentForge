@@ -64,7 +64,7 @@
 
 | Task | Branch | Status |
 |---|---|---|
-| P5-1 · `AgentLibrary` registry — `list_templates()`, `get_template()`, DB-backed template store | `feature/agent-library-core` | Pending ❌ |
+| P5-1 · `AgentLibrary` registry — `list_templates()`, `get_template()`, DB-backed template store | `feature/agent-library-core` | Done ✅ |
 | P5-2 · `GET /api/library/` and `GET /api/library/{id}/` endpoints | `feature/agent-library-api` | Pending ❌ |
 | P5-3 · Pre-built finance agent templates (portfolio analyser, risk assessor, report generator) | `feature/finance-templates` | Pending ❌ |
 | P5-4 · Pre-built healthcare agent templates (clinical summariser, drug-interaction checker) | `feature/healthcare-templates` | Pending ❌ |
