@@ -133,6 +133,20 @@
    "last_code": 0,
    "ok": 3
   },
+  "python -m pytest 2>&1 | Select-Object -Last 12": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-05",
+   "last_code": 0,
+   "ok": 1
+  },
+  "python -m pytest 2>&1 | Select-Object -Last 15": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-05",
+   "last_code": 0,
+   "ok": 1
+  },
   "python -m pytest tests/test_admin_users.py -v 2>&1 | tail -20": {
    "fail": 1,
    "kind": "test",
@@ -306,6 +320,20 @@
    "kind": "test",
    "last": "2026-12-02",
    "last_code": 2,
+   "ok": 0
+  },
+  "python -m pytest tests/test_library_api.py -v 2>&1 | Select-Object -Last 20": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-05",
+   "last_code": 0,
+   "ok": 1
+  },
+  "python -m pytest tests/test_library_api.py -v 2>&1 | Select-Object -Last 30": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-05",
+   "last_code": 1,
    "ok": 0
   },
   "python -m pytest tests/test_openai_client.py tests/test_agent_executor.py -v 2>&1 | tail -60": {
