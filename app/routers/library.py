@@ -1,9 +1,11 @@
 """
-AgentForge — Agent Library Router (P5-2)
+AgentForge — Agent Library Router (P5-2, P5-5)
 
 Endpoints:
-- GET /api/library/       — list available agent templates
-- GET /api/library/{id}/  — get one template by id
+- GET  /api/library/            — list available agent templates
+- GET  /api/library/{id}/       — get one template by id
+- GET  /api/library/{id}/export — export a template as JSON
+- POST /api/library/import      — import a template from JSON
 
 All endpoints require authentication. Templates are read through the
 :class:`app.services.agent_library.AgentForgeAgentLibrary` registry;
@@ -16,7 +18,12 @@ from fastapi import APIRouter, Depends, HTTPException, Query, status
 
 from ..auth_manager import auth_manager
 from ..models.user import User
-from ..schemas.library import TemplateListResponse, TemplateResponse
+from ..schemas.library import (
+    TemplateExport,
+    TemplateImportResponse,
+    TemplateListResponse,
+    TemplateResponse,
+)
 from ..models.agent_template import AgentTemplate
 from ..services.agent_library import AgentForgeAgentLibrary, agent_library
 
@@ -81,3 +88,93 @@ def get_template(
             detail=f"Template '{template_id}' not found",
         )
     return _template_to_response(tpl)
+
+
+# -----------------------------------------------------------------------
+# Export template (P5-5)
+# -----------------------------------------------------------------------
+
+@router.get("/{template_id}/export")
+def export_template(
+    template_id: str,
+    user: User = Depends(auth_manager.require_user),
+    library: AgentForgeAgentLibrary = Depends(get_library),
+) -> TemplateExport:
+    """Export one active template as a portable JSON payload."""
+    try:
+        tpl = library.get_template(template_id)
+    except KeyError:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Template '{template_id}' not found",
+        )
+    return TemplateExport(
+        id=tpl.id,
+        name=tpl.name,
+        description=tpl.description,
+        category=tpl.category,
+        config=tpl.config or {},
+        is_official=bool(tpl.is_official),
+        created_at=tpl.created_at.isoformat() if tpl.created_at else None,
+    )
+
+
+# -----------------------------------------------------------------------
+# Import template (P5-5)
+# -----------------------------------------------------------------------
+
+@router.post("/import", status_code=status.HTTP_201_CREATED)
+def import_template(
+    payload: TemplateExport,
+    user: User = Depends(auth_manager.require_user),
+    library: AgentForgeAgentLibrary = Depends(get_library),
+) -> TemplateImportResponse:
+    """Import a template from a JSON payload (e.g. a previous export).
+
+    The imported template is always treated as a community template:
+    ``is_official`` from the payload is ignored (only maintainers ship
+    official templates).
+
+    Raises:
+        HTTPException 400: if ``id`` or ``name`` is missing/blank or
+            ``config`` is not a dict.
+        HTTPException 409: if the id is already registered with different
+            data (identical re-imports are idempotent).
+    """
+    if not payload.id or not payload.id.strip():
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Template 'id' must be a non-empty string",
+        )
+    if not payload.name or not payload.name.strip():
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Template 'name' must be a non-empty string",
+        )
+    try:
+        tpl = library.register(
+            {
+                "id": payload.id,
+                "name": payload.name,
+                "description": payload.description,
+                "category": payload.category,
+                "config": payload.config,
+                "is_official": False,  # imported templates are community-owned
+            }
+        )
+    except ValueError as exc:
+        message = str(exc)
+        if "already registered" in message:
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail=f"Template '{payload.id}' already exists with different data",
+            )
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=message,
+        )
+    logger.info("User %s imported template %s", user.username, tpl.id)
+    return TemplateImportResponse(
+        template=_template_to_response(tpl),
+        message=f"Template '{tpl.name}' imported successfully",
+    )

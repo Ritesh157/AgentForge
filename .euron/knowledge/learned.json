@@ -133,6 +133,13 @@
    "last_code": 0,
    "ok": 3
   },
+  "python -m pytest 2>&1 | Select-Object -Last 10": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-06",
+   "last_code": 0,
+   "ok": 1
+  },
   "python -m pytest 2>&1 | Select-Object -Last 12": {
    "fail": 0,
    "kind": "test",
@@ -153,6 +160,13 @@
    "last": "2026-12-06",
    "last_code": 0,
    "ok": 3
+  },
+  "python -m pytest 2>&1 | Select-Object -Last 5; Get-Content .gitignore": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-06",
+   "last_code": 0,
+   "ok": 1
   },
   "python -m pytest 2>&1 | Select-Object -Last 8": {
    "fail": 0,
@@ -363,6 +377,13 @@
    "last": "2026-12-05",
    "last_code": 1,
    "ok": 0
+  },
+  "python -m pytest tests/test_library_import_export.py -v 2>&1 | Select-Object -Last 30": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-06",
+   "last_code": 0,
+   "ok": 1
   },
   "python -m pytest tests/test_openai_client.py tests/test_agent_executor.py -v 2>&1 | tail -60": {
    "fail": 1,
