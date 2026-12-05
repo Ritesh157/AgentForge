@@ -1,6 +1,6 @@
 # Code map: AgentForge
 
-Built by Euron Code on 2026-12-03 21:40 from 63 files (39 source, 10 test). Local analysis, no model call. Rebuilt automatically when the code moves on.
+Built by Euron Code on 2026-12-05 06:47 from 74 files (46 source, 15 test). Local analysis, no model call. Rebuilt automatically when the code moves on.
 
 Stack: Python, FastAPI, pytest, SQLAlchemy, Streamlit, LangChain, Docker, Docker Compose
 
@@ -12,7 +12,7 @@ Stack: Python, FastAPI, pytest, SQLAlchemy, Streamlit, LangChain, Docker, Docker
 ```
 .euron/  (9 files)
 alembic/  (3 files)
-app/  (26 files)
+app/  (28 files)
   __init__.py
   auth_manager.py
   config.py
@@ -25,12 +25,12 @@ app/  (26 files)
   schemas/
   services/
   tools/
-internal/  (12 files)
+internal/  (16 files)
   design_evolution/
   explain_codebase/
   Infra_design_evolution/
   QnA/
-tests/  (10 files)
+tests/  (15 files)
 ui/  (2 files)
 alembic.ini
 CLAUDE.md
@@ -48,6 +48,15 @@ Entry points: app/main.py, ui/app.py
 ## HTTP routes
 - GET /health  (app/main.py)
 - GET /  (app/main.py)
+- GET /  (app/routers/agents.py)
+- POST /  (app/routers/agents.py)
+- GET /{agent_id}/  (app/routers/agents.py)
+- PUT /{agent_id}/  (app/routers/agents.py)
+- DELETE /{agent_id}/  (app/routers/agents.py)
+- POST /{agent_id}/deploy  (app/routers/agents.py)
+- POST /{agent_id}/run  (app/routers/agents.py)
+- GET /{agent_id}/runs/  (app/routers/agents.py)
+- GET /{agent_id}/runs/{run_id}/  (app/routers/agents.py)
 - POST /register  (app/routers/auth.py)
 - POST /login  (app/routers/auth.py)
 - GET /me  (app/routers/users.py)
@@ -61,10 +70,15 @@ Entry points: app/main.py, ui/app.py
 - `docker-compose.yml`
 - `requirements.txt`
 
-## Tests (10 files)
+## Tests (15 files)
 - `tests/__init__.py`
 - `tests/conftest.py`
+- `tests/test_admin_users.py`
 - `tests/test_agent_executor.py`
+- `tests/test_agents_crud.py`
+- `tests/test_agents_deploy.py`
+- `tests/test_agents_logs.py`
+- `tests/test_agents_run.py`
 - `tests/test_app.py`
 - `tests/test_auth_endpoints.py`
 - `tests/test_auth_manager.py`
@@ -73,27 +87,29 @@ Entry points: app/main.py, ui/app.py
 - `tests/test_rbac.py`
 - `tests/test_tools.py`
 
-## Source files (29 of 29 indexed)
+## Source files (31 of 31 indexed)
 - `app/__init__.py` (4 lines): AgentForge — FastAPI Backend
-- `app/auth_manager.py` (258 lines): AgentForge — Authentication Manager [AuthManager]
+- `app/auth_manager.py` (297 lines): AgentForge — Authentication Manager [AuthManager]
 - `app/config.py` (40 lines): AgentForge — Application Configuration [Settings]
 - `app/database.py` (32 lines): AgentForge — Database Connection [Base, get_db]
 - `app/logging_config.py` (54 lines): AgentForge — JSON Structured Logging [JsonFormatter, setup_logging]
-- `app/main.py` (64 lines): AgentForge — FastAPI Application Entry Point [lifespan, health_check, root]
+- `app/main.py` (66 lines): AgentForge — FastAPI Application Entry Point [lifespan, health_check, root]
 - `app/middleware.py` (61 lines): AgentForge — Global Middleware & Error Handling [setup_middleware]
 - `app/models/__init__.py` (22 lines): AgentForge — Models Package
 - `app/models/agent.py` (31 lines): AgentForge — Agent Model [Agent]
 - `app/models/agent_config.py` (27 lines): AgentForge — AgentConfig Model [AgentConfig]
-- `app/models/agent_log.py` (29 lines): AgentForge — AgentLog Model [AgentLog]
+- `app/models/agent_log.py` (30 lines): AgentForge — AgentLog Model [AgentLog]
 - `app/models/agent_template.py` (27 lines): AgentForge — AgentTemplate Model [AgentTemplate]
 - `app/models/audit_log.py` (27 lines): AgentForge — AuditLog Model [AuditLog]
 - `app/models/user.py` (33 lines): AgentForge — User Model [User]
-- `app/routers/__init__.py` (6 lines): AgentForge — API Routers Package"""
+- `app/routers/__init__.py` (7 lines): AgentForge — API Routers Package"""
+- `app/routers/agents.py` (467 lines): AgentForge — Agent CRUD Router [list_agents, create_agent, get_agent, update_agent, delete_agent, deploy_agent, run_agent, list_runs]
 - `app/routers/auth.py` (103 lines): AgentForge — Auth Router [register, login]
-- `app/routers/users.py` (98 lines): AgentForge — Users Router [get_my_profile, update_my_profile]
-- `app/schemas/__init__.py` (30 lines): AgentForge — Pydantic Schemas Package"""
-- `app/schemas/agent_executor.py` (47 lines): AgentForge — Agent Execution Schemas [AgentRunRequest, AgentRunResponse, AgentRunStatus, AgentConfigSchema]
-- `app/schemas/auth.py` (66 lines): AgentForge — Auth Schemas [RegisterRequest, RegisterResponse, LoginRequest, TokenResponse, ProfileResponse, ProfileUpdateRequest]
+- `app/routers/users.py` (112 lines): AgentForge — Users Router [get_my_profile, update_my_profile, list_users]
+- `app/schemas/__init__.py` (44 lines): AgentForge — Pydantic Schemas Package"""
+- `app/schemas/agent.py` (71 lines): AgentForge — Agent CRUD Schemas [AgentConfigInput, CreateAgent, UpdateAgent, AgentResponse, AgentListResponse, DeployResponse, ErrorResponse]
+- `app/schemas/agent_executor.py` (54 lines): AgentForge — Agent Execution Schemas [AgentRunRequest, AgentRunResponse, AgentRunStatus, AgentRunListResponse, AgentConfigSchema]
+- `app/schemas/auth.py` (73 lines): AgentForge — Auth Schemas [RegisterRequest, RegisterResponse, LoginRequest, TokenResponse, ProfileResponse, ProfileUpdateRequest, UserListResponse]
 - `app/services/__init__.py` (21 lines): AgentForge — Services Package
 - `app/services/agent_executor.py` (313 lines): AgentForge — AgentExecutor Service [BaseAgentExecutor, AgentExecutor, FakeAgentExecutor, MockAgentExecutor]
 - `app/services/openai_client.py` (168 lines): AgentForge — OpenAI API Client [OpenAIClient]
