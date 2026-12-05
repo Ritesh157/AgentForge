@@ -22,6 +22,7 @@ from .routers.users import router as users_router
 from .routers.agents import router as agents_router
 from .routers.library import router as library_router
 from .templates.finance import seed_finance_templates
+from .templates.healthcare import seed_healthcare_templates
 
 logger = logging.getLogger("agentforge.main")
 
@@ -33,6 +34,7 @@ def seed_builtin_templates() -> None:
     so this can run on every startup.
     """
     seed_finance_templates()
+    seed_healthcare_templates()
 
 
 @asynccontextmanager

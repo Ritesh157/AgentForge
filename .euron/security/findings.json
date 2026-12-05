@@ -22,8 +22,8 @@
    12701
   ],
   "TASKS.md": [
-   1796494566.69,
-   9173
+   1796495445.035,
+   9170
   ],
   "_Infra_design_evolution.md": [
    1796338586.994,
@@ -62,8 +62,8 @@
    1676
   ],
   "app/main.py": [
-   1796494480.072,
-   2162
+   1796495356.739,
+   2256
   ],
   "app/middleware.py": [
    1796064030.605,
@@ -154,12 +154,16 @@
    5520
   ],
   "app/templates/__init__.py": [
-   1796494477.25,
-   587
+   1796495354.7,
+   943
   ],
   "app/templates/finance.py": [
    1796494465.602,
    11090
+  ],
+  "app/templates/healthcare.py": [
+   1796495347.218,
+   10264
   ],
   "app/tools/__init__.py": [
    1796233936.498,
@@ -297,6 +301,10 @@
    1796494435.714,
    7396
   ],
+  "tests/test_healthcare_templates.py": [
+   1796495319.772,
+   8109
+  ],
   "tests/test_library_api.py": [
    1796492672.209,
    7717
@@ -412,7 +420,7 @@
    "title": "Hard-coded password or secret"
   }
  },
- "last_scan": 1796494647.9003036,
+ "last_scan": 1796495530.682196,
  "log": [
   {
    "at": "2026-11-28 07:14",
@@ -816,6 +824,14 @@
   },
   {
    "at": "2026-12-05 23:47",
+   "files": 5,
+   "new": 0,
+   "open": "7 open (7 medium)",
+   "resolved": 0,
+   "what": "after task: You have access to all the files in my project root director"
+  },
+  {
+   "at": "2026-12-06 00:02",
    "files": 5,
    "new": 0,
    "open": "7 open (7 medium)",
