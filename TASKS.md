@@ -67,7 +67,7 @@
 | P5-1 · `AgentLibrary` registry — `list_templates()`, `get_template()`, DB-backed template store | `feature/agent-library-core` | Done ✅ |
 | P5-2 · `GET /api/library/` and `GET /api/library/{id}/` endpoints | `feature/agent-library-api` | Done ✅ |
 | P5-3 · Pre-built finance agent templates (portfolio analyser, risk assessor, report generator) | `feature/finance-templates` | Done ✅ |
-| P5-4 · Pre-built healthcare agent templates (clinical summariser, drug-interaction checker) | `feature/healthcare-templates` | Pending ❌ |
+| P5-4 · Pre-built healthcare agent templates (clinical summariser, drug-interaction checker) | `feature/healthcare-templates` | Done ✅ |
 | P5-5 · Template import / export — `POST /api/library/import`, `GET /api/library/{id}/export` | `feature/template-import-export` | Pending ❌ |
 
 ---
