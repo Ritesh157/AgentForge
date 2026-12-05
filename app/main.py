@@ -21,14 +21,25 @@ from .routers import auth_router
 from .routers.users import router as users_router
 from .routers.agents import router as agents_router
 from .routers.library import router as library_router
+from .templates.finance import seed_finance_templates
 
 logger = logging.getLogger("agentforge.main")
+
+
+def seed_builtin_templates() -> None:
+    """Register all built-in official templates into the global library.
+
+    Idempotent: the library treats identical re-registration as a no-op,
+    so this can run on every startup.
+    """
+    seed_finance_templates()
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Create tables on startup (dev only); production uses Alembic migrations."""
     setup_logging()
+    seed_builtin_templates()
     if settings.APP_ENV == "development":
         try:
             Base.metadata.create_all(bind=engine)
