@@ -545,18 +545,21 @@ GENERAL_SKILL_NAMES: list[str] = [
 
 
 def register_general_skills() -> list[str]:
-    """Register the general skills into the global tool registry.
+    """Register the general skills into the global registries.
 
-    Idempotent: the registry treats re-registering the same class as a
-    no-op, so this is safe to call on every application start.
+    Registers into the versioned skill registry (P6-5, ``skill_registry``)
+    and mirrors into the plain ``tool_registry``. Idempotent: both registries
+    treat re-registering the same class as a no-op, so this is safe to call
+    on every application start.
 
     Returns:
         The registered skill names.
     """
-    from app.tools.registry import tool_registry as registry
+    from app.skills.registry import skill_registry
 
     for skill_cls in GENERAL_SKILLS:
-        registry.register(skill_cls)
+        skill_registry.register(skill_cls)
+    skill_registry.sync_to_tool_registry()
     logger.info(
         "Registered %d general skills: %s",
         len(GENERAL_SKILLS),

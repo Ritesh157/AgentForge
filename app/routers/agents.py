@@ -75,6 +75,29 @@ def _check_ownership(agent: Agent, user: User) -> None:
         )
 
 
+def _validate_tool_pins(tools: list[str]) -> list[str]:
+    """Validate skill version pins (P6-5) and return them normalised.
+
+    Each entry must be ``"name"`` or ``"name@version"`` and must resolve
+    to a registered skill version in the global skill registry. Bare
+    names are normalised to explicit pins at their registered version
+    (e.g. ``"risk_assessment"`` -> ``"risk_assessment@1.0.0"``).
+
+    Raises:
+        HTTPException 400: On a malformed pin, unknown skill or version
+            that is not registered.
+    """
+    from ..skills.registry import SkillVersionMismatch, skill_registry
+
+    try:
+        return skill_registry.validate(tools)
+    except SkillVersionMismatch as exc:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Invalid tool pin: {exc}",
+        )
+
+
 # -----------------------------------------------------------------------
 # List agents
 # -----------------------------------------------------------------------
@@ -120,7 +143,7 @@ def create_agent(
             id=str(uuid.uuid4()),
             agent_id=agent_id,
             llm_params=body.config.llm_params or {},
-            tools=body.config.tools or [],
+            tools=_validate_tool_pins(body.config.tools or []),
             crewai_config=body.config.crewai_config or {},
         )
         db.add(config)
@@ -185,9 +208,10 @@ def update_agent(
 
     # Update config if provided (replaces the whole config)
     if body.config is not None:
+        tools = _validate_tool_pins(body.config.tools or [])
         if agent.config:
             agent.config.llm_params = body.config.llm_params or {}
-            agent.config.tools = body.config.tools or []
+            agent.config.tools = tools
             agent.config.crewai_config = body.config.crewai_config or {}
         else:
             # Agent had no config — create one
@@ -195,7 +219,7 @@ def update_agent(
                 id=str(uuid.uuid4()),
                 agent_id=agent_id,
                 llm_params=body.config.llm_params or {},
-                tools=body.config.tools or [],
+                tools=tools,
                 crewai_config=body.config.crewai_config or {},
             )
             db.add(config)

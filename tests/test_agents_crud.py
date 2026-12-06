@@ -14,6 +14,19 @@ import pytest
 import uuid
 
 
+@pytest.fixture(autouse=True)
+def _register_builtin_skills_for_api_tests():
+    """The app registers its built-in skills on startup (lifespan).
+
+    ASGITransport does not run the lifespan, so tests that exercise the
+    skill-version validation (P6-5) must register them explicitly.
+    Idempotent: re-registering the same classes is a no-op.
+    """
+    from app.main import register_builtin_skills
+
+    register_builtin_skills()
+
+
 # -----------------------------------------------------------------------
 # POST /api/agents/
 # -----------------------------------------------------------------------
@@ -41,7 +54,7 @@ class TestCreateAgent:
             "domain": "finance",
             "config": {
                 "llm_params": {"temperature": 0.3, "model": "gpt-4"},
-                "tools": ["calculator"],
+                "tools": ["portfolio_analysis"],
                 "crewai_config": {"process": "sequential"},
             },
         }
@@ -53,7 +66,19 @@ class TestCreateAgent:
         assert data["domain"] == "finance"
         assert data["status"] == "draft"
         assert data["config"]["llm_params"]["temperature"] == 0.3
-        assert data["config"]["tools"] == ["calculator"]
+        # P6-5: bare tool names are normalised to explicit version pins
+        assert data["config"]["tools"] == ["portfolio_analysis@1.0.0"]
+
+    @pytest.mark.anyio
+    async def test_create_agent_unknown_tool_rejected(self, client, token_a):
+        """P6-5: tools must reference registered skills (400 otherwise)."""
+        payload = {
+            "name": "Bad Tool Agent",
+            "config": {"tools": ["calculator"]},
+        }
+        resp = await client.post("/api/agents/", json=payload, headers={"Authorization": f"Bearer {token_a}"})
+        assert resp.status_code == 400
+        assert "detail" in resp.json()
 
     @pytest.mark.anyio
     async def test_create_agent_no_config(self, client, token_a):
@@ -248,14 +273,15 @@ class TestUpdateAgent:
         agent_id = create_resp.json()["id"]
         new_config = {
             "llm_params": {"temperature": 0.5, "model": "gpt-4o"},
-            "tools": ["search", "calculator"],
+            # P6-5: tools must be registered skills; pins are normalised
+            "tools": ["document_qa@1.0.0", "data_extraction"],
             "crewai_config": {"process": "hierarchical"},
         }
         resp = await client.put(f"/api/agents/{agent_id}/", json={"config": new_config}, headers={"Authorization": f"Bearer {token_a}"})
         assert resp.status_code == 200
         data = resp.json()
         assert data["config"]["llm_params"]["temperature"] == 0.5
-        assert data["config"]["tools"] == ["search", "calculator"]
+        assert data["config"]["tools"] == ["document_qa@1.0.0", "data_extraction@1.0.0"]
 
     @pytest.mark.anyio
     async def test_update_agent_partial(self, client, token_a):
@@ -350,7 +376,7 @@ class TestDeleteAgent:
     async def test_delete_agent_cascades_config_and_logs(self, client, token_a):
         create_resp = await client.post("/api/agents/", json={
             "name": "Cascade Test",
-            "config": {"llm_params": {"temperature": 0.7}, "tools": ["tool-a"], "crewai_config": {}},
+            "config": {"llm_params": {"temperature": 0.7}, "tools": ["document_qa"], "crewai_config": {}},
         }, headers={"Authorization": f"Bearer {token_a}"})
         agent_id = create_resp.json()["id"]
         await client.delete(f"/api/agents/{agent_id}/", headers={"Authorization": f"Bearer {token_a}"})

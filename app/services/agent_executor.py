@@ -151,9 +151,11 @@ class AgentExecutor(BaseAgentExecutor):
         tools = []
         if config.get("tools"):
             try:
-                from app.tools import tool_registry
+                # P6-5: tools may be version pins ("name" or "name@version");
+                # the versioned skill registry resolves them.
+                from app.skills.registry import skill_registry
 
-                tools = tool_registry.resolve_tool_names(config["tools"])
+                tools = skill_registry.resolve(config["tools"])
             except Exception:
                 logger.warning("Failed to resolve tools, continuing without them")
 
