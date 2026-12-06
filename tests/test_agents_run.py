@@ -59,6 +59,7 @@ class TestRunAgentHappyPath:
         data = resp.json()
         assert data["status"] == "running"
         assert data["agent_id"] == agent_id
+        # No PHI in the input → stored/echoed unchanged
         assert data["input"] == "What is the capital of France?"
         assert "id" in data
         assert "created_at" in data

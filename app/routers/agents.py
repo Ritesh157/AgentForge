@@ -350,12 +350,20 @@ def run_agent(
         )
     _check_ownership(agent, user)
 
+    # PHI masking (hard rule): identifiers stay out of logs. Store the
+    # MASKED input in the AgentLog row and the run-status response; the
+    # original is passed to the executor only, which masks again before
+    # the OpenAI call and restores tokens in the output.
+    from ..services.phi_masking import PHIMasker
+
+    mask_result = PHIMasker().mask(body.input)
+
     # Write the log row BEFORE execution (status='running')
     run_id = str(uuid.uuid4())
     log_entry = AgentLog(
         id=run_id,
         agent_id=agent_id,
-        input=body.input,
+        input=mask_result.masked_text,
         status="running",
     )
     db.add(log_entry)
@@ -377,7 +385,7 @@ def run_agent(
         id=run_id,
         agent_id=agent_id,
         status="running",
-        input=body.input,
+        input=mask_result.masked_text,
         output=None,
         error=None,
         created_at=log_entry.timestamp.isoformat(),
