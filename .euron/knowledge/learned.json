@@ -71,11 +71,11 @@
    "ok": 0
   },
   "python -m pytest -q 2>&1 | Select-Object -Last 3": {
-   "fail": 0,
+   "fail": 1,
    "kind": "test",
    "last": "2026-12-07",
    "last_code": 0,
-   "ok": 1
+   "ok": 2
   },
   "python -m pytest -q 2>&1 | Select-Object -Last 4": {
    "fail": 1,
@@ -85,11 +85,11 @@
    "ok": 2
   },
   "python -m pytest -q 2>&1 | Select-Object -Last 5": {
-   "fail": 0,
+   "fail": 1,
    "kind": "test",
    "last": "2026-12-07",
    "last_code": 0,
-   "ok": 1
+   "ok": 2
   },
   "python -m pytest -v 2>&1": {
    "fail": 0,
@@ -287,6 +287,13 @@
    "last_code": 2,
    "ok": 0
   },
+  "python -m pytest tests/test_agents_crud.py -q 2>&1 | Select-String -Pattern \"assert|Error|FAILED|status_code|tools\" -Co\u2026": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-07",
+   "last_code": 1,
+   "ok": 0
+  },
   "python -m pytest tests/test_agents_crud.py -v 2>&1": {
    "fail": 1,
    "kind": "test",
@@ -307,6 +314,13 @@
    "last": "2026-12-04",
    "last_code": 1,
    "ok": 1
+  },
+  "python -m pytest tests/test_agents_crud.py::TestCreateAgent::test_create_agent_full -q 2>&1 | Select-String -Pattern \"d\u2026": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-07",
+   "last_code": 1,
+   "ok": 0
   },
   "python -m pytest tests/test_agents_crud.py::TestCreateAgent::test_create_agent_minimal -v 2>&1": {
    "fail": 2,
@@ -615,6 +629,62 @@
    "last": "2026-12-02",
    "last_code": 0,
    "ok": 1
+  },
+  "python -m pytest tests/test_skill_versioning.py -q 2>&1 | Select-Object -Last 10": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-07",
+   "last_code": 1,
+   "ok": 0
+  },
+  "python -m pytest tests/test_skill_versioning.py -q 2>&1 | Select-Object -Last 12": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-07",
+   "last_code": 1,
+   "ok": 0
+  },
+  "python -m pytest tests/test_skill_versioning.py -q 2>&1 | Select-Object -Last 6": {
+   "fail": 2,
+   "kind": "test",
+   "last": "2026-12-07",
+   "last_code": 0,
+   "ok": 1
+  },
+  "python -m pytest tests/test_skill_versioning.py -q 2>&1 | Select-String \"FAILED\"": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-07",
+   "last_code": 1,
+   "ok": 0
+  },
+  "python -m pytest tests/test_skill_versioning.py -q 2>&1 | Select-String \"FAILED\" | Select-Object -First 12; python -c \"\u2026": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-07",
+   "last_code": 0,
+   "ok": 1
+  },
+  "python -m pytest tests/test_skill_versioning.py -x -q 2>&1 | Select-Object -Last 5": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-07",
+   "last_code": 2,
+   "ok": 0
+  },
+  "python -m pytest tests/test_skill_versioning.py::TestBaseSkillVersion::test_default_version_is_1_0_0 tests/test_skill_v\u2026": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-07",
+   "last_code": 4294967295,
+   "ok": 0
+  },
+  "python -m pytest tests/test_skill_versioning.py::TestSkillRegistry::test_register_same_name_different_version_conflicts\u2026": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-07",
+   "last_code": 1,
+   "ok": 0
   },
   "python -m pytest tests/test_tools.py -v 2>&1": {
    "fail": 2,

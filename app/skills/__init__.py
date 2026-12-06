@@ -12,6 +12,8 @@ P6-3 adds the healthcare skills: ``clinical_summarization``,
 ``drug_interaction_check`` and ``diagnostic_assist``.
 P6-4 adds the general skills: ``document_qa``, ``data_extraction``,
 ``report_generation`` and ``web_search``.
+P6-5 adds skill versioning: agents pin to ``name`` or ``name@version``
+in ``AgentConfig.tools``; :data:`skill_registry` resolves the pins.
 
 Usage:
     from app.skills import (
@@ -52,6 +54,13 @@ from .general import (
     WebSearchSkill,
     register_general_skills,
 )
+from .registry import (
+    DEFAULT_SKILL_VERSION,
+    SkillRegistry,
+    SkillVersionMismatch,
+    parse_tool_pin,
+    skill_registry,
+)
 
 __all__ = [
     "BaseSkill",
@@ -75,4 +84,9 @@ __all__ = [
     "register_finance_skills",
     "register_general_skills",
     "register_healthcare_skills",
+    "DEFAULT_SKILL_VERSION",
+    "SkillRegistry",
+    "SkillVersionMismatch",
+    "parse_tool_pin",
+    "skill_registry",
 ]

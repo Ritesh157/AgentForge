@@ -2,6 +2,22 @@
 
 What Euron Code did in this project, newest first. Read before starting a task.
 
+## 2026-12-07 01:00 · y
+
+Files: `tests/test_skill_versioning.py`, `app/skills/registry.py`, `tests/test_agents_crud.py`, `TASKS.md`
+Commands: `python -m pytest tests/test_skill_versioning.py -q 2>&1 | Select-Object -Last 6` ok; `python -m pytest -q 2>&1 | Select-Object -Last 5` ok; `python -m pytest tests/test_agents_crud.py::TestCreateAgent::test_create_agent_full -q 2>…` exit 1; `python -m pytest -q 2>&1 | Select-Object -Last 3` ok; `python -m pytest tests/test_agents_crud.py -q 2>&1 | Select-String -Pattern "assert|Error…` exit 1; `(Get-Content TASKS.md -Raw) -replace '\| P6-5 · Skill versioning — agents pin to a skill …` ok; `git status --short 2>&1 | Select-Object -First 20` ok
+Tests: passing (`python -m pytest -q 2>&1 | Select-Object -Last 5`)
+Reused: nothing (written from scratch)
+Result: end_turn: **Verified: `python -m pytest` → 475 passed, 0 failed** (exit code 0, ~72s).
+
+## 2026-12-07 00:51 · You have access to all the files in my project root directory. I am following the TASKS.md file for structured development. Go ahead and com
+
+Files: `tests/test_skill_versioning.py`, `app/skills/base_skill.py`, `app/skills/registry.py`, `app/skills/finance.py`, `app/skills/healthcare.py`, `app/skills/general.py`, `app/skills/__init__.py`, `app/services/agent_executor.py`, `app/routers/agents.py`
+Commands: `Select-String -Path TASKS.md -Pattern "P6-5" -Context 5,30` ok; `python -m pytest tests/test_skill_versioning.py -x -q 2>&1 | Select-Object -Last 5` exit 2; `python -m pytest tests/test_skill_versioning.py -q 2>&1 | Select-Object -Last 10` exit 1; `python -m pytest tests/test_skill_versioning.py -q 2>&1 | Select-String "FAILED" | Select…` ok; `python -m pytest tests/test_skill_versioning.py -q 2>&1 | Select-Object -Last 12` exit 1; `python -m pytest tests/test_skill_versioning.py -q 2>&1 | Select-Object -Last 6` exit 1; `python -m pytest tests/test_skill_versioning.py::TestBaseSkillVersion::test_default_versi…` exit 4294967295; `python -m pytest tests/test_skill_versioning.py::TestSkillRegistry::test_register_same_na…` exit 1; `python -m pytest tests/test_skill_versioning.py -q 2>&1 | Select-String "FAILED"` exit 1
+Tests: FAILING (exit 1) (`python -m pytest tests/test_skill_versioning.py -q 2>&1 | S…`)
+Reused: nothing (written from scratch)
+Result: stuck: ## Status report
+
 ## 2026-12-07 00:33 · You have access to all the files in my project root directory. I am following the TASKS.md file for structured development. Go ahead and com
 
 Files: `tests/test_general_skills.py`, `app/skills/general.py`, `app/skills/__init__.py`, `app/main.py`, `TASKS.md`

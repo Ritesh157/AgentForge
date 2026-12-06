@@ -45,6 +45,15 @@ class BaseSkill(AgentForgeBaseTool, ABC):
     domain: str | None = None
     tags: list[str] = []
 
+    skill_version: str = "1.0.0"
+    """Semver version this skill class implements (P6-5).
+
+    Agents pin to a version in ``AgentConfig.tools`` as ``name`` or
+    ``name@version`` (e.g. ``portfolio_analysis@1.0.0``); the global
+    skill registry resolves pins to the class registered for that
+    version. Bump this when the skill's input/output contract changes.
+    """
+
     @abstractmethod
     def execute(self, input_data: Any) -> dict[str, Any]:
         """Perform the skill's analysis and return structured output.

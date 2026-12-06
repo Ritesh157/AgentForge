@@ -22,8 +22,8 @@
    12701
   ],
   "TASKS.md": [
-   1796583732.636,
-   9155
+   1796585304.794,
+   9152
   ],
   "_Infra_design_evolution.md": [
    1796338586.994,
@@ -102,8 +102,8 @@
    241
   ],
   "app/routers/agents.py": [
-   1796580009.533,
-   16145
+   1796584714.825,
+   17056
   ],
   "app/routers/auth.py": [
    1796158460.906,
@@ -142,8 +142,8 @@
    675
   ],
   "app/services/agent_executor.py": [
-   1796579981.325,
-   12564
+   1796584695.678,
+   12707
   ],
   "app/services/agent_library.py": [
    1796492477.006,
@@ -158,24 +158,28 @@
    7135
   ],
   "app/skills/__init__.py": [
-   1796583208.836,
-   2257
+   1796584689.856,
+   2670
   ],
   "app/skills/base_skill.py": [
-   1796580689.346,
-   4018
+   1796584628.497,
+   4512
   ],
   "app/skills/finance.py": [
-   1796580730.071,
-   17115
+   1796584670.367,
+   17253
   ],
   "app/skills/general.py": [
-   1796583635.958,
-   20300
+   1796584674.108,
+   21030
   ],
   "app/skills/healthcare.py": [
-   1796582192.306,
-   20636
+   1796584672.337,
+   21373
+  ],
+  "app/skills/registry.py": [
+   1796584930.119,
+   12113
   ],
   "app/templates/__init__.py": [
    1796495877.036,
@@ -310,8 +314,8 @@
    9341
   ],
   "tests/test_agents_crud.py": [
-   1796325138.846,
-   18273
+   1796585201.117,
+   19427
   ],
   "tests/test_agents_deploy.py": [
    1796325991.54,
@@ -380,6 +384,10 @@
   "tests/test_rbac.py": [
    1796159335.633,
    6395
+  ],
+  "tests/test_skill_versioning.py": [
+   1796584927.504,
+   15553
   ],
   "tests/test_tools.py": [
    1796233936.498,
@@ -480,7 +488,7 @@
    "title": "Hard-coded password or secret"
   }
  },
- "last_scan": 1796583822.162361,
+ "last_scan": 1796585424.9443567,
  "log": [
   {
    "at": "2026-11-28 07:14",
@@ -977,6 +985,22 @@
    "open": "7 open (7 medium)",
    "resolved": 0,
    "what": "after task: You have access to all the files in my project root director"
+  },
+  {
+   "at": "2026-12-07 00:51",
+   "files": 9,
+   "new": 0,
+   "open": "7 open (7 medium)",
+   "resolved": 0,
+   "what": "after task: You have access to all the files in my project root director"
+  },
+  {
+   "at": "2026-12-07 01:00",
+   "files": 4,
+   "new": 0,
+   "open": "7 open (7 medium)",
+   "resolved": 0,
+   "what": "after task: y"
   }
  ]
 }

@@ -82,7 +82,7 @@
 | P6-2 · Finance skills — `portfolio_analysis`, `risk_assessment`, `financial_reporting`, `market_research` | `feature/finance-skills` | Done ✅ |
 | P6-3 · Healthcare skills — `clinical_summarization`, `drug_interaction_check`, `diagnostic_assist` | `feature/healthcare-skills` | Done ✅ |
 | P6-4 · General skills — `document_qa`, `data_extraction`, `report_generation`, `web_search` | `feature/general-skills` | Done ✅ |
-| P6-5 · Skill versioning — agents pin to a skill version in `AgentConfig.tools` | `feature/skill-versioning` | Pending ❌ |
+| P6-5 · Skill versioning — agents pin to a skill version in `AgentConfig.tools` | `feature/skill-versioning` | Done ✅ |
 
 ---
 
