@@ -1,9 +1,23 @@
 {
  "commands": {
+  "Get-ChildItem internal/Infra_design_evolution | ForEach-Object { \"{0} {1} bytes\" -f $_.Name, $_.Length }; python -m pyt\u2026": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-07",
+   "last_code": 0,
+   "ok": 1
+  },
   "Get-ChildItem internal/Infra_design_evolution | ForEach-Object { $_.Name }; python -m pytest 2>&1 | Select-Object -Last\u2026": {
    "fail": 0,
    "kind": "test",
    "last": "2026-12-06",
+   "last_code": 0,
+   "ok": 1
+  },
+  "Get-ChildItem internal/QnA | ForEach-Object { \"{0} {1} bytes\" -f $_.Name, $_.Length }; python -m pytest -q 2>&1 | Selec\u2026": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-07",
    "last_code": 0,
    "ok": 1
   },
@@ -69,6 +83,20 @@
    "last": "2026-12-07",
    "last_code": 1,
    "ok": 0
+  },
+  "python -m pytest -q 2>&1 | Select-Object -Last 2": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-07",
+   "last_code": 0,
+   "ok": 1
+  },
+  "python -m pytest -q 2>&1 | Select-Object -Last 2; Select-String -Path internal/design_evolution/Phase6_Project_System_D\u2026": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-07",
+   "last_code": 0,
+   "ok": 1
   },
   "python -m pytest -q 2>&1 | Select-Object -Last 3": {
    "fail": 1,

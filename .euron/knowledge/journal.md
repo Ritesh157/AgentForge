@@ -2,6 +2,38 @@
 
 What Euron Code did in this project, newest first. Read before starting a task.
 
+## 2026-12-07 01:17 · In Phase 6, We have created many code components. Create the @internal/QnA/Phase#_Interview_QnA.md file with all possible interview question
+
+Files: `internal/QnA/Phase6_Interview_QnA.md`
+Commands: `Select-String -Path internal/QnA/Phase5_Interview_QnA.md -Pattern "^#{1,3} " | ForEach-Ob…` ok; `Get-ChildItem internal/QnA | ForEach-Object { "{0} {1} bytes" -f $_.Name, $_.Length }; py…` ok; `Get-ChildItem internal/QnA | ForEach-Object { "{0} {1} bytes" -f $_.Name, $_.Length }; Te…` ok
+Tests: passing (`Get-ChildItem internal/QnA | ForEach-Object { "{0} {1} byte…`)
+Reused: nothing (written from scratch)
+Result: end_turn: The file already exists at exactly the named place — nothing to move.
+
+## 2026-12-07 01:15 · In Phase 6, We have created many code components. Create a file @internal/Infra_design_evolution/Phase#_Infra_design_evolution.md to explain
+
+Files: `internal/Infra_design_evolution/Phase6_Infra_design_evolution.md`
+Commands: `Select-String -Path internal/Infra_design_evolution/Phase5_Infra_design_evolution.md -Pat…` ok; `Get-ChildItem internal/Infra_design_evolution | ForEach-Object { "{0} {1} bytes" -f $_.Na…` ok
+Tests: passing (`Get-ChildItem internal/Infra_design_evolution | ForEach-Obj…`)
+Reused: nothing (written from scratch)
+Result: end_turn: The file already exists at exactly the named place — nothing to move.
+
+## 2026-12-07 01:11 · In Phase 6, We have created many code components. Create @internal/design_evolution/Phase#_Project_System_Design_Evolution.md file with the 
+
+Files: `internal/design_evolution/Phase6_Project_System_Design_Evolution.md`
+Commands: `Select-String -Path internal/design_evolution/Phase5_Project_System_Design_Evolution.md -…` ok; `python -m pytest -q 2>&1 | Select-Object -Last 2; Select-String -Path internal/design_evo…` ok; `Get-ChildItem internal/design_evolution | ForEach-Object { "{0} {1} bytes" -f $_.Name, $_…` ok
+Tests: passing (`python -m pytest -q 2>&1 | Select-Object -Last 2; Select-St…`)
+Reused: nothing (written from scratch)
+Result: end_turn: The file already exists at exactly the named place — nothing to move.
+
+## 2026-12-07 01:08 · In Phase 6, We have created many code components. I want to explain this to the recruiters how these are working. Create an easy to understa
+
+Files: `internal/explain_codebase/phase6_explained.md`
+Commands: `python -m pytest -q 2>&1 | Select-Object -Last 2` ok; `Get-ChildItem internal/explain_codebase | ForEach-Object { "{0} {1} bytes" -f $_.Name, $_…` ok
+Tests: passing (`python -m pytest -q 2>&1 | Select-Object -Last 2`)
+Reused: nothing (written from scratch)
+Result: end_turn: The file already exists at exactly the named place — nothing to move.
+
 ## 2026-12-07 01:00 · y
 
 Files: `tests/test_skill_versioning.py`, `app/skills/registry.py`, `tests/test_agents_crud.py`, `TASKS.md`
