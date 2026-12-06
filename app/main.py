@@ -24,6 +24,7 @@ from .routers.library import router as library_router
 from .templates.finance import seed_finance_templates
 from .templates.healthcare import seed_healthcare_templates
 from .skills.finance import register_finance_skills
+from .skills.healthcare import register_healthcare_skills
 
 logger = logging.getLogger("agentforge.main")
 
@@ -44,6 +45,7 @@ def register_builtin_skills() -> None:
     Idempotent: the registry treats identical re-registration as a no-op.
     """
     register_finance_skills()
+    register_healthcare_skills()
 
 
 @asynccontextmanager

@@ -171,16 +171,16 @@
   "python -m pytest 2>&1 | Select-Object -Last 3": {
    "fail": 0,
    "kind": "test",
-   "last": "2026-12-06",
+   "last": "2026-12-07",
    "last_code": 0,
-   "ok": 2
+   "ok": 3
   },
   "python -m pytest 2>&1 | Select-Object -Last 5": {
-   "fail": 0,
+   "fail": 1,
    "kind": "test",
-   "last": "2026-12-06",
+   "last": "2026-12-07",
    "last_code": 0,
-   "ok": 4
+   "ok": 5
   },
   "python -m pytest 2>&1 | Select-Object -Last 5; Get-Content .gitignore": {
    "fail": 0,
@@ -447,6 +447,27 @@
    "last": "2026-12-05",
    "last_code": 0,
    "ok": 1
+  },
+  "python -m pytest tests/test_healthcare_skills.py -v 2>&1 | Select-Object -Last 6": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-07",
+   "last_code": 0,
+   "ok": 1
+  },
+  "python -m pytest tests/test_healthcare_skills.py -v 2>&1 | Select-Object -Last 60": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-07",
+   "last_code": 1,
+   "ok": 0
+  },
+  "python -m pytest tests/test_healthcare_skills.py -v 2>&1 | Select-Object -Last 8": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-07",
+   "last_code": 1,
+   "ok": 0
   },
   "python -m pytest tests/test_healthcare_templates.py tests/test_finance_templates.py -v 2>&1 | Select-Object -Last 40": {
    "fail": 0,
