@@ -1,5 +1,19 @@
 {
  "commands": {
+  "Get-ChildItem internal/Infra_design_evolution | ForEach-Object { $_.Name }; python -m pytest 2>&1 | Select-Object -Last\u2026": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-06",
+   "last_code": 0,
+   "ok": 1
+  },
+  "Get-ChildItem internal/QnA | ForEach-Object { $_.Name }; python -m pytest 2>&1 | Select-Object -Last 3": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-06",
+   "last_code": 0,
+   "ok": 1
+  },
   "git stash; python -m pytest tests/test_app.py -v 2>&1 | tail -10": {
    "fail": 0,
    "kind": "test",
@@ -154,12 +168,19 @@
    "last_code": 0,
    "ok": 1
   },
+  "python -m pytest 2>&1 | Select-Object -Last 3": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-06",
+   "last_code": 0,
+   "ok": 2
+  },
   "python -m pytest 2>&1 | Select-Object -Last 5": {
    "fail": 0,
    "kind": "test",
    "last": "2026-12-06",
    "last_code": 0,
-   "ok": 3
+   "ok": 4
   },
   "python -m pytest 2>&1 | Select-Object -Last 5; Get-Content .gitignore": {
    "fail": 0,
@@ -378,6 +399,13 @@
    "last_code": 1,
    "ok": 0
   },
+  "python -m pytest tests/test_library_api.py tests/test_agent_library.py tests/test_library_import_export.py 2>&1 | Selec\u2026": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-06",
+   "last_code": 0,
+   "ok": 1
+  },
   "python -m pytest tests/test_library_import_export.py -v 2>&1 | Select-Object -Last 30": {
    "fail": 0,
    "kind": "test",
@@ -391,6 +419,20 @@
    "last": "2026-12-02",
    "last_code": 1,
    "ok": 0
+  },
+  "python -m pytest tests/test_phi_masking.py -v 2>&1 | Select-Object -Last 40": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-06",
+   "last_code": 0,
+   "ok": 1
+  },
+  "python -m pytest tests/test_phi_masking.py tests/test_agents_run.py tests/test_agent_executor.py 2>&1 | Select-Object -\u2026": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-06",
+   "last_code": 0,
+   "ok": 1
   },
   "python -m pytest tests/test_profile.py -v 2>&1 | tail -10": {
    "fail": 1,

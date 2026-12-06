@@ -95,12 +95,23 @@ class AgentExecutor(BaseAgentExecutor):
         *input_text* is the user input.
         *config* is a dict with keys ``llm_params``, ``tools`` and ``crewai_config``.
 
+        PHI masking (hard rule): *input_text* is masked before any OpenAI
+        call and model output is restored afterwards, so the caller always
+        sees the original identifiers back in the output.
+
         Returns :class:`AgentRunResponse` with ``status='completed'`` on success
         or ``status='failed'`` with an error message.
         """
         # Validate input
         if not input_text or not input_text.strip():
             raise ValueError("input_text must not be empty or whitespace-only")
+
+        # PHI masking: mask identifiers before the OpenAI call
+        from app.services.phi_masking import PHIMasker
+
+        masker = PHIMasker()
+        mask_result = masker.mask(input_text)
+        masked_input = mask_result.masked_text
 
         # Validate config
         crewai_config = config.get("crewai_config")
@@ -176,8 +187,10 @@ class AgentExecutor(BaseAgentExecutor):
         crew = CrewCls(agents=agents, tasks=crew_tasks, process=process)
 
         try:
-            result = crew.kickoff(inputs={"input": input_text})
+            result = crew.kickoff(inputs={"input": masked_input})
             output = getattr(result, "raw", str(result))
+            # Restore any PHI tokens the model echoed back in its output
+            output = masker.restore(output, mask_result.mapping)
             return AgentRunResponse(output=output, status="completed", error=None)
         except Exception as exc:
             logger.exception("Agent run failed")

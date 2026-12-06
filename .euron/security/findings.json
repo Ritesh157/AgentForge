@@ -22,8 +22,8 @@
    12701
   ],
   "TASKS.md": [
-   1796496137.693,
-   9167
+   1796580157.765,
+   9164
   ],
   "_Infra_design_evolution.md": [
    1796338586.994,
@@ -62,7 +62,7 @@
    1676
   ],
   "app/main.py": [
-   1796495356.739,
+   1796495877.036,
    2256
   ],
   "app/middleware.py": [
@@ -98,19 +98,19 @@
    1161
   ],
   "app/routers/__init__.py": [
-   1796492645.734,
+   1796493223.483,
    241
   ],
   "app/routers/agents.py": [
-   1796330664.001,
-   15741
+   1796580009.533,
+   16145
   ],
   "app/routers/auth.py": [
    1796158460.906,
    2944
   ],
   "app/routers/library.py": [
-   1796496035.715,
+   1796496521.656,
    6564
   ],
   "app/routers/users.py": [
@@ -134,36 +134,40 @@
    1740
   ],
   "app/schemas/library.py": [
-   1796496015.858,
+   1796496521.656,
    1358
   ],
   "app/services/__init__.py": [
-   1796491994.388,
+   1796492477.006,
    675
   ],
   "app/services/agent_executor.py": [
-   1796235621.499,
-   11961
+   1796579981.325,
+   12564
   ],
   "app/services/agent_library.py": [
-   1796491977.546,
-   9322
+   1796492477.006,
+   9560
   ],
   "app/services/openai_client.py": [
    1796235621.499,
    5520
   ],
+  "app/services/phi_masking.py": [
+   1796579955.643,
+   7135
+  ],
   "app/templates/__init__.py": [
-   1796495354.7,
+   1796495877.036,
    943
   ],
   "app/templates/finance.py": [
-   1796494465.602,
-   11090
+   1796495113.029,
+   11386
   ],
   "app/templates/healthcare.py": [
-   1796495347.218,
-   10264
+   1796495877.036,
+   10516
   ],
   "app/tools/__init__.py": [
    1796233936.498,
@@ -197,6 +201,10 @@
    1796338834.668,
    31455
   ],
+  "internal/Infra_design_evolution/Phase5_Infra_design_evolution.md": [
+   1796497144.216,
+   23348
+  ],
   "internal/QnA/Phase1_Interview_QnA.md": [
    1796068380.686,
    23602
@@ -212,6 +220,10 @@
   "internal/QnA/Phase4_Interview_QnA.md": [
    1796339301.347,
    17364
+  ],
+  "internal/QnA/Phase5_Interview_QnA.md": [
+   1796497376.279,
+   17648
   ],
   "internal/design_evolution/Phase1_Project_System_Design_Evolution.md": [
    1796067679.771,
@@ -229,6 +241,10 @@
    1796337323.558,
    26039
   ],
+  "internal/design_evolution/Phase5_Project_System_Design_Evolution.md": [
+   1796496843.727,
+   19277
+  ],
   "internal/explain_codebase/phase1_explained.md": [
    1796067534.915,
    8116
@@ -244,6 +260,10 @@
   "internal/explain_codebase/phase4_explained.md": [
    1796336942.692,
    15877
+  ],
+  "internal/explain_codebase/phase5_explained.md": [
+   1796496733.173,
+   15158
   ],
   "requirements.txt": [
    1795833426.363,
@@ -266,8 +286,8 @@
    25000
   ],
   "tests/test_agent_library.py": [
-   1796491936.472,
-   9092
+   1796492477.008,
+   9341
   ],
   "tests/test_agents_crud.py": [
    1796325138.846,
@@ -282,8 +302,8 @@
    10968
   ],
   "tests/test_agents_run.py": [
-   1796328367.083,
-   6884
+   1796580067.347,
+   6943
   ],
   "tests/test_app.py": [
    1796060729.837,
@@ -298,24 +318,28 @@
    8419
   ],
   "tests/test_finance_templates.py": [
-   1796494435.714,
-   7396
+   1796495113.029,
+   7595
   ],
   "tests/test_healthcare_templates.py": [
-   1796495319.772,
-   8109
+   1796495877.036,
+   8323
   ],
   "tests/test_library_api.py": [
-   1796492672.209,
-   7717
+   1796493223.485,
+   7911
   ],
   "tests/test_library_import_export.py": [
-   1796496007.452,
-   8417
+   1796496521.656,
+   8646
   ],
   "tests/test_openai_client.py": [
    1796235621.503,
    12331
+  ],
+  "tests/test_phi_masking.py": [
+   1796580059.097,
+   10587
   ],
   "tests/test_profile.py": [
    1796164078.005,
@@ -424,7 +448,7 @@
    "title": "Hard-coded password or secret"
   }
  },
- "last_scan": 1796496225.4396048,
+ "last_scan": 1796580183.765405,
  "log": [
   {
    "at": "2026-11-28 07:14",
@@ -845,6 +869,54 @@
   {
    "at": "2026-12-06 00:13",
    "files": 4,
+   "new": 0,
+   "open": "7 open (7 medium)",
+   "resolved": 0,
+   "what": "after task: You have access to all the files in my project root director"
+  },
+  {
+   "at": "2026-12-06 00:22",
+   "files": 1,
+   "new": 0,
+   "open": "7 open (7 medium)",
+   "resolved": 0,
+   "what": "after task: In Phase 5, We have created many code components. I want to "
+  },
+  {
+   "at": "2026-12-06 00:27",
+   "files": 1,
+   "new": 0,
+   "open": "7 open (7 medium)",
+   "resolved": 0,
+   "what": "after task: In Phase 5, We have created many code components. Create @in"
+  },
+  {
+   "at": "2026-12-06 00:31",
+   "files": 1,
+   "new": 0,
+   "open": "7 open (7 medium)",
+   "resolved": 0,
+   "what": "after task: In Phase 5, We have created many code components. Create a f"
+  },
+  {
+   "at": "2026-12-06 00:34",
+   "files": 1,
+   "new": 0,
+   "open": "7 open (7 medium)",
+   "resolved": 0,
+   "what": "after task: In Phase 5, We have created many code components. Create the"
+  },
+  {
+   "at": "2026-12-06 23:26",
+   "files": 14,
+   "new": 0,
+   "open": "7 open (7 medium)",
+   "resolved": 0,
+   "what": "14 files changed outside Euron Code"
+  },
+  {
+   "at": "2026-12-06 23:33",
+   "files": 6,
    "new": 0,
    "open": "7 open (7 medium)",
    "resolved": 0,
