@@ -189,6 +189,13 @@
    "last_code": 0,
    "ok": 1
   },
+  "python -m pytest 2>&1 | Select-Object -Last 6": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-06",
+   "last_code": 0,
+   "ok": 1
+  },
   "python -m pytest 2>&1 | Select-Object -Last 8": {
    "fail": 0,
    "kind": "test",
@@ -369,6 +376,69 @@
    "kind": "test",
    "last": "2026-12-02",
    "last_code": 2,
+   "ok": 0
+  },
+  "python -m pytest tests/test_finance_skills.py -v 2>&1 | Select-Object -Last 45": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-06",
+   "last_code": 2,
+   "ok": 0
+  },
+  "python -m pytest tests/test_finance_skills.py -v 2>&1 | Select-Object -Last 50": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-06",
+   "last_code": 1,
+   "ok": 0
+  },
+  "python -m pytest tests/test_finance_skills.py 2>&1 | Select-Object -Last 3; Select-String -Path app/skills/finance.py -\u2026": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-06",
+   "last_code": 0,
+   "ok": 1
+  },
+  "python -m pytest tests/test_finance_skills.py 2>&1 | Select-Object -Last 4": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-06",
+   "last_code": 0,
+   "ok": 1
+  },
+  "python -m pytest tests/test_finance_skills.py 2>&1 | Select-Object -Last 6": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-06",
+   "last_code": 1,
+   "ok": 0
+  },
+  "python -m pytest tests/test_finance_skills.py 2>&1 | Select-Object -Last 8": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-06",
+   "last_code": 1,
+   "ok": 0
+  },
+  "python -m pytest tests/test_finance_skills.py::TestFinancialReportingSkill::test_totals_exclude_missing_amounts \"tests/\u2026": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-06",
+   "last_code": 1,
+   "ok": 0
+  },
+  "python -m pytest tests/test_finance_skills.py::TestFinancialReportingSkill::test_totals_exclude_missing_amounts -x 2>&1\u2026": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-06",
+   "last_code": 1,
+   "ok": 0
+  },
+  "python -m pytest tests/test_finance_skills.py::TestPortfolioAnalysisSkill::test_no_concentration_warning_below_threshol\u2026": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-06",
+   "last_code": 1,
    "ok": 0
   },
   "python -m pytest tests/test_finance_templates.py -v 2>&1 | Select-Object -Last 40": {

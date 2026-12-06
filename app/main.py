@@ -23,6 +23,7 @@ from .routers.agents import router as agents_router
 from .routers.library import router as library_router
 from .templates.finance import seed_finance_templates
 from .templates.healthcare import seed_healthcare_templates
+from .skills.finance import register_finance_skills
 
 logger = logging.getLogger("agentforge.main")
 
@@ -37,11 +38,20 @@ def seed_builtin_templates() -> None:
     seed_healthcare_templates()
 
 
+def register_builtin_skills() -> None:
+    """Register all built-in domain skills into the global tool registry.
+
+    Idempotent: the registry treats identical re-registration as a no-op.
+    """
+    register_finance_skills()
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Create tables on startup (dev only); production uses Alembic migrations."""
     setup_logging()
     seed_builtin_templates()
+    register_builtin_skills()
     if settings.APP_ENV == "development":
         try:
             Base.metadata.create_all(bind=engine)
