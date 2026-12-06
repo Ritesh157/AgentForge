@@ -2,6 +2,14 @@
 
 What Euron Code did in this project, newest first. Read before starting a task.
 
+## 2026-12-07 00:33 · You have access to all the files in my project root directory. I am following the TASKS.md file for structured development. Go ahead and com
+
+Files: `tests/test_general_skills.py`, `app/skills/general.py`, `app/skills/__init__.py`, `app/main.py`, `TASKS.md`
+Commands: `python -m pytest "tests/test_general_skills.py::TestDocumentQASkill::test_answer_with_evi…` exit 1; `python -c " import inspect, app.skills.general as g src = inspect.getsource(g.DocumentQAS…` ok; `python -m pytest -q 2>&1 | Select-Object -Last 4` exit 1; `python -c " from app.skills.general import DocumentQASkill doc='AgentForge release notes …` ok; `python -c " from app.skills.general import _stem, _tokenize for w in ['requires','require…` ok; `python -m pytest tests/test_general_skills.py -q 2>&1 | Select-Object -Last 2` ok; `python -m pytest -q 2>&1 | Select-Object -Last 3` ok; `Select-String -Path TASKS.md -Pattern "P6-4" | ForEach-Object { $_.Line }` ok; `Select-String -Path TASKS.md -Pattern "P6-2|P6-3" | ForEach-Object { $_.Line }` ok; `python -m pytest -q 2>&1 | Select-Object -Last 5` ok
+Tests: passing (`python -m pytest -q 2>&1 | Select-Object -Last 5`)
+Reused: nothing (written from scratch)
+Result: end_turn: Verified: `python -m pytest -q` → **430 passed, 0 failed** (69.75s).
+
 ## 2026-12-07 00:10 · You have access to all the files in my project root directory. I am following the TASKS.md file for structured development. Go ahead and com
 
 Files: `tests/test_healthcare_skills.py`, `app/skills/healthcare.py`, `app/skills/__init__.py`, `app/main.py`, `TASKS.md`

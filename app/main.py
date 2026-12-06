@@ -25,6 +25,7 @@ from .templates.finance import seed_finance_templates
 from .templates.healthcare import seed_healthcare_templates
 from .skills.finance import register_finance_skills
 from .skills.healthcare import register_healthcare_skills
+from .skills.general import register_general_skills
 
 logger = logging.getLogger("agentforge.main")
 
@@ -46,6 +47,7 @@ def register_builtin_skills() -> None:
     """
     register_finance_skills()
     register_healthcare_skills()
+    register_general_skills()
 
 
 @asynccontextmanager

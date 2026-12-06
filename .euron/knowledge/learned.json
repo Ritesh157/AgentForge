@@ -63,12 +63,33 @@
    "last_code": 0,
    "ok": 1
   },
-  "python -m pytest -q 2>&1 | Select-Object -Last 4": {
+  "python -m pytest \"tests/test_general_skills.py::TestDocumentQASkill::test_answer_with_evidence\" -q 2>&1 | Select-String\u2026": {
+   "fail": 2,
+   "kind": "test",
+   "last": "2026-12-07",
+   "last_code": 1,
+   "ok": 0
+  },
+  "python -m pytest -q 2>&1 | Select-Object -Last 3": {
    "fail": 0,
    "kind": "test",
-   "last": "2026-12-05",
+   "last": "2026-12-07",
    "last_code": 0,
+   "ok": 1
+  },
+  "python -m pytest -q 2>&1 | Select-Object -Last 4": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-07",
+   "last_code": 1,
    "ok": 2
+  },
+  "python -m pytest -q 2>&1 | Select-Object -Last 5": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-07",
+   "last_code": 0,
+   "ok": 1
   },
   "python -m pytest -v 2>&1": {
    "fail": 0,
@@ -447,6 +468,55 @@
    "last": "2026-12-05",
    "last_code": 0,
    "ok": 1
+  },
+  "python -m pytest tests/test_general_skills.py -q 2>&1 | Select-Object -Last 2": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-07",
+   "last_code": 0,
+   "ok": 1
+  },
+  "python -m pytest tests/test_general_skills.py -q 2>&1 | Select-Object -Last 3": {
+   "fail": 3,
+   "kind": "test",
+   "last": "2026-12-07",
+   "last_code": 1,
+   "ok": 0
+  },
+  "python -m pytest tests/test_general_skills.py -q 2>&1 | Select-Object -Last 6": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-07",
+   "last_code": 1,
+   "ok": 0
+  },
+  "python -m pytest tests/test_general_skills.py -q 2>&1 | Select-Object -Last 8": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-07",
+   "last_code": 1,
+   "ok": 0
+  },
+  "python -m pytest tests/test_general_skills.py -v --tb=short 2>&1 | Select-Object -Last 20": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-07",
+   "last_code": 2,
+   "ok": 0
+  },
+  "python -m pytest tests/test_general_skills.py -v 2>&1 | Select-Object -Last 55": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-07",
+   "last_code": 1,
+   "ok": 0
+  },
+  "python -m pytest tests/test_general_skills.py::TestDocumentQASkill::test_answer_with_evidence tests/test_general_skills\u2026": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-07",
+   "last_code": 1,
+   "ok": 0
   },
   "python -m pytest tests/test_healthcare_skills.py -v 2>&1 | Select-Object -Last 6": {
    "fail": 1,

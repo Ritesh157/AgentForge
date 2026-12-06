@@ -10,15 +10,19 @@ P6-2 ships the finance skills: ``portfolio_analysis``,
 ``risk_assessment``, ``financial_reporting`` and ``market_research``.
 P6-3 adds the healthcare skills: ``clinical_summarization``,
 ``drug_interaction_check`` and ``diagnostic_assist``.
+P6-4 adds the general skills: ``document_qa``, ``data_extraction``,
+``report_generation`` and ``web_search``.
 
 Usage:
-    from app.skills import register_finance_skills, register_healthcare_skills
+    from app.skills import (
+        register_finance_skills,
+        register_healthcare_skills,
+        register_general_skills,
+    )
 
     register_finance_skills()          # idempotent; safe on every startup
     register_healthcare_skills()
-
-Later phases add ``app.skills.general`` with its own
-``register_*_skills()`` function.
+    register_general_skills()
 """
 
 from .base_skill import BaseSkill
@@ -39,20 +43,36 @@ from .healthcare import (
     DrugInteractionCheckSkill,
     register_healthcare_skills,
 )
+from .general import (
+    GENERAL_SKILL_NAMES,
+    GENERAL_SKILLS,
+    DataExtractionSkill,
+    DocumentQASkill,
+    ReportGenerationSkill,
+    WebSearchSkill,
+    register_general_skills,
+)
 
 __all__ = [
     "BaseSkill",
+    "DataExtractionSkill",
+    "DocumentQASkill",
     "FINANCE_SKILLS",
     "FINANCE_SKILL_NAMES",
     "ClinicalSummarizationSkill",
     "DiagnosticAssistSkill",
     "DrugInteractionCheckSkill",
     "FinancialReportingSkill",
+    "GENERAL_SKILLS",
+    "GENERAL_SKILL_NAMES",
     "HEALTHCARE_SKILLS",
     "HEALTHCARE_SKILL_NAMES",
     "MarketResearchSkill",
     "PortfolioAnalysisSkill",
+    "ReportGenerationSkill",
     "RiskAssessmentSkill",
+    "WebSearchSkill",
     "register_finance_skills",
+    "register_general_skills",
     "register_healthcare_skills",
 ]
