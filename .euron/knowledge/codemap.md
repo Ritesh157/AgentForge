@@ -1,6 +1,6 @@
 # Code map: AgentForge
 
-Built by Euron Code on 2026-12-06 23:26 from 89 files (57 source, 20 test). Local analysis, no model call. Rebuilt automatically when the code moves on.
+Built by Euron Code on 2026-12-08 00:00 from 105 files (69 source, 25 test). Local analysis, no model call. Rebuilt automatically when the code moves on.
 
 Stack: Python, FastAPI, pytest, SQLAlchemy, Streamlit, LangChain, Docker, Docker Compose
 
@@ -12,7 +12,7 @@ Stack: Python, FastAPI, pytest, SQLAlchemy, Streamlit, LangChain, Docker, Docker
 ```
 .euron/  (9 files)
 alembic/  (3 files)
-app/  (34 files)
+app/  (41 files)
   __init__.py
   auth_manager.py
   config.py
@@ -24,14 +24,14 @@ app/  (34 files)
   routers/
   schemas/
   services/
-  templates/
-  ... 1 more
-internal/  (20 files)
+  skills/
+  ... 2 more
+internal/  (24 files)
   design_evolution/
   explain_codebase/
   Infra_design_evolution/
   QnA/
-tests/  (20 files)
+tests/  (25 files)
 ui/  (2 files)
 alembic.ini
 CLAUDE.md
@@ -74,7 +74,7 @@ Entry points: app/main.py, ui/app.py
 - `docker-compose.yml`
 - `requirements.txt`
 
-## Tests (20 files)
+## Tests (25 files)
 - `tests/__init__.py`
 - `tests/conftest.py`
 - `tests/test_admin_users.py`
@@ -87,22 +87,27 @@ Entry points: app/main.py, ui/app.py
 - `tests/test_app.py`
 - `tests/test_auth_endpoints.py`
 - `tests/test_auth_manager.py`
+- `tests/test_finance_skills.py`
 - `tests/test_finance_templates.py`
+- `tests/test_general_skills.py`
+- `tests/test_healthcare_skills.py`
 - `tests/test_healthcare_templates.py`
 - `tests/test_library_api.py`
 - `tests/test_library_import_export.py`
 - `tests/test_openai_client.py`
+- `tests/test_phi_masking.py`
 - `tests/test_profile.py`
 - `tests/test_rbac.py`
+- `tests/test_skill_versioning.py`
 - `tests/test_tools.py`
 
-## Source files (37 of 37 indexed)
+## Source files (44 of 44 indexed)
 - `app/__init__.py` (4 lines): AgentForge — FastAPI Backend
 - `app/auth_manager.py` (297 lines): AgentForge — Authentication Manager [AuthManager]
 - `app/config.py` (40 lines): AgentForge — Application Configuration [Settings]
 - `app/database.py` (32 lines): AgentForge — Database Connection [Base, get_db]
 - `app/logging_config.py` (54 lines): AgentForge — JSON Structured Logging [JsonFormatter, setup_logging]
-- `app/main.py` (81 lines): AgentForge — FastAPI Application Entry Point [seed_builtin_templates, lifespan, health_check, root]
+- `app/main.py` (95 lines): AgentForge — FastAPI Application Entry Point [seed_builtin_templates, register_builtin_skills, lifespan, health_check, root]
 - `app/middleware.py` (61 lines): AgentForge — Global Middleware & Error Handling [setup_middleware]
 - `app/models/__init__.py` (22 lines): AgentForge — Models Package
 - `app/models/agent.py` (31 lines): AgentForge — Agent Model [Agent]
@@ -112,7 +117,7 @@ Entry points: app/main.py, ui/app.py
 - `app/models/audit_log.py` (27 lines): AgentForge — AuditLog Model [AuditLog]
 - `app/models/user.py` (33 lines): AgentForge — User Model [User]
 - `app/routers/__init__.py` (8 lines): AgentForge — API Routers Package"""
-- `app/routers/agents.py` (467 lines): AgentForge — Agent CRUD Router [list_agents, create_agent, get_agent, update_agent, delete_agent, deploy_agent, run_agent, list_runs]
+- `app/routers/agents.py` (499 lines): AgentForge — Agent CRUD Router [list_agents, create_agent, get_agent, update_agent, delete_agent, deploy_agent, run_agent, list_runs]
 - `app/routers/auth.py` (103 lines): AgentForge — Auth Router [register, login]
 - `app/routers/library.py` (180 lines): AgentForge — Agent Library Router (P5-2, P5-5) [get_library, list_templates, get_template, export_template, import_template]
 - `app/routers/users.py` (112 lines): AgentForge — Users Router [get_my_profile, update_my_profile, list_users]
@@ -122,9 +127,16 @@ Entry points: app/main.py, ui/app.py
 - `app/schemas/auth.py` (73 lines): AgentForge — Auth Schemas [RegisterRequest, RegisterResponse, LoginRequest, TokenResponse, ProfileResponse, ProfileUpdateRequest, UserListResponse]
 - `app/schemas/library.py` (49 lines): AgentForge — Agent Library Schemas (P5-2, P5-5) [TemplateResponse, TemplateListResponse, TemplateExport, TemplateImportResponse]
 - `app/services/__init__.py` (25 lines): AgentForge — Services Package
-- `app/services/agent_executor.py` (313 lines): AgentForge — AgentExecutor Service [BaseAgentExecutor, AgentExecutor, FakeAgentExecutor, MockAgentExecutor]
+- `app/services/agent_executor.py` (328 lines): AgentForge — AgentExecutor Service [BaseAgentExecutor, AgentExecutor, FakeAgentExecutor, MockAgentExecutor]
 - `app/services/agent_library.py` (239 lines): AgentForge — AgentLibrary Service (P5-1) [AgentForgeAgentLibrary, BaseAgentExecutorSubstitute]
 - `app/services/openai_client.py` (168 lines): AgentForge — OpenAI API Client [OpenAIClient]
+- `app/services/phi_masking.py` (185 lines): AgentForge — PHI Masking Pipeline (P6-1) [PHIMaskingResult, PHIMasker, mask_phi, restore_phi]
+- `app/skills/__init__.py` (92 lines): AgentForge — Domain Skills (Phase 6)
+- `app/skills/base_skill.py` (120 lines): AgentForge — BaseSkill [BaseSkill]
+- `app/skills/finance.py` (468 lines): AgentForge — Finance Skills (P6-2) [PortfolioAnalysisSkill, RiskAssessmentSkill, FinancialReportingSkill, MarketResearchSkill, register_finance_skills]
+- `app/skills/general.py` (568 lines): AgentForge — General Skills (P6-4) [DocumentQASkill, DataExtractionSkill, ReportGenerationSkill, WebSearchSkill, register_general_skills]
+- `app/skills/healthcare.py` (575 lines): AgentForge — Healthcare Skills (P6-3) [ClinicalSummarizationSkill, DrugInteractionCheckSkill, DiagnosticAssistSkill, register_healthcare_skills]
+- `app/skills/registry.py` (319 lines): AgentForge — Skill Version Registry (P6-5) [SkillVersionMismatch, parse_tool_pin, skill_class_name, skill_class_version, SkillRegistry]
 - `app/templates/__init__.py` (37 lines): AgentForge — Built-in Agent Templates Package
 - `app/templates/finance.py` (297 lines): AgentForge — Built-in Finance Agent Templates (P5-3) [seed_finance_templates]
 - `app/templates/healthcare.py` (253 lines): AgentForge — Built-in Healthcare Agent Templates (P5-4) [seed_healthcare_templates]
