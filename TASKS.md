@@ -94,7 +94,7 @@
 |---|---|---|
 | P7-1 · Streamlit app scaffold — navigation, session state, REST client wrapper (never touches DB directly) | `feature/ui-scaffold` | Done ✅ |
 | P7-2 · Login / register flow and role-aware navigation | `feature/ui-auth` | Done ✅ |
-| P7-3 · Agent Builder UI — multi-step wizard: select template → configure → preview → deploy | `feature/ui-agent-builder` | Pending ❌ |
+| P7-3 · Agent Builder UI — multi-step wizard: select template → configure → preview → deploy | `feature/ui-agent-builder` | Done ✅ |
 | P7-4 · Agent Library UI — browse, search, import templates | `feature/ui-agent-library` | Pending ❌ |
 | P7-5 · Agent Management UI — list agents, run, monitor status, view logs | `feature/ui-agent-management` | Pending ❌ |
 | P7-6 · User Profile UI — view and edit profile; admin user-management panel | `feature/ui-user-profile` | Pending ❌ |

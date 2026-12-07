@@ -99,6 +99,24 @@ class APIClient:
     def list_templates(self, token=None):
         return self.get("/api/library/", token=token)
 
+    # -- agents (create / deploy) -------------------------------------------
+
+    def create_agent(self, name, description=None, domain=None, config=None,
+                     token=None):
+        """POST /api/agents/ — creates the agent in 'draft' status."""
+        body = {"name": name, "description": description, "domain": domain}
+        if config is not None:
+            body["config"] = {
+                "llm_params": config.get("llm_params", {}),
+                "tools": config.get("tools", []),
+                "crewai_config": config.get("crewai_config", {}),
+            }
+        return self.post("/api/agents/", body, token=token)
+
+    def deploy_agent(self, agent_id, token=None):
+        """POST /api/agents/{id}/deploy — marks a draft agent as deployed."""
+        return self.post(f"/api/agents/{agent_id}/deploy", token=token)
+
     # -- internals -----------------------------------------------------------
 
     def _request(self, method, path, json_body=None, token=None):

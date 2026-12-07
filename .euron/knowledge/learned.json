@@ -196,12 +196,26 @@
    "last_code": 0,
    "ok": 3
   },
+  "python -m pytest 2>&1 | Select-Object -Last 2; git status --short": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-08",
+   "last_code": 0,
+   "ok": 1
+  },
   "python -m pytest 2>&1 | Select-Object -Last 3": {
    "fail": 0,
    "kind": "test",
    "last": "2026-12-08",
    "last_code": 0,
    "ok": 7
+  },
+  "python -m pytest 2>&1 | Select-Object -Last 4": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-08",
+   "last_code": 0,
+   "ok": 1
   },
   "python -m pytest 2>&1 | Select-Object -Last 5": {
    "fail": 1,
@@ -715,6 +729,20 @@
    "ok": 1
   },
   "python -m pytest tests/test_ui_auth.py -v 2>&1": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-08",
+   "last_code": 0,
+   "ok": 1
+  },
+  "python -m pytest tests/test_ui_builder.py -q 2>&1 | Select-Object -Last 3": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-08",
+   "last_code": 0,
+   "ok": 1
+  },
+  "python -m pytest tests/test_ui_builder.py tests/test_ui_scaffold.py tests/test_ui_auth.py -q 2>&1 | Select-Object -Last\u2026": {
    "fail": 0,
    "kind": "test",
    "last": "2026-12-08",
