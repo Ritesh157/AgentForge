@@ -1,5 +1,5 @@
 """
-AgentForge — Streamlit UI Entry Point (P7-1 scaffold)
+AgentForge — Streamlit UI Entry Point (P7-1 scaffold + P7-2 auth)
 
 Run with:
     streamlit run ui/app.py
@@ -8,14 +8,24 @@ Hard rules:
 - Talks to the FastAPI backend over REST only (ui/api_client.py) —
   never touches the DB or CrewAI directly.
 - Session state (token, user, page) lives in st.session_state via ui/session.py.
-- Navigation and role filtering live in ui/navigation.py.
-  P7-2..P7-6 add the real pages; this scaffold renders placeholders.
+- Navigation and role filtering live in ui/navigation.py; login / register
+  live in ui/pages/auth.py (P7-2). P7-3..P7-6 add the real pages.
 """
+
+import sys
+from pathlib import Path
 
 import streamlit as st
 
+# `streamlit run ui/app.py` puts ui/ on sys.path, not the project root —
+# add it so the `ui` package imports work both locally and in Docker.
+_ROOT = str(Path(__file__).resolve().parent.parent)
+if _ROOT not in sys.path:
+    sys.path.insert(0, _ROOT)
+
 from ui.navigation import render_navigation
-from ui.session import get_client, init_session_state, is_authenticated
+from ui.pages.auth import render_login_page, render_register_page
+from ui.session import get_client, init_session_state, is_authenticated, logout
 
 st.set_page_config(page_title="AgentForge", page_icon="🤖", layout="wide")
 
@@ -24,9 +34,6 @@ state = init_session_state(st.session_state)
 
 st.title("🤖 AgentForge")
 st.markdown("Enterprise AI Agent Builder")
-
-# --- navigation ---------------------------------------------------------------
-page = render_navigation(state, select_radio=st.sidebar.radio)
 
 # --- client (REST only; token attached automatically) --------------------------
 client = get_client(state)
@@ -37,13 +44,39 @@ def render_placeholder(title, description):
     st.info(description + " (coming in a later Phase 7 task)")
 
 
+def render_sidebar_auth():
+    """Signed-in banner with username, roles and a logout button."""
+    with st.sidebar:
+        st.divider()
+        user = state.get("user") or {}
+        st.markdown(f"**{user.get('username', 'Unknown')}**")
+        roles = ", ".join(user.get("roles") or []) or "no roles"
+        st.caption(f"Roles: {roles}")
+        if st.button("Log out", use_container_width=True):
+            logout(state)
+            st.rerun()
+
+
+# --- P7-2: login / register gate ----------------------------------------------
 if not is_authenticated(state):
-    st.warning("Not signed in — login / register flow arrives with P7-2.")
+    tab_login, tab_register = st.tabs(["Login", "Register"])
+    with tab_login:
+        if render_login_page(state, client):
+            st.rerun()
+    with tab_register:
+        if render_register_page(state, client):
+            st.rerun()
+    st.stop()
+
+# Authenticated: sidebar shows identity + logout, then normal navigation.
+render_sidebar_auth()
+page = render_navigation(state, select_radio=st.sidebar.radio)
 
 if page == "Home":
     st.header("Home")
+    user = state.get("user") or {}
     st.markdown(
-        "Welcome to **AgentForge**. Use the sidebar to navigate.\n\n"
+        f"Welcome, **{user.get('username', 'user')}**. Use the sidebar to navigate.\n\n"
         "- **Agents** — manage and run your agents (P7-5)\n"
         "- **Builder** — create agents from templates (P7-3)\n"
         "- **Library** — browse agent templates (P7-4)\n"
