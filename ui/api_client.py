@@ -96,8 +96,28 @@ class APIClient:
     def list_agents(self, token=None):
         return self.get("/api/agents/", token=token)
 
-    def list_templates(self, token=None):
-        return self.get("/api/library/", token=token)
+    def list_templates(self, category=None, is_official=None, token=None):
+        params = {}
+        if category:
+            params["category"] = category
+        if is_official is not None:
+            params["is_official"] = str(is_official).lower()
+        path = "/api/library/"
+        if params:
+            path += "?" + "&".join(f"{k}={v}" for k, v in params.items())
+        return self.get(path, token=token)
+
+    def get_template(self, template_id, token=None):
+        """GET /api/library/{id}/ — one template by id."""
+        return self.get(f"/api/library/{template_id}/", token=token)
+
+    def export_template(self, template_id, token=None):
+        """GET /api/library/{id}/export — portable JSON payload."""
+        return self.get(f"/api/library/{template_id}/export", token=token)
+
+    def import_template(self, payload, token=None):
+        """POST /api/library/import — import a template from a JSON payload."""
+        return self.post("/api/library/import", payload, token=token)
 
     # -- agents (create / deploy) -------------------------------------------
 

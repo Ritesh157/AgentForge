@@ -4,7 +4,7 @@
 # Learned in this project
 
 - Tests: `python -m pytest -v 2>&1` works here (passed 9x, last 2026-12-04). Use it to verify changes.
-- Tests: `python -m pytest 2>&1 | Select-Object -Last 3` works here (passed 7x, last 2026-12-08). Use it to verify changes.
+- Tests: `python -m pytest 2>&1 | Select-Object -Last 3` works here (passed 8x, last 2026-12-08). Use it to verify changes.
 - Tests: `python -m pytest "tests/test_general_skills.py::TestDocumentQASkill::test_answer_with_evidence" -q 2>&1 | Select-String…` has failed 2x and never passed; check why before relying on it.
 - Tests: `python -m pytest tests/test_admin_users.py -v 2>&1 | tail -25` has failed 2x and never passed; check why before relying on it.
 
