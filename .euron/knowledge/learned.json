@@ -189,19 +189,26 @@
    "last_code": 0,
    "ok": 1
   },
-  "python -m pytest 2>&1 | Select-Object -Last 3": {
+  "python -m pytest 2>&1 | Select-Object -Last 2": {
    "fail": 0,
    "kind": "test",
    "last": "2026-12-07",
    "last_code": 0,
-   "ok": 3
+   "ok": 2
+  },
+  "python -m pytest 2>&1 | Select-Object -Last 3": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-08",
+   "last_code": 0,
+   "ok": 6
   },
   "python -m pytest 2>&1 | Select-Object -Last 5": {
    "fail": 1,
    "kind": "test",
-   "last": "2026-12-07",
+   "last": "2026-12-08",
    "last_code": 0,
-   "ok": 5
+   "ok": 6
   },
   "python -m pytest 2>&1 | Select-Object -Last 5; Get-Content .gitignore": {
    "fail": 0,
@@ -595,6 +602,13 @@
    "last_code": 1,
    "ok": 0
   },
+  "python -m pytest tests/test_phi_masking.py --collect-only -q 2>&1 | Select-Object -Last 1; python -m pytest tests/test_\u2026": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-07",
+   "last_code": 0,
+   "ok": 1
+  },
   "python -m pytest tests/test_phi_masking.py -v 2>&1 | Select-Object -Last 40": {
    "fail": 0,
    "kind": "test",
@@ -606,6 +620,13 @@
    "fail": 0,
    "kind": "test",
    "last": "2026-12-06",
+   "last_code": 0,
+   "ok": 1
+  },
+  "python -m pytest tests/test_phi_masking.py tests/test_finance_skills.py tests/test_healthcare_skills.py tests/test_gene\u2026": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-07",
    "last_code": 0,
    "ok": 1
   },
@@ -692,6 +713,34 @@
    "last": "2026-12-02",
    "last_code": 0,
    "ok": 1
+  },
+  "python -m pytest tests/test_ui_scaffold.py -q 2>&1 | Select-Object -Last 15": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-08",
+   "last_code": 1,
+   "ok": 0
+  },
+  "python -m pytest tests/test_ui_scaffold.py -q 2>&1 | Select-Object -Last 3": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-08",
+   "last_code": 0,
+   "ok": 1
+  },
+  "python -m pytest tests/test_ui_scaffold.py -q 2>&1 | Select-Object -Last 5": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-08",
+   "last_code": 1,
+   "ok": 0
+  },
+  "python -m pytest tests/test_ui_scaffold.py -q 2>&1 | Select-String -Pattern \"AssertionError|forbidden|must not|assert\" \u2026": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-08",
+   "last_code": 1,
+   "ok": 0
   }
  }
 }
