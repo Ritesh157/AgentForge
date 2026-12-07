@@ -1,5 +1,5 @@
 """
-AgentForge — Streamlit UI Entry Point (P7-1..P7-3)
+AgentForge — Streamlit UI Entry Point (P7-1..P7-4)
 
 Run with:
     streamlit run ui/app.py
@@ -10,7 +10,8 @@ Hard rules:
 - Session state (token, user, page) lives in st.session_state via ui/session.py.
 - Navigation and role filtering live in ui/navigation.py; login / register
   live in ui/pages/auth.py (P7-2); the Agent Builder wizard lives in
-  ui/pages/builder.py (P7-3). P7-4..P7-6 add the remaining pages.
+  ui/pages/builder.py (P7-3); the Agent Library lives in
+  ui/pages/library.py (P7-4). P7-5..P7-6 add the remaining pages.
 """
 
 import sys
@@ -27,6 +28,7 @@ if _ROOT not in sys.path:
 from ui.navigation import render_navigation
 from ui.pages.auth import render_login_page, render_register_page
 from ui.pages.builder import render_builder_page
+from ui.pages.library import render_library_page
 from ui.session import get_client, init_session_state, is_authenticated, logout
 
 st.set_page_config(page_title="AgentForge", page_icon="🤖", layout="wide")
@@ -97,7 +99,7 @@ elif page == "Builder":
         state["page"] = "Agents"
         st.rerun()
 elif page == "Library":
-    render_placeholder("Agent Library", "Template browser")
+    render_library_page(state, client)
 elif page == "Profile":
     render_placeholder("Profile", "View and edit profile")
 elif page == "Admin":
