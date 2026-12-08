@@ -91,6 +91,14 @@ class APIClient:
         """GET /users/me — current profile."""
         return self.get("/users/me", token=token)
 
+    def update_me(self, fields=None, token=None):
+        """PUT /users/me — partial profile update (username, email)."""
+        return self.put("/users/me", fields or {}, token=token)
+
+    def list_users(self, token=None):
+        """GET /users — all registered users (admin only)."""
+        return self.get("/users", token=token)
+
     # -- agents / library ---------------------------------------------------
 
     def list_agents(self, token=None):
