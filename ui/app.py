@@ -1,5 +1,5 @@
 """
-AgentForge — Streamlit UI Entry Point (P7-1..P7-5)
+AgentForge — Streamlit UI Entry Point (P7-1..P7-6)
 
 Run with:
     streamlit run ui/app.py
@@ -12,7 +12,8 @@ Hard rules:
   live in ui/pages/auth.py (P7-2); the Agent Builder wizard lives in
   ui/pages/builder.py (P7-3); the Agent Library lives in
   ui/pages/library.py (P7-4); Agent Management lives in
-  ui/pages/management.py (P7-5). P7-6 adds the remaining pages.
+  ui/pages/management.py (P7-5); the Profile page and the admin
+  user-management panel live in ui/pages/profile.py (P7-6).
 """
 
 import sys
@@ -31,6 +32,7 @@ from ui.pages.auth import render_login_page, render_register_page
 from ui.pages.builder import render_builder_page
 from ui.pages.library import render_library_page
 from ui.pages.management import render_management_page
+from ui.pages.profile import render_admin_page, render_profile_page
 from ui.session import get_client, init_session_state, is_authenticated, logout
 
 st.set_page_config(page_title="AgentForge", page_icon="🤖", layout="wide")
@@ -43,11 +45,6 @@ st.markdown("Enterprise AI Agent Builder")
 
 # --- client (REST only; token attached automatically) --------------------------
 client = get_client(state)
-
-
-def render_placeholder(title, description):
-    st.header(title)
-    st.info(description + " (coming in a later Phase 7 task)")
 
 
 def render_sidebar_auth():
@@ -103,6 +100,7 @@ elif page == "Builder":
 elif page == "Library":
     render_library_page(state, client)
 elif page == "Profile":
-    render_placeholder("Profile", "View and edit profile")
+    if render_profile_page(state, client):
+        st.rerun()
 elif page == "Admin":
-    render_placeholder("Admin", "User management panel (admin only)")
+    render_admin_page(state, client)
