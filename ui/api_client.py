@@ -137,6 +137,34 @@ class APIClient:
         """POST /api/agents/{id}/deploy — marks a draft agent as deployed."""
         return self.post(f"/api/agents/{agent_id}/deploy", token=token)
 
+    # -- agents (manage / run / logs) — P7-5 ---------------------------------
+
+    def get_agent(self, agent_id, token=None):
+        """GET /api/agents/{id}/ — one agent by id."""
+        return self.get(f"/api/agents/{agent_id}/", token=token)
+
+    def update_agent(self, agent_id, fields=None, token=None):
+        """PUT /api/agents/{id}/ — partial update; only supplied fields change."""
+        return self.put(f"/api/agents/{agent_id}/", fields or {}, token=token)
+
+    def delete_agent(self, agent_id, token=None):
+        """DELETE /api/agents/{id}/ — deletes the agent (and its logs)."""
+        return self.delete(f"/api/agents/{agent_id}/", token=token)
+
+    def run_agent(self, agent_id, input_text, token=None):
+        """POST /api/agents/{id}/run — starts an async run; returns run status
+        with status='running'. Poll get_run() for completion."""
+        return self.post(f"/api/agents/{agent_id}/run", {"input": input_text},
+                         token=token)
+
+    def list_runs(self, agent_id, token=None):
+        """GET /api/agents/{id}/runs/ — all runs for an agent, newest first."""
+        return self.get(f"/api/agents/{agent_id}/runs/", token=token)
+
+    def get_run(self, agent_id, run_id, token=None):
+        """GET /api/agents/{id}/runs/{run_id}/ — status of one run."""
+        return self.get(f"/api/agents/{agent_id}/runs/{run_id}/", token=token)
+
     # -- internals -----------------------------------------------------------
 
     def _request(self, method, path, json_body=None, token=None):
