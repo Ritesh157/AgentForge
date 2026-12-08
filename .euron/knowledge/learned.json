@@ -208,7 +208,7 @@
    "kind": "test",
    "last": "2026-12-08",
    "last_code": 0,
-   "ok": 8
+   "ok": 9
   },
   "python -m pytest 2>&1 | Select-Object -Last 4": {
    "fail": 0,
@@ -222,7 +222,7 @@
    "kind": "test",
    "last": "2026-12-08",
    "last_code": 0,
-   "ok": 8
+   "ok": 9
   },
   "python -m pytest 2>&1 | Select-Object -Last 5; Get-Content .gitignore": {
    "fail": 0,
@@ -750,6 +750,20 @@
    "ok": 1
   },
   "python -m pytest tests/test_ui_library.py tests/test_ui_builder.py tests/test_ui_scaffold.py -q 2>&1 | Select-Object -L\u2026": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-08",
+   "last_code": 0,
+   "ok": 1
+  },
+  "python -m pytest tests/test_ui_management.py -q 2>&1 | Select-Object -Last 15": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-08",
+   "last_code": 1,
+   "ok": 0
+  },
+  "python -m pytest tests/test_ui_management.py -q 2>&1 | Select-Object -Last 5": {
    "fail": 0,
    "kind": "test",
    "last": "2026-12-08",

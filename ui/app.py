@@ -1,5 +1,5 @@
 """
-AgentForge — Streamlit UI Entry Point (P7-1..P7-4)
+AgentForge — Streamlit UI Entry Point (P7-1..P7-5)
 
 Run with:
     streamlit run ui/app.py
@@ -11,7 +11,8 @@ Hard rules:
 - Navigation and role filtering live in ui/navigation.py; login / register
   live in ui/pages/auth.py (P7-2); the Agent Builder wizard lives in
   ui/pages/builder.py (P7-3); the Agent Library lives in
-  ui/pages/library.py (P7-4). P7-5..P7-6 add the remaining pages.
+  ui/pages/library.py (P7-4); Agent Management lives in
+  ui/pages/management.py (P7-5). P7-6 adds the remaining pages.
 """
 
 import sys
@@ -29,6 +30,7 @@ from ui.navigation import render_navigation
 from ui.pages.auth import render_login_page, render_register_page
 from ui.pages.builder import render_builder_page
 from ui.pages.library import render_library_page
+from ui.pages.management import render_management_page
 from ui.session import get_client, init_session_state, is_authenticated, logout
 
 st.set_page_config(page_title="AgentForge", page_icon="🤖", layout="wide")
@@ -81,7 +83,7 @@ if page == "Home":
     user = state.get("user") or {}
     st.markdown(
         f"Welcome, **{user.get('username', 'user')}**. Use the sidebar to navigate.\n\n"
-        "- **Agents** — manage and run your agents (P7-5)\n"
+        "- **Agents** — manage, run and monitor your agents\n"
         "- **Builder** — create agents from templates (P7-3)\n"
         "- **Library** — browse agent templates (P7-4)\n"
         "- **Profile** — your account (P7-6)"
@@ -93,7 +95,7 @@ if page == "Home":
         except Exception as exc:  # APIError or transport error
             st.error(f"API unreachable: {exc}")
 elif page == "Agents":
-    render_placeholder("Agents", "Agent Management UI")
+    render_management_page(state, client)
 elif page == "Builder":
     if render_builder_page(state, client):
         state["page"] = "Agents"

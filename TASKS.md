@@ -96,7 +96,7 @@
 | P7-2 · Login / register flow and role-aware navigation | `feature/ui-auth` | Done ✅ |
 | P7-3 · Agent Builder UI — multi-step wizard: select template → configure → preview → deploy | `feature/ui-agent-builder` | Done ✅ |
 | P7-4 · Agent Library UI — browse, search, import templates | `feature/ui-agent-library` | Done ✅ |
-| P7-5 · Agent Management UI — list agents, run, monitor status, view logs | `feature/ui-agent-management` | Pending ❌ |
+| P7-5 · Agent Management UI — list agents, run, monitor status, view logs | `feature/ui-agent-management` | Done ✅ |
 | P7-6 · User Profile UI — view and edit profile; admin user-management panel | `feature/ui-user-profile` | Pending ❌ |
 
 ---
