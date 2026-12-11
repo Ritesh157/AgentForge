@@ -26,6 +26,9 @@ class Settings(BaseSettings):
     APP_ENV: str = "development"
     LOG_LEVEL: str = "INFO"
 
+    # Agent execution
+    RUN_TIMEOUT_SECONDS: int = 300  # max seconds for a single agent run
+
     # API server
     API_HOST: str = "0.0.0.0"
     API_PORT: int = 8000
