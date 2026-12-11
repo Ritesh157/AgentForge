@@ -10,6 +10,8 @@ import logging
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+from fastapi.responses import JSONResponse
+from sqlalchemy import text as sa_text
 from sqlalchemy.exc import OperationalError
 
 from .config import settings
@@ -85,8 +87,44 @@ app.include_router(library_router)
 
 @app.get("/health")
 def health_check():
-    """Liveness probe for orchestrators."""
+    """Liveness probe for orchestrators — 200 while the process is up.
+
+    Never touches dependencies: a dependency outage must not restart the
+    pod. Use /ready for dependency health.
+    """
     return {"status": "ok", "app": "AgentForge"}
+
+
+def _check_database() -> bool:
+    """Return True when the database accepts a trivial query."""
+    try:
+        with engine.connect() as conn:
+            conn.execute(sa_text("SELECT 1"))
+        return True
+    except OperationalError:
+        logger.warning("Readiness check: database unreachable", exc_info=True)
+        return False
+
+
+@app.get("/ready")
+def readiness_check():
+    """Readiness probe — 200 when dependencies are usable, else 503.
+
+    Checks (each reported per-check so operators can see what failed):
+    - database: PostgreSQL accepts a trivial query.
+    """
+    checks = {
+        "database": "ok" if _check_database() else "unavailable",
+    }
+    ready = all(value == "ok" for value in checks.values())
+    status_code = 200 if ready else 503
+    return JSONResponse(
+        status_code=status_code,
+        content={
+            "status": "ready" if ready else "not_ready",
+            "checks": checks,
+        },
+    )
 
 
 @app.get("/")

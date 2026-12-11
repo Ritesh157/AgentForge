@@ -248,9 +248,9 @@
   "python -m pytest 2>&1 | Select-Object -Last 3": {
    "fail": 0,
    "kind": "test",
-   "last": "2026-12-08",
+   "last": "2026-12-12",
    "last_code": 0,
-   "ok": 10
+   "ok": 11
   },
   "python -m pytest 2>&1 | Select-Object -Last 4": {
    "fail": 0,
@@ -426,6 +426,41 @@
    "last": "2026-12-04",
    "last_code": 0,
    "ok": 1
+  },
+  "python -m pytest tests/test_app.py -q 2>&1 | Select-Object -Last 3": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-12",
+   "last_code": 1,
+   "ok": 0
+  },
+  "python -m pytest tests/test_app.py -q 2>&1 | Select-Object -Last 3; python -m pytest 2>&1 | Select-Object -Last 2": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-12",
+   "last_code": 0,
+   "ok": 1
+  },
+  "python -m pytest tests/test_app.py -q 2>&1 | Select-Object -Last 3; python -m pytest 2>&1 | Select-Object -Last 3": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-12",
+   "last_code": 1,
+   "ok": 0
+  },
+  "python -m pytest tests/test_app.py -q 2>&1 | Select-Object -Last 5": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-12",
+   "last_code": 1,
+   "ok": 0
+  },
+  "python -m pytest tests/test_app.py::test_ready_returns_503_when_db_down -q 2>&1 | Select-Object -Last 15": {
+   "fail": 2,
+   "kind": "test",
+   "last": "2026-12-12",
+   "last_code": 1,
+   "ok": 0
   },
   "python -m pytest tests/test_audit_log.py -v 2>&1 | Select-Object -Last 20": {
    "fail": 0,
