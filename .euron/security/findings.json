@@ -22,8 +22,8 @@
    12701
   ],
   "TASKS.md": [
-   1796697039.343,
-   9134
+   1797021087.815,
+   9128
   ],
   "_Infra_design_evolution.md": [
    1796338586.994,
@@ -54,8 +54,8 @@
    10857
   ],
   "app/config.py": [
-   1796060729.837,
-   918
+   1797020686.422,
+   1017
   ],
   "app/database.py": [
    1796060729.837,
@@ -86,8 +86,8 @@
    946
   ],
   "app/models/agent_log.py": [
-   1796328367.083,
-   1059
+   1797020741.272,
+   1352
   ],
   "app/models/agent_template.py": [
    1796158460.906,
@@ -106,8 +106,8 @@
    241
   ],
   "app/routers/agents.py": [
-   1797017762.465,
-   18139
+   1797020721.834,
+   20295
   ],
   "app/routers/auth.py": [
    1797017779.831,
@@ -130,8 +130,8 @@
    2367
   ],
   "app/schemas/agent_executor.py": [
-   1796330664.001,
-   2194
+   1797020692.107,
+   2211
   ],
   "app/schemas/auth.py": [
    1796336725.751,
@@ -352,6 +352,10 @@
   "tests/test_agent_library.py": [
    1796492477.008,
    9341
+  ],
+  "tests/test_agent_log_hardening.py": [
+   1797020955.252,
+   8966
   ],
   "tests/test_agents_crud.py": [
    1796587359.291,
@@ -604,7 +608,7 @@
    "title": "Hard-coded password or secret"
   }
  },
- "last_scan": 1797018186.4159968,
+ "last_scan": 1797021212.8471606,
  "log": [
   {
    "at": "2026-11-28 07:14",
@@ -1258,6 +1262,22 @@
    "at": "2026-12-12 01:13",
    "files": 6,
    "new": 1,
+   "open": "8 open (8 medium)",
+   "resolved": 0,
+   "what": "after task: You have access to all the files in my project root director"
+  },
+  {
+   "at": "2026-12-12 01:30",
+   "files": 1,
+   "new": 0,
+   "open": "8 open (8 medium)",
+   "resolved": 0,
+   "what": "after task: mark P8-1 to Done \u2705"
+  },
+  {
+   "at": "2026-12-12 02:03",
+   "files": 6,
+   "new": 0,
    "open": "8 open (8 medium)",
    "resolved": 0,
    "what": "after task: You have access to all the files in my project root director"

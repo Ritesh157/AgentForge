@@ -21,6 +21,34 @@
    "last_code": 0,
    "ok": 1
   },
+  "cd D:/AgentForge && python -m pytest 2>&1 | Select-Object -Last 5": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-12",
+   "last_code": 0,
+   "ok": 1
+  },
+  "cd D:/AgentForge && python -m pytest tests/test_agent_log_hardening.py -v 2>&1 | Select-Object -Last 25": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-12",
+   "last_code": 0,
+   "ok": 1
+  },
+  "cd D:/AgentForge && python -m pytest tests/test_agent_log_hardening.py -v 2>&1 | Select-Object -Last 30": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-12",
+   "last_code": 1,
+   "ok": 0
+  },
+  "cd D:/AgentForge && python -m pytest tests/test_agent_log_hardening.py -v 2>&1 | Select-Object -Last 40": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-12",
+   "last_code": 1,
+   "ok": 0
+  },
   "git stash; python -m pytest tests/test_app.py -v 2>&1 | tail -10": {
    "fail": 0,
    "kind": "test",
@@ -236,7 +264,7 @@
    "kind": "test",
    "last": "2026-12-12",
    "last_code": 0,
-   "ok": 10
+   "ok": 11
   },
   "python -m pytest 2>&1 | Select-Object -Last 5; Get-Content .gitignore": {
    "fail": 0,

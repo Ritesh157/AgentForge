@@ -3,6 +3,11 @@ AgentForge — AgentLog Model
 
 Records every agent execution run: input, output, and status.
 Rows are created BEFORE execution starts (status='running'), then updated.
+
+P8-2 Hardening: failed, timed-out, and setup-error runs are ALWAYS recorded
+with a terminal status ('failed' or 'timeout') — a row is never left stuck
+at 'running'. The background task uses a thread-based timeout and catches
+all startup/execution failures before committing.
 """
 
 from sqlalchemy import String, Text, Column, DateTime, ForeignKey
@@ -23,7 +28,7 @@ class AgentLog(Base):
     input = Column(Text, nullable=True)
     output = Column(Text, nullable=True)
     error = Column(Text, nullable=True, comment="Error message on failure")
-    status = Column(String(20), nullable=False, default="running", comment="running | completed | failed")
+    status = Column(String(20), nullable=False, default="running", comment="running | completed | failed | timeout")
 
     # Relationships
     agent = relationship("Agent", back_populates="logs")

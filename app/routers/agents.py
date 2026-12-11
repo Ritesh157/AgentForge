@@ -326,15 +326,23 @@ def deploy_agent(
 def _execute_agent(agent_id: str, run_id: str, input_text: str, db_url: str):
     """Background task: run the agent and update the AgentLog row.
 
-    Opens its own DB session so it works outside the request lifecycle.
+    Hardening (P8-2):
+    - Opens its own DB session so it works outside the request lifecycle.
+    - Uses a thread-based timeout so hung runs are recorded as 'timeout'.
+    - Catches startup failures (import errors, config issues) and still
+      marks the AgentLog row as 'failed' — never leaves it as 'running'.
+    - Always commits the final status, even on unexpected errors.
     """
+    import concurrent.futures
+
     from sqlalchemy import create_engine
     from sqlalchemy.orm import sessionmaker
-    from ..services.agent_executor import AgentExecutor
 
     engine = create_engine(db_url, connect_args={"check_same_thread": False})
     SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
     db = SessionLocal()
+
+    timeout_seconds = settings.RUN_TIMEOUT_SECONDS
 
     try:
         log_entry = db.query(AgentLog).filter(AgentLog.id == run_id).first()
@@ -350,18 +358,45 @@ def _execute_agent(agent_id: str, run_id: str, input_text: str, db_url: str):
             return
 
         # Build executor config from the agent's stored config
-        executor = AgentExecutor()
-        llm_params = agent.config.llm_params if agent.config else {}
-        tools = agent.config.tools if agent.config else []
-        crewai_config = agent.config.crewai_config if agent.config else {}
-        config = executor.load_config(llm_params=llm_params, tools=tools, crewai_config=crewai_config)
-
         try:
-            result = executor.run(input_text, config)
-            log_entry.status = result.status
-            log_entry.output = result.output
-            log_entry.error = result.error
+            from ..services.agent_executor import AgentExecutor
+
+            executor = AgentExecutor()
+            llm_params = agent.config.llm_params if agent.config else {}
+            tools = agent.config.tools if agent.config else []
+            crewai_config = agent.config.crewai_config if agent.config else {}
+            config = executor.load_config(
+                llm_params=llm_params, tools=tools, crewai_config=crewai_config
+            )
         except Exception as exc:
+            # Startup failure: executor import or config loading blew up
+            logger.exception("Agent run setup failed for agent %s", agent_id)
+            log_entry.status = "failed"
+            log_entry.error = f"Setup error: {exc}"
+            db.commit()
+            return
+
+        # Run with timeout in a thread so hung runs are recorded
+        try:
+            with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
+                future = pool.submit(executor.run, input_text, config)
+                try:
+                    result = future.result(timeout=timeout_seconds)
+                    log_entry.status = result.status
+                    log_entry.output = result.output
+                    log_entry.error = result.error
+                except concurrent.futures.TimeoutError:
+                    future.cancel()
+                    logger.warning(
+                        "Agent run timed out after %ds for agent %s, run %s",
+                        timeout_seconds,
+                        agent_id,
+                        run_id,
+                    )
+                    log_entry.status = "timeout"
+                    log_entry.error = f"Run timed out after {timeout_seconds} seconds"
+        except Exception as exc:
+            # Any other execution failure
             logger.exception("Agent run failed for agent %s", agent_id)
             log_entry.status = "failed"
             log_entry.error = str(exc)
@@ -371,8 +406,18 @@ def _execute_agent(agent_id: str, run_id: str, input_text: str, db_url: str):
         logger.exception("Background task error for run %s", run_id)
         try:
             db.rollback()
+            # Re-query and mark as failed so the row is never stuck 'running'
+            db2 = SessionLocal()
+            try:
+                log_entry = db2.query(AgentLog).filter(AgentLog.id == run_id).first()
+                if log_entry is not None:
+                    log_entry.status = "failed"
+                    log_entry.error = "Background task error — run terminated unexpectedly"
+                    db2.commit()
+            finally:
+                db2.close()
         except Exception:
-            pass
+            logger.exception("Could not record failure for run %s", run_id)
     finally:
         db.close()
         engine.dispose()

@@ -107,8 +107,8 @@
 
 | Task | Branch | Status |
 |---|---|---|
-| P8-1 · `AuditLog` — record all user actions (create, update, delete, deploy, run) | `feature/audit-log` | Pending ❌ |
-| P8-2 · `AgentLog` hardening — ensure failed / timed-out runs are always recorded | `feature/agent-log-hardening` | Pending ❌ |
+| P8-1 · `AuditLog` — record all user actions (create, update, delete, deploy, run) | `feature/audit-log` | Done ✅ |
+| P8-2 · `AgentLog` hardening — ensure failed / timed-out runs are always recorded | `feature/agent-log-hardening` | Done ✅ |
 | P8-3 · Health-check and readiness endpoints (`GET /health`, `GET /ready`) | `feature/health-monitoring` | Pending ❌ |
 | P8-4 · DPDP Act compliance hooks — consent flag, retention TTL, 72-hour breach-report scaffolding | `feature/dpdp-compliance` | Pending ❌ |
 

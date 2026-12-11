@@ -29,8 +29,8 @@ class AgentRunStatus(BaseModel):
     agent_id: str = Field(..., description="Agent that was run.")
     status: str = Field(
         ...,
-        pattern=r"^(running|completed|failed)$",
-        description="Run status: running, completed, or failed.",
+        pattern=r"^(running|completed|failed|timeout)$",
+        description="Run status: running, completed, failed, or timeout.",
     )
     input: str | None = Field(None, description="Original input text.")
     output: str | None = Field(None, description="Agent output (on completion).")
