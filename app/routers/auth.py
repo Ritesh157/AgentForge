@@ -59,7 +59,9 @@ async def register(request: RegisterRequest, db: Session = Depends(get_db)):
             detail=f"Email '{request.email}' already exists",
         )
 
-    # Create user
+    # Create user. DPDP Act 2025 (P8-4): consent defaults to False; when
+    # the registrant grants it, record the timestamp.
+    now = datetime.now(timezone.utc)
     user = User(
         id=str(uuid.uuid4()),
         username=request.username,
@@ -67,7 +69,9 @@ async def register(request: RegisterRequest, db: Session = Depends(get_db)):
         password_hash=auth_manager.hash_password(request.password),
         roles=["user"],
         is_active=True,
-        created_at=datetime.now(timezone.utc),
+        created_at=now,
+        consent=bool(request.consent),
+        consent_given_at=now if request.consent else None,
     )
     db.add(user)
     db.commit()
@@ -81,6 +85,13 @@ async def register(request: RegisterRequest, db: Session = Depends(get_db)):
         action="user.register",
         details={"username": user.username},
     )
+    if user.consent:
+        record_audit(
+            db,
+            user_id=user.id,
+            action="user.consent.grant",
+            details={"source": "register"},
+        )
 
     return RegisterResponse(
         id=user.id,
@@ -88,6 +99,10 @@ async def register(request: RegisterRequest, db: Session = Depends(get_db)):
         email=user.email,
         roles=user.roles,
         created_at=user.created_at.isoformat(),
+        consent=user.consent,
+        consent_given_at=user.consent_given_at.isoformat()
+        if user.consent_given_at
+        else None,
     )
 
 

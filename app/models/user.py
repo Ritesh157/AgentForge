@@ -24,6 +24,10 @@ class User(Base):
     is_active = Column(Boolean, nullable=False, default=True)
     created_at = Column(DateTime(timezone=True), nullable=False, default=lambda: datetime.now(timezone.utc))
 
+    # DPDP Act 2025 — consent management (P8-4)
+    consent = Column(Boolean, nullable=False, default=False, comment="User consented to data processing")
+    consent_given_at = Column(DateTime(timezone=True), nullable=True, comment="When consent was last granted")
+
     # Relationships
     agents = relationship("Agent", back_populates="owner", cascade="all, delete-orphan")
     audit_logs = relationship("AuditLog", back_populates="user")

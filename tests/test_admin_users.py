@@ -31,6 +31,9 @@ def _make_mock_user(**kwargs):
     mock.roles = ["user"]
     mock.is_active = True
     mock.created_at = MagicMock(isoformat=lambda: "2024-01-01T00:00:00+00:00")
+    # DPDP Act 2025 (P8-4): consent fields default to "no consent".
+    mock.consent = False
+    mock.consent_given_at = None
     for k, v in kwargs.items():
         setattr(mock, k, v)
     return mock

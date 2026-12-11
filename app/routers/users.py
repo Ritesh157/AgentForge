@@ -7,6 +7,7 @@ Endpoints for profile read/update:
 """
 
 import logging
+from datetime import datetime, timezone
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
@@ -14,6 +15,7 @@ from app.auth_manager import auth_manager, oauth2_scheme
 from app.database import get_db
 from app.models.user import User
 from app.schemas.auth import ProfileResponse, ProfileUpdateRequest, UserListResponse
+from app.services.audit import record_audit
 
 logger = logging.getLogger("agentforge.api")
 
@@ -48,6 +50,10 @@ def _user_to_response(user: User) -> ProfileResponse:
         email=user.email,
         roles=list(user.roles) if hasattr(user.roles, "__iter__") else user.roles,
         created_at=user.created_at.isoformat() if user.created_at else "",
+        consent=bool(user.consent),
+        consent_given_at=user.consent_given_at.isoformat()
+        if user.consent_given_at
+        else None,
     )
 
 
@@ -91,6 +97,25 @@ def update_my_profile(
                 detail="Email already taken",
             )
         user.email = request.email
+
+    # DPDP Act 2025 (P8-4): consent grant / withdrawal.
+    if request.consent is not None and bool(request.consent) != bool(user.consent):
+        if request.consent:
+            user.consent = True
+            user.consent_given_at = datetime.now(timezone.utc)
+            audit_action = "user.consent.grant"
+        else:
+            user.consent = False
+            user.consent_given_at = None  # withdrawal clears the timestamp
+            audit_action = "user.consent.withdraw"
+        db.commit()
+        db.refresh(user)
+        record_audit(
+            db,
+            user_id=user.id,
+            action=audit_action,
+            details={"source": "profile"},
+        )
 
     db.commit()
     db.refresh(user)
