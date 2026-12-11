@@ -4,14 +4,15 @@ Kept by Euron Code since day zero (2026-11-28 07:14). Every scan is logged at th
 
 These are automatic, pattern-based checks run on this computer. They point at places to look at, not proof of a vulnerability: review each one. To accept a line as safe, add `euron: ignore-security` in a comment on it.
 
-## Open findings (7)
+## Open findings (8)
 
 | Severity | Where | Issue | What to do | Since |
 |---|---|---|---|---|
+| medium | `tests/test_audit_log.py:189` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-12 |
 | medium | `tests/test_auth_endpoints.py:27` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-02 |
 | medium | `tests/test_auth_endpoints.py:80` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-02 |
 | medium | `tests/test_auth_endpoints.py:180` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-02 |
-| medium | `tests/test_auth_endpoints.py:224` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-02 |
+| medium | `tests/test_auth_endpoints.py:227` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-02 |
 | medium | `tests/test_openai_client.py:109` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-02 |
 | medium | `tests/test_openai_client.py:218` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-02 |
 | medium | `tests/test_openai_client.py:294` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-02 |
@@ -22,6 +23,13 @@ Nothing resolved yet.
 
 ## Scan log
 
+- 2026-12-12 01:13 · after task: You have access to all the files in my project root director · 6 files · 1 new, 0 resolved · 8 open (8 medium)
+- 2026-12-12 01:03 · rules updated: rechecked 2 files · 2 files · 0 new, 0 resolved · 7 open (7 medium)
+- 2026-12-08 08:42 · 16 files changed outside Euron Code · 16 files · 0 new, 0 resolved · 7 open (7 medium)
+- 2026-12-08 08:27 · after task: In Phase 7, We have created many code components. Create the · 1 files · 0 new, 0 resolved · 7 open (7 medium)
+- 2026-12-08 08:21 · after task: In Phase 7, We have created many code components. Create a f · 1 files · 0 new, 0 resolved · 7 open (7 medium)
+- 2026-12-08 08:16 · after task: In Phase 7, We have created many code components. Create @in · 1 files · 0 new, 0 resolved · 7 open (7 medium)
+- 2026-12-08 08:10 · after task: In Phase 7, We have created many code components. I want to  · 1 files · 0 new, 0 resolved · 7 open (7 medium)
 - 2026-12-08 08:02 · after task: You have access to all the files in my project root director · 5 files · 0 new, 0 resolved · 7 open (7 medium)
 - 2026-12-08 07:37 · after task: You have access to all the files in my project root director · 5 files · 0 new, 0 resolved · 7 open (7 medium)
 - 2026-12-08 04:24 · after task: You have access to all the files in my project root director · 5 files · 0 new, 0 resolved · 7 open (7 medium)

@@ -1,6 +1,6 @@
 # Code map: AgentForge
 
-Built by Euron Code on 2026-12-08 00:00 from 105 files (69 source, 25 test). Local analysis, no model call. Rebuilt automatically when the code moves on.
+Built by Euron Code on 2026-12-08 08:42 from 124 files (84 source, 31 test). Local analysis, no model call. Rebuilt automatically when the code moves on.
 
 Stack: Python, FastAPI, pytest, SQLAlchemy, Streamlit, LangChain, Docker, Docker Compose
 
@@ -26,13 +26,13 @@ app/  (41 files)
   services/
   skills/
   ... 2 more
-internal/  (24 files)
+internal/  (28 files)
   design_evolution/
   explain_codebase/
   Infra_design_evolution/
   QnA/
-tests/  (25 files)
-ui/  (2 files)
+tests/  (31 files)
+ui/  (11 files)
 alembic.ini
 CLAUDE.md
 docker-compose.yml
@@ -67,14 +67,14 @@ Entry points: app/main.py, ui/app.py
 - PUT /me  (app/routers/users.py)
 
 ## Environment variables read by the code (names only)
-`OPENAI_API_KEY`, `APP_ENV`, `DATABASE_URL`, `SECRET_KEY`
+`OPENAI_API_KEY`, `API_BASE_URL`, `APP_ENV`, `DATABASE_URL`, `SECRET_KEY`
 
 ## Config and CI
 - `Dockerfile`
 - `docker-compose.yml`
 - `requirements.txt`
 
-## Tests (25 files)
+## Tests (31 files)
 - `tests/__init__.py`
 - `tests/conftest.py`
 - `tests/test_admin_users.py`
@@ -100,8 +100,9 @@ Entry points: app/main.py, ui/app.py
 - `tests/test_rbac.py`
 - `tests/test_skill_versioning.py`
 - `tests/test_tools.py`
+- ... 6 more
 
-## Source files (44 of 44 indexed)
+## Source files (53 of 53 indexed)
 - `app/__init__.py` (4 lines): AgentForge — FastAPI Backend
 - `app/auth_manager.py` (297 lines): AgentForge — Authentication Manager [AuthManager]
 - `app/config.py` (40 lines): AgentForge — Application Configuration [Settings]
@@ -145,4 +146,13 @@ Entry points: app/main.py, ui/app.py
 - `app/tools/registry.py` (145 lines): AgentForge — Tool Registry [ToolRegistry]
 - `alembic/env.py` (89 lines): [run_migrations_offline, run_migrations_online]
 - `ui/__init__.py` (7 lines): AgentForge — Streamlit Frontend
-- `ui/app.py` (15 lines): AgentForge — Streamlit UI Entry Point
+- `ui/api_client.py` (232 lines): AgentForge — Streamlit REST Client Wrapper [APIError, AuthError, NotFoundError, ValidationError, ServerError, APIClient]
+- `ui/app.py` (106 lines): AgentForge — Streamlit UI Entry Point (P7-1..P7-6) [render_sidebar_auth]
+- `ui/navigation.py` (54 lines): AgentForge — Streamlit Navigation [visible_pages, render_navigation]
+- `ui/session.py` (60 lines): AgentForge — Streamlit Session State Helpers [init_session_state, login, logout, is_authenticated, has_role, get_client]
+- `ui/pages/__init__.py` (7 lines): AgentForge — Streamlit Page Modules
+- `ui/pages/auth.py` (163 lines): AgentForge — Login / Register Page Logic (P7-2) [validate_login, validate_register, login_user, register_user, logout_user, render_login_page, render_register_page]
+- `ui/pages/builder.py` (424 lines): AgentForge — Agent Builder Wizard (P7-3) [next_step, previous_step, set_step, fetch_templates, template_options, get_template_by_id, base_config_from_template, parse_temperature]
+- `ui/pages/library.py` (232 lines): AgentForge — Agent Library UI (P7-4) [fetch_templates, search_templates, template_categories, validate_import_payload, import_template, export_template, template_details_lines, render_library_page]
+- `ui/pages/management.py` (370 lines): AgentForge — Agent Management UI (P7-5) [fetch_agents, search_agents, agent_details_lines, fetch_runs, fetch_run, run_agent, poll_run, deploy_agent]
+- `ui/pages/profile.py` (251 lines): AgentForge — User Profile & Admin Panel UI (P7-6) [fetch_profile, validate_profile_update, build_update_fields, update_profile, fetch_users, search_users, profile_details_lines, users_table_rows]

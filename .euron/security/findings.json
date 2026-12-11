@@ -106,16 +106,16 @@
    241
   ],
   "app/routers/agents.py": [
-   1796587359.288,
-   17056
+   1797017762.465,
+   18139
   ],
   "app/routers/auth.py": [
-   1796158460.906,
-   2944
+   1797017779.831,
+   3747
   ],
   "app/routers/library.py": [
-   1796496521.656,
-   6564
+   1797017788.561,
+   6869
   ],
   "app/routers/users.py": [
    1796336725.751,
@@ -152,6 +152,10 @@
   "app/services/agent_library.py": [
    1796492477.006,
    9560
+  ],
+  "app/services/audit.py": [
+   1797017737.367,
+   1837
   ],
   "app/services/openai_client.py": [
    1796235621.499,
@@ -237,6 +241,10 @@
    1796587966.787,
    22296
   ],
+  "internal/Infra_design_evolution/Phase7_Infra_design_evolution.md": [
+   1796698114.266,
+   17490
+  ],
   "internal/QnA/Phase1_Interview_QnA.md": [
    1796068380.686,
    23602
@@ -260,6 +268,10 @@
   "internal/QnA/Phase6_Interview_QnA.md": [
    1796588150.718,
    15465
+  ],
+  "internal/QnA/Phase7_Interview_QnA.md": [
+   1796698394.95,
+   17764
   ],
   "internal/design_evolution/Phase1_Project_System_Design_Evolution.md": [
    1796067679.771,
@@ -285,6 +297,10 @@
    1796587649.411,
    21660
   ],
+  "internal/design_evolution/Phase7_Project_System_Design_Evolution.md": [
+   1796697780.034,
+   22758
+  ],
   "internal/explain_codebase/phase1_explained.md": [
    1796067534.915,
    8116
@@ -308,6 +324,10 @@
   "internal/explain_codebase/phase6_explained.md": [
    1796587470.208,
    12294
+  ],
+  "internal/explain_codebase/phase7_explained.md": [
+   1796697437.37,
+   10575
   ],
   "requirements.txt": [
    1795833426.363,
@@ -353,9 +373,13 @@
    1796060729.837,
    655
   ],
+  "tests/test_audit_log.py": [
+   1797017933.081,
+   8343
+  ],
   "tests/test_auth_endpoints.py": [
-   1796158460.906,
-   10170
+   1797018081.374,
+   10349
   ],
   "tests/test_auth_manager.py": [
    1796156723.714,
@@ -414,72 +438,72 @@
    7234
   ],
   "tests/test_ui_auth.py": [
-   1796681062.102,
-   9672
+   1796682268.366,
+   9950
   ],
   "tests/test_ui_builder.py": [
-   1796682644.478,
-   16548
+   1796683615.489,
+   17009
   ],
   "tests/test_ui_library.py": [
-   1796683825.601,
-   12944
+   1796684467.93,
+   13304
   ],
   "tests/test_ui_management.py": [
-   1796695450.073,
-   13785
+   1796696711.112,
+   14170
   ],
   "tests/test_ui_profile.py": [
-   1796697072.664,
-   11584
+   1796697360.546,
+   11936
   ],
   "tests/test_ui_scaffold.py": [
-   1796679162.919,
-   13284
+   1796680792.821,
+   13664
   ],
   "ui/__init__.py": [
    1796057859.667,
    87
   ],
   "ui/api_client.py": [
-   1796696942.195,
+   1796697360.546,
    9004
   ],
   "ui/app.py": [
-   1796697033.46,
+   1796697360.546,
    3965
   ],
   "ui/navigation.py": [
-   1796679079.994,
-   1883
+   1796680792.821,
+   1936
   ],
   "ui/pages/__init__.py": [
-   1796681096.974,
-   236
+   1796682268.366,
+   242
   ],
   "ui/pages/auth.py": [
-   1796681118.313,
-   5351
+   1796682268.366,
+   5513
   ],
   "ui/pages/builder.py": [
-   1796682791.906,
-   14848
+   1796683615.492,
+   15271
   ],
   "ui/pages/library.py": [
-   1796683771.934,
-   8219
+   1796684467.93,
+   8450
   ],
   "ui/pages/management.py": [
-   1796695319.617,
-   13183
+   1796696711.112,
+   13552
   ],
   "ui/pages/profile.py": [
-   1796696990.165,
-   7941
+   1796697360.549,
+   8191
   ],
   "ui/session.py": [
-   1796679070.577,
-   1619
+   1796680792.821,
+   1678
   ]
  },
  "findings": {
@@ -487,7 +511,7 @@
    "advice": "Move the value to an environment variable or secret manager; never commit real credentials.",
    "file": "tests/test_auth_endpoints.py",
    "first_seen": "2026-12-02 02:12",
-   "last_seen": "2026-12-02 09:40",
+   "last_seen": "2026-12-12 01:13",
    "line": 180,
    "rule": "SEC004",
    "severity": "medium",
@@ -495,11 +519,23 @@
    "status": "open",
    "title": "Hard-coded password or secret"
   },
+  "04faa05f87d3": {
+   "advice": "Move the value to an environment variable or secret manager; never commit real credentials.",
+   "file": "tests/test_audit_log.py",
+   "first_seen": "2026-12-12 01:13",
+   "last_seen": "2026-12-12 01:13",
+   "line": 189,
+   "rule": "SEC004",
+   "severity": "medium",
+   "snippet": "\"/au\u2026\", json={\"use\u2026\": \"alice\", \"pas\u2026\": \"wro\u2026\"}",
+   "status": "open",
+   "title": "Hard-coded password or secret"
+  },
   "40ce5e884f09": {
    "advice": "Move the value to an environment variable or secret manager; never commit real credentials.",
    "file": "tests/test_openai_client.py",
    "first_seen": "2026-12-02 23:34",
-   "last_seen": "2026-12-03 21:40",
+   "last_seen": "2026-12-12 01:03",
    "line": 109,
    "rule": "SEC004",
    "severity": "medium",
@@ -511,7 +547,7 @@
    "advice": "Move the value to an environment variable or secret manager; never commit real credentials.",
    "file": "tests/test_openai_client.py",
    "first_seen": "2026-12-02 23:34",
-   "last_seen": "2026-12-03 21:40",
+   "last_seen": "2026-12-12 01:03",
    "line": 294,
    "rule": "SEC004",
    "severity": "medium",
@@ -523,8 +559,8 @@
    "advice": "Move the value to an environment variable or secret manager; never commit real credentials.",
    "file": "tests/test_auth_endpoints.py",
    "first_seen": "2026-12-02 02:12",
-   "last_seen": "2026-12-02 09:40",
-   "line": 224,
+   "last_seen": "2026-12-12 01:13",
+   "line": 227,
    "rule": "SEC004",
    "severity": "medium",
    "snippet": "pas\u2026\"Wro\u2026!\",",
@@ -535,7 +571,7 @@
    "advice": "Move the value to an environment variable or secret manager; never commit real credentials.",
    "file": "tests/test_openai_client.py",
    "first_seen": "2026-12-02 23:34",
-   "last_seen": "2026-12-03 21:40",
+   "last_seen": "2026-12-12 01:03",
    "line": 218,
    "rule": "SEC004",
    "severity": "medium",
@@ -547,7 +583,7 @@
    "advice": "Move the value to an environment variable or secret manager; never commit real credentials.",
    "file": "tests/test_auth_endpoints.py",
    "first_seen": "2026-12-02 02:12",
-   "last_seen": "2026-12-02 09:40",
+   "last_seen": "2026-12-12 01:13",
    "line": 80,
    "rule": "SEC004",
    "severity": "medium",
@@ -559,7 +595,7 @@
    "advice": "Move the value to an environment variable or secret manager; never commit real credentials.",
    "file": "tests/test_auth_endpoints.py",
    "first_seen": "2026-12-02 02:12",
-   "last_seen": "2026-12-02 09:40",
+   "last_seen": "2026-12-12 01:13",
    "line": 27,
    "rule": "SEC004",
    "severity": "medium",
@@ -568,7 +604,7 @@
    "title": "Hard-coded password or secret"
   }
  },
- "last_scan": 1796697170.1588838,
+ "last_scan": 1797018186.4159968,
  "log": [
   {
    "at": "2026-11-28 07:14",
@@ -1169,6 +1205,63 @@
    "open": "7 open (7 medium)",
    "resolved": 0,
    "what": "after task: You have access to all the files in my project root director"
+  },
+  {
+   "at": "2026-12-08 08:10",
+   "files": 1,
+   "new": 0,
+   "open": "7 open (7 medium)",
+   "resolved": 0,
+   "what": "after task: In Phase 7, We have created many code components. I want to "
+  },
+  {
+   "at": "2026-12-08 08:16",
+   "files": 1,
+   "new": 0,
+   "open": "7 open (7 medium)",
+   "resolved": 0,
+   "what": "after task: In Phase 7, We have created many code components. Create @in"
+  },
+  {
+   "at": "2026-12-08 08:21",
+   "files": 1,
+   "new": 0,
+   "open": "7 open (7 medium)",
+   "resolved": 0,
+   "what": "after task: In Phase 7, We have created many code components. Create a f"
+  },
+  {
+   "at": "2026-12-08 08:27",
+   "files": 1,
+   "new": 0,
+   "open": "7 open (7 medium)",
+   "resolved": 0,
+   "what": "after task: In Phase 7, We have created many code components. Create the"
+  },
+  {
+   "at": "2026-12-08 08:42",
+   "files": 16,
+   "new": 0,
+   "open": "7 open (7 medium)",
+   "resolved": 0,
+   "what": "16 files changed outside Euron Code"
+  },
+  {
+   "at": "2026-12-12 01:03",
+   "files": 2,
+   "new": 0,
+   "open": "7 open (7 medium)",
+   "resolved": 0,
+   "what": "rules updated: rechecked 2 files"
+  },
+  {
+   "at": "2026-12-12 01:13",
+   "files": 6,
+   "new": 1,
+   "open": "8 open (8 medium)",
+   "resolved": 0,
+   "what": "after task: You have access to all the files in my project root director"
   }
- ]
+ ],
+ "rules": 2
 }

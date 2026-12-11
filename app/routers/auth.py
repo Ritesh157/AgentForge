@@ -23,6 +23,7 @@ from ..schemas.auth import (
     RegisterResponse,
     TokenResponse,
 )
+from ..services.audit import record_audit
 
 logger = logging.getLogger("agentforge.auth")
 
@@ -74,6 +75,13 @@ async def register(request: RegisterRequest, db: Session = Depends(get_db)):
 
     logger.info("User registered: %s (%s)", user.username, user.email)
 
+    record_audit(
+        db,
+        user_id=user.id,
+        action="user.register",
+        details={"username": user.username},
+    )
+
     return RegisterResponse(
         id=user.id,
         username=user.username,
@@ -99,4 +107,21 @@ async def login(request: LoginRequest, db: Session = Depends(get_db)):
         password=request.password,
         db=db,
     )
+
+    # Audit (P8-1): record the login. Look up the user id for the audit
+    # entry; a failed lookup must never break the login response.
+    try:
+        auth_user = (
+            db.query(User).filter(User.username == request.username).first()
+        )
+        if auth_user is not None:
+            record_audit(
+                db,
+                user_id=auth_user.id,
+                action="user.login",
+                details={"username": auth_user.username},
+            )
+    except Exception:
+        logger.exception("Audit write failed during login for user %s", request.username)
+
     return TokenResponse(**tokens)
