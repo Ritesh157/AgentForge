@@ -15,6 +15,7 @@ inactive templates are never exposed.
 import logging
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
+from sqlalchemy.orm import Session
 
 from ..auth_manager import auth_manager
 from ..models.user import User
@@ -26,6 +27,8 @@ from ..schemas.library import (
 )
 from ..models.agent_template import AgentTemplate
 from ..services.agent_library import AgentForgeAgentLibrary, agent_library
+from ..database import get_db
+from ..services.audit import record_audit
 
 logger = logging.getLogger("agentforge.routers.library")
 
@@ -128,6 +131,7 @@ def import_template(
     payload: TemplateExport,
     user: User = Depends(auth_manager.require_user),
     library: AgentForgeAgentLibrary = Depends(get_library),
+    db: Session = Depends(get_db),
 ) -> TemplateImportResponse:
     """Import a template from a JSON payload (e.g. a previous export).
 
@@ -174,6 +178,12 @@ def import_template(
             detail=message,
         )
     logger.info("User %s imported template %s", user.username, tpl.id)
+    record_audit(
+        db,
+        user_id=user.id,
+        action="library.import",
+        details={"template_id": tpl.id, "name": tpl.name},
+    )
     return TemplateImportResponse(
         template=_template_to_response(tpl),
         message=f"Template '{tpl.name}' imported successfully",

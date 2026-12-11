@@ -180,10 +180,13 @@ class TestRegisterEndpoint:
             password="MySecret123",
         ), db=mock_db)
 
-        added_user = mock_db.add.call_args[0][0]
-        assert added_user.password_hash != "MySecret123"
-        assert added_user.password_hash.startswith("$2")
-        assert auth_manager.verify_password("MySecret123", added_user.password_hash)
+        # The first add should be the User, later adds are audit logs
+        first_add = mock_db.add.call_args_list[0][0][0]
+        from app.models.user import User as UserModel
+        assert isinstance(first_add, UserModel)
+        assert first_add.password_hash != "MySecret123"
+        assert first_add.password_hash.startswith("$2")
+        assert auth_manager.verify_password("MySecret123", first_add.password_hash)
 
 
 # -- POST /auth/login (endpoint logic) --

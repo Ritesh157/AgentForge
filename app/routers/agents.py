@@ -36,6 +36,7 @@ from ..schemas.agent import (
 )
 from ..schemas.agent_executor import AgentConfigSchema, AgentRunRequest, AgentRunStatus, AgentRunListResponse
 from ..models.agent_log import AgentLog
+from ..services.audit import record_audit
 
 logger = logging.getLogger("agentforge.routers.agents")
 
@@ -152,6 +153,12 @@ def create_agent(
     db.refresh(agent)
 
     logger.info("Agent created: %s by user %s", agent_id, user.id)
+    record_audit(
+        db,
+        user_id=user.id,
+        action="agent.create",
+        details={"agent_id": agent_id, "name": agent.name, "domain": agent.domain},
+    )
     return _agent_to_response(agent)
 
 
@@ -228,6 +235,12 @@ def update_agent(
     db.refresh(agent)
 
     logger.info("Agent updated: %s by user %s", agent_id, user.id)
+    record_audit(
+        db,
+        user_id=user.id,
+        action="agent.update",
+        details={"agent_id": agent_id, "changed_fields": sorted(body.model_dump(exclude_unset=True).keys())},
+    )
     return _agent_to_response(agent)
 
 
@@ -254,6 +267,12 @@ def delete_agent(
     db.commit()
 
     logger.info("Agent deleted: %s by user %s", agent_id, user.id)
+    record_audit(
+        db,
+        user_id=user.id,
+        action="agent.delete",
+        details={"agent_id": agent_id, "name": agent.name},
+    )
     return {"detail": "Agent deleted"}
 
 
@@ -287,6 +306,12 @@ def deploy_agent(
     db.refresh(agent)
 
     logger.info("Agent deployed: %s by user %s", agent_id, user.id)
+    record_audit(
+        db,
+        user_id=user.id,
+        action="agent.deploy",
+        details={"agent_id": agent_id, "name": agent.name},
+    )
     return DeployResponse(
         id=agent.id,
         status=agent.status,
@@ -393,6 +418,15 @@ def run_agent(
     db.add(log_entry)
     db.commit()
     db.refresh(log_entry)
+
+    # Audit (P8-1): record the run request. PHI hard rule — store only the
+    # masked input (and never the raw text) in the audit details.
+    record_audit(
+        db,
+        user_id=user.id,
+        action="agent.run",
+        details={"agent_id": agent_id, "run_id": run_id, "input": mask_result.masked_text},
+    )
 
     # Schedule the actual execution in the background
     background_tasks.add_task(
