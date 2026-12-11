@@ -10,6 +10,7 @@ from .agent_config import AgentConfig
 from .agent_log import AgentLog
 from .audit_log import AuditLog
 from .agent_template import AgentTemplate
+from .breach_report import BreachReport
 
 __all__ = [
     "User",
@@ -18,4 +19,5 @@ __all__ = [
     "AgentLog",
     "AuditLog",
     "AgentTemplate",
+    "BreachReport",
 ]

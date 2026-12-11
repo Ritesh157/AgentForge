@@ -33,6 +33,10 @@ class Settings(BaseSettings):
     API_HOST: str = "0.0.0.0"
     API_PORT: int = 8000
 
+    # DPDP Act 2025 compliance
+    DATA_RETENTION_DAYS: int = 365  # max age of AgentLog rows before purge
+    DPDP_BREACH_EMAIL: str = ""  # DPO / data-protection officer notification address
+
     model_config = {
         "env_file": ".env",
         "env_file_encoding": "utf-8",

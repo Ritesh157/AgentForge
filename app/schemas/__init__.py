@@ -22,6 +22,14 @@ from .agent import (
     AgentConfigInput,
     ErrorResponse,
 )
+from .compliance import (
+    RetentionPurgeRequest,
+    RetentionPurgeResponse,
+    BreachReportCreate,
+    BreachReportResponse,
+    BreachReportListResponse,
+    BreachCloseRequest,
+)
 
 __all__ = [
     "LoginRequest",
@@ -40,4 +48,10 @@ __all__ = [
     "AgentListResponse",
     "AgentConfigInput",
     "ErrorResponse",
+    "RetentionPurgeRequest",
+    "RetentionPurgeResponse",
+    "BreachReportCreate",
+    "BreachReportResponse",
+    "BreachReportListResponse",
+    "BreachCloseRequest",
 ]

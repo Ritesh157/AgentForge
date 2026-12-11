@@ -2,8 +2,8 @@
  "day_zero": "2026-11-28 07:14",
  "files": {
   ".env.example": [
-   1796057859.664,
-   611
+   1797023351.433,
+   759
   ],
   ".gitignore": [
    1796156132.239,
@@ -22,8 +22,8 @@
    12701
   ],
   "TASKS.md": [
-   1797021997.192,
-   9125
+   1797023353.894,
+   9122
   ],
   "_Infra_design_evolution.md": [
    1796338586.994,
@@ -54,8 +54,8 @@
    10857
   ],
   "app/config.py": [
-   1797020686.422,
-   1017
+   1797023174.228,
+   1215
   ],
   "app/database.py": [
    1796060729.837,
@@ -66,16 +66,16 @@
    1676
   ],
   "app/main.py": [
-   1797021720.709,
-   3982
+   1797023333.439,
+   4082
   ],
   "app/middleware.py": [
    1796064030.605,
    2318
   ],
   "app/models/__init__.py": [
-   1796062200.49,
-   429
+   1797023205.822,
+   491
   ],
   "app/models/agent.py": [
    1796062200.492,
@@ -97,9 +97,13 @@
    1796062200.492,
    916
   ],
+  "app/models/breach_report.py": [
+   1797023197.463,
+   1658
+  ],
   "app/models/user.py": [
-   1796158460.906,
-   1161
+   1797023183.336,
+   1433
   ],
   "app/routers/__init__.py": [
    1796493223.483,
@@ -110,20 +114,24 @@
    20295
   ],
   "app/routers/auth.py": [
-   1797017779.831,
-   3747
+   1797023303.664,
+   4307
+  ],
+  "app/routers/compliance.py": [
+   1797023439.909,
+   7852
   ],
   "app/routers/library.py": [
    1797017788.561,
    6869
   ],
   "app/routers/users.py": [
-   1796336725.751,
-   3837
+   1797023320.764,
+   4777
   ],
   "app/schemas/__init__.py": [
-   1796325138.844,
-   874
+   1797023335.461,
+   1246
   ],
   "app/schemas/agent.py": [
    1796325991.54,
@@ -134,8 +142,12 @@
    2211
   ],
   "app/schemas/auth.py": [
-   1796336725.751,
-   1740
+   1797023287.908,
+   2252
+  ],
+  "app/schemas/compliance.py": [
+   1797023238.236,
+   2612
   ],
   "app/schemas/library.py": [
    1796496521.656,
@@ -156,6 +168,10 @@
   "app/services/audit.py": [
    1797017737.367,
    1837
+  ],
+  "app/services/dpdp.py": [
+   1797023224.357,
+   4901
   ],
   "app/services/openai_client.py": [
    1796235621.499,
@@ -342,8 +358,8 @@
    2686
   ],
   "tests/test_admin_users.py": [
-   1796336725.755,
-   8457
+   1797024125.458,
+   8586
   ],
   "tests/test_agent_executor.py": [
    1796235621.501,
@@ -389,6 +405,10 @@
    1796156723.714,
    8419
   ],
+  "tests/test_dpdp_compliance.py": [
+   1797023720.465,
+   17597
+  ],
   "tests/test_finance_skills.py": [
    1796581664.34,
    16209
@@ -426,8 +446,8 @@
    10859
   ],
   "tests/test_profile.py": [
-   1796164078.005,
-   9596
+   1797024127.657,
+   9725
   ],
   "tests/test_rbac.py": [
    1796159335.633,
@@ -583,6 +603,18 @@
    "status": "open",
    "title": "Hard-coded password or secret"
   },
+  "b6d8933ed3dc": {
+   "advice": "Move the value to an environment variable or secret manager; never commit real credentials.",
+   "file": "tests/test_dpdp_compliance.py",
+   "first_seen": "2026-12-12 02:56",
+   "last_seen": "2026-12-12 02:56",
+   "line": 57,
+   "rule": "SEC004",
+   "severity": "medium",
+   "snippet": "async def _ma\u2026(cli\u2026, use\u2026\"root\", pas\u2026\"adm\u2026\"):",
+   "status": "open",
+   "title": "Hard-coded password or secret"
+  },
   "e521e4d0d7a7": {
    "advice": "Move the value to an environment variable or secret manager; never commit real credentials.",
    "file": "tests/test_auth_endpoints.py",
@@ -608,7 +640,7 @@
    "title": "Hard-coded password or secret"
   }
  },
- "last_scan": 1797022101.3443704,
+ "last_scan": 1797024391.2736402,
  "log": [
   {
    "at": "2026-11-28 07:14",
@@ -1287,6 +1319,14 @@
    "files": 3,
    "new": 0,
    "open": "8 open (8 medium)",
+   "resolved": 0,
+   "what": "after task: You have access to all the files in my project root director"
+  },
+  {
+   "at": "2026-12-12 02:56",
+   "files": 17,
+   "new": 1,
+   "open": "9 open (9 medium)",
    "resolved": 0,
    "what": "after task: You have access to all the files in my project root director"
   }

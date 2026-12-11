@@ -23,6 +23,7 @@ from .routers import auth_router
 from .routers.users import router as users_router
 from .routers.agents import router as agents_router
 from .routers.library import router as library_router
+from .routers.compliance import router as compliance_router
 from .templates.finance import seed_finance_templates
 from .templates.healthcare import seed_healthcare_templates
 from .skills.finance import register_finance_skills
@@ -83,6 +84,7 @@ app.include_router(auth_router)
 app.include_router(users_router)
 app.include_router(agents_router)
 app.include_router(library_router)
+app.include_router(compliance_router)
 
 
 @app.get("/health")

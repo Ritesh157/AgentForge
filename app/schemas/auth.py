@@ -21,6 +21,10 @@ class RegisterRequest(BaseModel):
     )
     email: str = Field(..., pattern=EMAIL_RE, description="Valid email address.")
     password: str = Field(..., min_length=8, description="Password: at least 8 characters.")
+    consent: bool = Field(
+        False,
+        description="DPDP Act 2025: consent to data processing. Defaults to false.",
+    )
 
 
 class RegisterResponse(BaseModel):
@@ -31,6 +35,8 @@ class RegisterResponse(BaseModel):
     email: str
     roles: list[str]
     created_at: str  # ISO format string
+    consent: bool = False  # DPDP Act 2025
+    consent_given_at: str | None = None  # ISO format string or None
 
 
 class LoginRequest(BaseModel):
@@ -56,13 +62,19 @@ class ProfileResponse(BaseModel):
     email: str
     roles: list[str]
     created_at: str  # ISO format string
+    consent: bool = False  # DPDP Act 2025
+    consent_given_at: str | None = None  # ISO format string or None
 
 
 class ProfileUpdateRequest(BaseModel):
-    """Partial profile update (only username and email)."""
+    """Partial profile update (username, email, and DPDP consent)."""
 
     username: str | None = None
     email: str | None = None
+    consent: bool | None = Field(
+        None,
+        description="DPDP Act 2025: true grants consent, false withdraws it.",
+    )
 
 
 class UserListResponse(BaseModel):

@@ -246,11 +246,11 @@
    "ok": 1
   },
   "python -m pytest 2>&1 | Select-Object -Last 3": {
-   "fail": 0,
+   "fail": 1,
    "kind": "test",
    "last": "2026-12-12",
    "last_code": 0,
-   "ok": 11
+   "ok": 12
   },
   "python -m pytest 2>&1 | Select-Object -Last 4": {
    "fail": 0,
@@ -286,6 +286,13 @@
    "last": "2026-12-05",
    "last_code": 0,
    "ok": 1
+  },
+  "python -m pytest 2>&1 | Select-String \"FAILED\"": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-12",
+   "last_code": 1,
+   "ok": 0
   },
   "python -m pytest tests/test_admin_users.py -v 2>&1 | tail -20": {
    "fail": 1,
@@ -532,6 +539,76 @@
    "last_code": 2,
    "ok": 0
   },
+  "python -m pytest tests/test_dpdp_compliance.py -v 2>&1": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-12",
+   "last_code": 1,
+   "ok": 0
+  },
+  "python -m pytest tests/test_dpdp_compliance.py -v 2>&1 | Select-Object -Last 15": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-12",
+   "last_code": 1,
+   "ok": 0
+  },
+  "python -m pytest tests/test_dpdp_compliance.py -v 2>&1 | Select-Object -Last 45": {
+   "fail": 2,
+   "kind": "test",
+   "last": "2026-12-12",
+   "last_code": 1,
+   "ok": 0
+  },
+  "python -m pytest tests/test_dpdp_compliance.py -v 2>&1 | Select-Object -Last 5": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-12",
+   "last_code": 0,
+   "ok": 1
+  },
+  "python -m pytest tests/test_dpdp_compliance.py -v 2>&1 | Select-Object -Last 50": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-12",
+   "last_code": 1,
+   "ok": 0
+  },
+  "python -m pytest tests/test_dpdp_compliance.py -v 2>&1 | Select-Object -Last 55": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-12",
+   "last_code": 1,
+   "ok": 0
+  },
+  "python -m pytest tests/test_dpdp_compliance.py -v 2>&1 | Select-String \"FAILED\"": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-12",
+   "last_code": 1,
+   "ok": 0
+  },
+  "python -m pytest tests/test_dpdp_compliance.py::TestConsentFlag::test_update_grants_consent -v 2>&1 | Select-Object -La\u2026": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-12",
+   "last_code": 1,
+   "ok": 0
+  },
+  "python -m pytest tests/test_dpdp_compliance.py::TestRetentionTTL::test_purge_deletes_old_logs_keeps_recent -v 2>&1": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-12",
+   "last_code": 1,
+   "ok": 0
+  },
+  "python -m pytest tests/test_dpdp_compliance.py::TestRetentionTTL::test_purge_deletes_old_logs_keeps_recent -v 2>&1 | Se\u2026": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-12",
+   "last_code": 1,
+   "ok": 0
+  },
   "python -m pytest tests/test_finance_skills.py -v 2>&1 | Select-Object -Last 45": {
    "fail": 1,
    "kind": "test",
@@ -755,6 +832,20 @@
    "last": "2026-12-02",
    "last_code": 0,
    "ok": 1
+  },
+  "python -m pytest tests/test_profile.py tests/test_admin_users.py -v 2>&1 | Select-Object -Last 15": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-12",
+   "last_code": 0,
+   "ok": 1
+  },
+  "python -m pytest tests/test_profile.py::TestGetMyProfile::test_success -v 2>&1 | Select-Object -Last 20": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-12",
+   "last_code": 1,
+   "ok": 0
   },
   "python -m pytest tests/test_rbac.py -v 2>&1 | tail -30": {
    "fail": 1,
