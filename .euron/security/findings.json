@@ -2,7 +2,7 @@
  "day_zero": "2026-11-28 07:14",
  "files": {
   ".env.example": [
-   1797023351.433,
+   1797024729.889,
    759
   ],
   ".gitignore": [
@@ -54,7 +54,7 @@
    10857
   ],
   "app/config.py": [
-   1797023174.228,
+   1797024729.89,
    1215
   ],
   "app/database.py": [
@@ -66,7 +66,7 @@
    1676
   ],
   "app/main.py": [
-   1797023333.439,
+   1797024729.89,
    4082
   ],
   "app/middleware.py": [
@@ -74,7 +74,7 @@
    2318
   ],
   "app/models/__init__.py": [
-   1797023205.822,
+   1797024729.89,
    491
   ],
   "app/models/agent.py": [
@@ -86,7 +86,7 @@
    946
   ],
   "app/models/agent_log.py": [
-   1797020741.272,
+   1797021558.75,
    1352
   ],
   "app/models/agent_template.py": [
@@ -98,11 +98,11 @@
    916
   ],
   "app/models/breach_report.py": [
-   1797023197.463,
-   1658
+   1797024729.89,
+   1697
   ],
   "app/models/user.py": [
-   1797023183.336,
+   1797024729.89,
    1433
   ],
   "app/routers/__init__.py": [
@@ -110,27 +110,27 @@
    241
   ],
   "app/routers/agents.py": [
-   1797020721.834,
+   1797021558.75,
    20295
   ],
   "app/routers/auth.py": [
-   1797023303.664,
+   1797024729.89,
    4307
   ],
   "app/routers/compliance.py": [
-   1797023439.909,
-   7852
+   1797024729.89,
+   8084
   ],
   "app/routers/library.py": [
-   1797017788.561,
+   1797019180.3,
    6869
   ],
   "app/routers/users.py": [
-   1797023320.764,
+   1797024729.89,
    4777
   ],
   "app/schemas/__init__.py": [
-   1797023335.461,
+   1797024729.89,
    1246
   ],
   "app/schemas/agent.py": [
@@ -138,16 +138,16 @@
    2367
   ],
   "app/schemas/agent_executor.py": [
-   1797020692.107,
+   1797021558.75,
    2211
   ],
   "app/schemas/auth.py": [
-   1797023287.908,
+   1797024729.89,
    2252
   ],
   "app/schemas/compliance.py": [
-   1797023238.236,
-   2612
+   1797024729.89,
+   2705
   ],
   "app/schemas/library.py": [
    1796496521.656,
@@ -166,12 +166,12 @@
    9560
   ],
   "app/services/audit.py": [
-   1797017737.367,
-   1837
+   1797019180.3,
+   1898
   ],
   "app/services/dpdp.py": [
-   1797023224.357,
-   4901
+   1797024729.89,
+   5045
   ],
   "app/services/openai_client.py": [
    1796235621.499,
@@ -261,6 +261,10 @@
    1796698114.266,
    17490
   ],
+  "internal/Infra_design_evolution/Phase8_Infra_design_evolution.md": [
+   1797025810.587,
+   24321
+  ],
   "internal/QnA/Phase1_Interview_QnA.md": [
    1796068380.686,
    23602
@@ -288,6 +292,10 @@
   "internal/QnA/Phase7_Interview_QnA.md": [
    1796698394.95,
    17764
+  ],
+  "internal/QnA/Phase8_Interview_QnA.md": [
+   1797026176.05,
+   18834
   ],
   "internal/design_evolution/Phase1_Project_System_Design_Evolution.md": [
    1796067679.771,
@@ -317,6 +325,10 @@
    1796697780.034,
    22758
   ],
+  "internal/design_evolution/Phase8_Project_System_Design_Evolution.md": [
+   1797025483.822,
+   20376
+  ],
   "internal/explain_codebase/phase1_explained.md": [
    1796067534.915,
    8116
@@ -345,6 +357,10 @@
    1796697437.37,
    10575
   ],
+  "internal/explain_codebase/phase8_explained.md": [
+   1797025071.216,
+   13631
+  ],
   "requirements.txt": [
    1795833426.363,
    892
@@ -358,7 +374,7 @@
    2686
   ],
   "tests/test_admin_users.py": [
-   1797024125.458,
+   1797024729.89,
    8586
   ],
   "tests/test_agent_executor.py": [
@@ -370,8 +386,8 @@
    9341
   ],
   "tests/test_agent_log_hardening.py": [
-   1797020955.252,
-   8966
+   1797021558.75,
+   9224
   ],
   "tests/test_agents_crud.py": [
    1796587359.291,
@@ -390,15 +406,15 @@
    6943
   ],
   "tests/test_app.py": [
-   1797021890.009,
+   1797022940.186,
    1528
   ],
   "tests/test_audit_log.py": [
-   1797017933.081,
+   1797019180.301,
    8343
   ],
   "tests/test_auth_endpoints.py": [
-   1797018081.374,
+   1797019180.302,
    10349
   ],
   "tests/test_auth_manager.py": [
@@ -406,8 +422,8 @@
    8419
   ],
   "tests/test_dpdp_compliance.py": [
-   1797023720.465,
-   17597
+   1797024729.89,
+   18066
   ],
   "tests/test_finance_skills.py": [
    1796581664.34,
@@ -437,6 +453,10 @@
    1796496521.656,
    8646
   ],
+  "tests/test_models.py": [
+   1797105064.101,
+   16994
+  ],
   "tests/test_openai_client.py": [
    1796235621.503,
    12331
@@ -446,7 +466,7 @@
    10859
   ],
   "tests/test_profile.py": [
-   1797024127.657,
+   1797024729.89,
    9725
   ],
   "tests/test_rbac.py": [
@@ -535,7 +555,7 @@
    "advice": "Move the value to an environment variable or secret manager; never commit real credentials.",
    "file": "tests/test_auth_endpoints.py",
    "first_seen": "2026-12-02 02:12",
-   "last_seen": "2026-12-12 01:13",
+   "last_seen": "2026-12-13 01:16",
    "line": 180,
    "rule": "SEC004",
    "severity": "medium",
@@ -547,7 +567,7 @@
    "advice": "Move the value to an environment variable or secret manager; never commit real credentials.",
    "file": "tests/test_audit_log.py",
    "first_seen": "2026-12-12 01:13",
-   "last_seen": "2026-12-12 01:13",
+   "last_seen": "2026-12-13 01:16",
    "line": 189,
    "rule": "SEC004",
    "severity": "medium",
@@ -583,7 +603,7 @@
    "advice": "Move the value to an environment variable or secret manager; never commit real credentials.",
    "file": "tests/test_auth_endpoints.py",
    "first_seen": "2026-12-02 02:12",
-   "last_seen": "2026-12-12 01:13",
+   "last_seen": "2026-12-13 01:16",
    "line": 227,
    "rule": "SEC004",
    "severity": "medium",
@@ -607,7 +627,7 @@
    "advice": "Move the value to an environment variable or secret manager; never commit real credentials.",
    "file": "tests/test_dpdp_compliance.py",
    "first_seen": "2026-12-12 02:56",
-   "last_seen": "2026-12-12 02:56",
+   "last_seen": "2026-12-13 01:16",
    "line": 57,
    "rule": "SEC004",
    "severity": "medium",
@@ -619,7 +639,7 @@
    "advice": "Move the value to an environment variable or secret manager; never commit real credentials.",
    "file": "tests/test_auth_endpoints.py",
    "first_seen": "2026-12-02 02:12",
-   "last_seen": "2026-12-12 01:13",
+   "last_seen": "2026-12-13 01:16",
    "line": 80,
    "rule": "SEC004",
    "severity": "medium",
@@ -631,7 +651,7 @@
    "advice": "Move the value to an environment variable or secret manager; never commit real credentials.",
    "file": "tests/test_auth_endpoints.py",
    "first_seen": "2026-12-02 02:12",
-   "last_seen": "2026-12-12 01:13",
+   "last_seen": "2026-12-13 01:16",
    "line": 27,
    "rule": "SEC004",
    "severity": "medium",
@@ -640,7 +660,7 @@
    "title": "Hard-coded password or secret"
   }
  },
- "last_scan": 1797024391.2736402,
+ "last_scan": 1797105194.590661,
  "log": [
   {
    "at": "2026-11-28 07:14",
@@ -1326,6 +1346,54 @@
    "at": "2026-12-12 02:56",
    "files": 17,
    "new": 1,
+   "open": "9 open (9 medium)",
+   "resolved": 0,
+   "what": "after task: You have access to all the files in my project root director"
+  },
+  {
+   "at": "2026-12-12 03:12",
+   "files": 1,
+   "new": 0,
+   "open": "9 open (9 medium)",
+   "resolved": 0,
+   "what": "after task: In Phase 8, We have created many code components. I want to "
+  },
+  {
+   "at": "2026-12-12 03:17",
+   "files": 1,
+   "new": 0,
+   "open": "9 open (9 medium)",
+   "resolved": 0,
+   "what": "after task: In Phase 8, We have created many code components. Create @in"
+  },
+  {
+   "at": "2026-12-12 03:23",
+   "files": 1,
+   "new": 0,
+   "open": "9 open (9 medium)",
+   "resolved": 0,
+   "what": "after task: In Phase 8, We have created many code components. Create a f"
+  },
+  {
+   "at": "2026-12-12 03:28",
+   "files": 1,
+   "new": 0,
+   "open": "9 open (9 medium)",
+   "resolved": 0,
+   "what": "after task: In Phase 8, We have created many code components. Create the"
+  },
+  {
+   "at": "2026-12-13 01:16",
+   "files": 25,
+   "new": 0,
+   "open": "9 open (9 medium)",
+   "resolved": 0,
+   "what": "25 files changed outside Euron Code"
+  },
+  {
+   "at": "2026-12-13 01:23",
+   "files": 1,
+   "new": 0,
    "open": "9 open (9 medium)",
    "resolved": 0,
    "what": "after task: You have access to all the files in my project root director"
