@@ -1,5 +1,12 @@
 {
  "commands": {
+  "$env:TEST_POSTGRES_URL = \"postgresql+psycopg2://agentforge_test:testpass_only_for_tests@localhost:5433/postgres\"; pytho\u2026": {
+   "fail": 5,
+   "kind": "test",
+   "last": "2026-12-13",
+   "last_code": 0,
+   "ok": 2
+  },
   "@' import re t = open('internal/Infra_design_evolution/Phase7_Infra_design_evolution.md', encoding='utf-8').read() bloc\u2026": {
    "fail": 0,
    "kind": "test",
@@ -18,6 +25,13 @@
    "fail": 0,
    "kind": "test",
    "last": "2026-12-06",
+   "last_code": 0,
+   "ok": 1
+  },
+  "Remove-Item Env:TEST_POSTGRES_URL -ErrorAction SilentlyContinue; python -m pytest 2>&1 | Select-Object -Last 4": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-13",
    "last_code": 0,
    "ok": 1
   },
@@ -49,10 +63,31 @@
    "last_code": 1,
    "ok": 0
   },
+  "docker run -d --name agentforge-pg-verify -e POSTGRES_USER=agentforge_test -e POSTGRES_PASSWORD=testpass_only_for_tests\u2026": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-13",
+   "last_code": 0,
+   "ok": 1
+  },
   "git stash; python -m pytest tests/test_app.py -v 2>&1 | tail -10": {
    "fail": 0,
    "kind": "test",
    "last": "2026-12-02",
+   "last_code": 0,
+   "ok": 1
+  },
+  "pip install \"psycopg[binary]==3.2.4\" 2>&1 | Select-Object -Last 1; python -m pytest tests/test_integration_flow.py -v 2\u2026": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-13",
+   "last_code": 2,
+   "ok": 0
+  },
+  "pip install pytest-postgresql==6.1.1 2>&1 | Select-Object -Last 2": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-13",
    "last_code": 0,
    "ok": 1
   },
@@ -248,9 +283,9 @@
   "python -m pytest 2>&1 | Select-Object -Last 3": {
    "fail": 1,
    "kind": "test",
-   "last": "2026-12-12",
+   "last": "2026-12-13",
    "last_code": 0,
-   "ok": 13
+   "ok": 14
   },
   "python -m pytest 2>&1 | Select-Object -Last 4": {
    "fail": 0,
@@ -781,6 +816,27 @@
    "fail": 0,
    "kind": "test",
    "last": "2026-12-06",
+   "last_code": 0,
+   "ok": 1
+  },
+  "python -m pytest tests/test_integration_flow.py -rs 2>&1 | Select-String \"SKIPPED|passed|skipped\" | Select-Object -Firs\u2026": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-13",
+   "last_code": 5,
+   "ok": 0
+  },
+  "python -m pytest tests/test_integration_flow.py -v 2>&1 | Select-Object -Last 25": {
+   "fail": 2,
+   "kind": "test",
+   "last": "2026-12-13",
+   "last_code": 1,
+   "ok": 0
+  },
+  "python -m pytest tests/test_integration_flow.py -v 2>&1 | Select-Object -Last 30": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-13",
    "last_code": 0,
    "ok": 1
   },

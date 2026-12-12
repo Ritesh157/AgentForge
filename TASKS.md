@@ -120,8 +120,8 @@
 
 | Task | Branch | Status |
 |---|---|---|
-| P9-1 · Unit tests — models, `AuthManager`, `AgentExecutor` with fake LLM | `feature/unit-tests` | Pending ❌ |
-| P9-2 · Integration tests — real PostgreSQL, fake LLM; full create → run → log flow | `feature/integration-tests` | Pending ❌ |
+| P9-1 · Unit tests — models, `AuthManager`, `AgentExecutor` with fake LLM | `feature/unit-tests` | Done ✅ |
+| P9-2 · Integration tests — real PostgreSQL, fake LLM; full create → run → log flow | `feature/integration-tests` | Done ✅ |
 | P9-3 · API tests — all REST endpoints; auth, RBAC, error codes (400/401/403/404/503) | `feature/api-tests` | Pending ❌ |
 | P9-4 · PHI masking tests — confirm no raw identifiers reach the OpenAI mock | `feature/phi-masking-tests` | Pending ❌ |
 | P9-5 · Streamlit smoke tests — golden-path UI flows against a local API | `feature/ui-smoke-tests` | Pending ❌ |
