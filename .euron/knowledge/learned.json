@@ -232,11 +232,11 @@
    "ok": 1
   },
   "python -m pytest 2>&1 | Select-Object -Last 2": {
-   "fail": 0,
+   "fail": 1,
    "kind": "test",
-   "last": "2026-12-08",
+   "last": "2026-12-13",
    "last_code": 0,
-   "ok": 9
+   "ok": 13
   },
   "python -m pytest 2>&1 | Select-Object -Last 2; git status --short": {
    "fail": 0,
@@ -250,7 +250,7 @@
    "kind": "test",
    "last": "2026-12-12",
    "last_code": 0,
-   "ok": 12
+   "ok": 13
   },
   "python -m pytest 2>&1 | Select-Object -Last 4": {
    "fail": 0,
@@ -469,6 +469,13 @@
    "last_code": 1,
    "ok": 0
   },
+  "python -m pytest tests/test_audit_log.py --collect-only -q 2>&1 | Select-Object -Last 1; python -m pytest tests/test_ag\u2026": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-12",
+   "last_code": 0,
+   "ok": 1
+  },
   "python -m pytest tests/test_audit_log.py -v 2>&1 | Select-Object -Last 20": {
    "fail": 0,
    "kind": "test",
@@ -482,6 +489,20 @@
    "last": "2026-12-12",
    "last_code": 1,
    "ok": 0
+  },
+  "python -m pytest tests/test_audit_log.py tests/test_agent_log_hardening.py tests/test_app.py --collect-only -q 2>&1 | S\u2026": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-12",
+   "last_code": 4,
+   "ok": 0
+  },
+  "python -m pytest tests/test_audit_log.py tests/test_agent_log_hardening.py tests/test_dpdp_compliance.py --collect-only\u2026": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-12",
+   "last_code": 0,
+   "ok": 1
   },
   "python -m pytest tests/test_auth_endpoints.py -v 2>&1": {
    "fail": 1,
@@ -538,6 +559,13 @@
    "last": "2026-12-02",
    "last_code": 2,
    "ok": 0
+  },
+  "python -m pytest tests/test_auth_manager.py tests/test_agent_executor.py 2>&1 | Select-Object -Last 3": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-13",
+   "last_code": 0,
+   "ok": 1
   },
   "python -m pytest tests/test_dpdp_compliance.py -v 2>&1": {
    "fail": 1,
@@ -783,6 +811,27 @@
    "last": "2026-12-06",
    "last_code": 0,
    "ok": 1
+  },
+  "python -m pytest tests/test_models.py 2>&1 | Select-Object -Last 2": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-13",
+   "last_code": 0,
+   "ok": 1
+  },
+  "python -m pytest tests/test_models.py 2>&1 | Select-Object -Last 5": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-13",
+   "last_code": 1,
+   "ok": 0
+  },
+  "python -m pytest tests/test_models.py::TestAuditLogModel::test_deleting_user_removes_audit_logs tests/test_models.py::T\u2026": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-13",
+   "last_code": 1,
+   "ok": 0
   },
   "python -m pytest tests/test_openai_client.py tests/test_agent_executor.py -v 2>&1 | tail -60": {
    "fail": 1,

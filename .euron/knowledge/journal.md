@@ -2,6 +2,46 @@
 
 What Euron Code did in this project, newest first. Read before starting a task.
 
+## 2026-12-13 01:23 · You have access to all the files in my project root directory. I am following the TASKS.md file for structured development. Go ahead and com
+
+Files: `tests/test_models.py`
+Commands: `Select-String -Path TASKS.md -Pattern "P9" -Context 2,6 | Select-Object -First 10` ok; `Get-ChildItem tests\test_auth_manager.py, tests\test_agent_executor.py | Select-Object Na…` ok; `Get-Content app\models\__init__.py; Write-Host "====USER===="; Get-Content app\models\use…` ok; `python -m pytest tests/test_auth_manager.py tests/test_agent_executor.py 2>&1 | Select-Ob…` ok; `python -m pytest tests/test_models.py 2>&1 | Select-Object -Last 5` exit 1; `python -m pytest tests/test_models.py::TestAuditLogModel::test_deleting_user_removes_audi…` exit 1; `python -m pytest tests/test_models.py 2>&1 | Select-Object -Last 2` ok; `python -m pytest 2>&1 | Select-Object -Last 2` ok; `git status --short` ok
+Tests: passing (`python -m pytest 2>&1 | Select-Object -Last 2`)
+Reused: nothing (written from scratch)
+Result: end_turn: P9-1 is done.
+
+## 2026-12-12 03:28 · In Phase 8, We have created many code components. Create the @internal/QnA/Phase#_Interview_QnA.md file with all possible interview question
+
+Files: `internal/QnA/Phase8_Interview_QnA.md`
+Commands: `python -m pytest tests/test_audit_log.py tests/test_agent_log_hardening.py tests/test_app…` exit 4; `python -m pytest tests/test_audit_log.py tests/test_agent_log_hardening.py tests/test_dpd…` ok; `python -m pytest tests/test_audit_log.py --collect-only -q 2>&1 | Select-Object -Last 1; …` ok; `python -m pytest 2>&1 | Select-Object -Last 2` ok
+Tests: passing (`python -m pytest 2>&1 | Select-Object -Last 2`)
+Reused: nothing (written from scratch)
+Result: end_turn: The file is already exactly where you asked — `internal/QnA/Phase8_Interview_QnA.md`, sitting alongside `Phase1_` through `Phase7_` files in that folder, one file per phase as requested, same naming and format.
+
+## 2026-12-12 03:23 · In Phase 8, We have created many code components. Create a file @internal/Infra_design_evolution/Phase#_Infra_design_evolution.md to explain
+
+Files: `internal/Infra_design_evolution/Phase8_Infra_design_evolution.md`
+Commands: `git show fd3639d --format="" -- app/config.py; Select-String -Path app/config.py -Pattern…` ok; `python -m pytest 2>&1 | Select-Object -Last 2` ok
+Tests: passing (`python -m pytest 2>&1 | Select-Object -Last 2`)
+Reused: nothing (written from scratch)
+Result: end_turn: The file is already exactly where you asked — `internal/Infra_design_evolution/Phase8_Infra_design_evolution.md`, sitting alongside `Phase1_` through `Phase7_` files in that folder, one file per phase as requested, same naming and format.
+
+## 2026-12-12 03:17 · In Phase 8, We have created many code components. Create @internal/design_evolution/Phase#_Project_System_Design_Evolution.md file with the 
+
+Files: `internal/design_evolution/Phase8_Project_System_Design_Evolution.md`
+Commands: `git show 4f85566 --format="" -- app/routers/agents.py app/routers/auth.py app/routers/lib…` ok; `git show 0c8ae4f --format="" -- app/routers/auth.py app/models/user.py app/schemas/auth.p…` ok; `python -m pytest 2>&1 | Select-Object -Last 2` ok
+Tests: passing (`python -m pytest 2>&1 | Select-Object -Last 2`)
+Reused: nothing (written from scratch)
+Result: end_turn: The file is already exactly where you asked — `internal/design_evolution/Phase8_Project_System_Design_Evolution.md`, sitting alongside `Phase1_` through `Phase7_` files in that folder with the same naming and format.
+
+## 2026-12-12 03:12 · In Phase 8, We have created many code components. I want to explain this to the recruiters how these are working. Create an easy to understa
+
+Files: `internal/explain_codebase/phase8_explained.md`
+Commands: `git log --oneline -30` ok; `git diff --stat P6-5 2>$null; git show --stat 4f85566 --format="" | Select-Object -First …` ok; `git show 4c60ec6 --format="" -- app/routers/agents.py app/models/agent_log.py | Select-Ob…` ok; `python -m pytest 2>&1 | Select-Object -Last 2` exit 1; `python -m pytest 2>&1 | Select-Object -Last 3` ok
+Tests: passing (`python -m pytest 2>&1 | Select-Object -Last 3`)
+Reused: nothing (written from scratch)
+Result: end_turn: The file is already exactly where you asked — `internal/explain_codebase/phase8_explained.md`, alongside `phase1_explained.md` through `phase7_explained.md`, matching the same naming and format.
+
 ## 2026-12-12 02:56 · You have access to all the files in my project root directory. I am following the TASKS.md file for structured development. Go ahead and com
 
 Files: `tests/test_dpdp_compliance.py`, `app/config.py`, `app/models/user.py`, `app/models/breach_report.py`, `app/models/__init__.py`, `app/services/dpdp.py`, `app/schemas/compliance.py`, `app/routers/compliance.py`, `app/schemas/auth.py`, `app/routers/auth.py`, `app/routers/users.py`, `app/main.py`, `app/schemas/__init__.py`, `.env.example`, `TASKS.md`, `tests/test_admin_users.py`, `tests/test_profile.py`
