@@ -22,8 +22,8 @@
    12701
   ],
   "TASKS.md": [
-   1797023353.894,
-   9122
+   1797106463.044,
+   9116
   ],
   "_Infra_design_evolution.md": [
    1796338586.994,
@@ -110,8 +110,8 @@
    241
   ],
   "app/routers/agents.py": [
-   1797021558.75,
-   20295
+   1797106163.704,
+   20390
   ],
   "app/routers/auth.py": [
    1797024729.89,
@@ -362,8 +362,8 @@
    13631
   ],
   "requirements.txt": [
-   1795833426.363,
-   892
+   1797105792.615,
+   960
   ],
   "tests/__init__.py": [
    1796057859.667,
@@ -444,6 +444,10 @@
   "tests/test_healthcare_templates.py": [
    1796495877.036,
    8323
+  ],
+  "tests/test_integration_flow.py": [
+   1797106307.189,
+   14942
   ],
   "tests/test_library_api.py": [
    1796493223.485,
@@ -599,6 +603,18 @@
    "status": "open",
    "title": "Hard-coded password or secret"
   },
+  "537c662c06f0": {
+   "advice": "Move the value to an environment variable or secret manager; never commit real credentials.",
+   "file": "tests/test_integration_flow.py",
+   "first_seen": "2026-12-13 01:47",
+   "last_seen": "2026-12-13 01:47",
+   "line": 377,
+   "rule": "SEC004",
+   "severity": "medium",
+   "snippet": "\"pas\u2026\": \"int\u2026\",",
+   "status": "open",
+   "title": "Hard-coded password or secret"
+  },
   "5e16a06c6aec": {
    "advice": "Move the value to an environment variable or secret manager; never commit real credentials.",
    "file": "tests/test_auth_endpoints.py",
@@ -608,6 +624,42 @@
    "rule": "SEC004",
    "severity": "medium",
    "snippet": "pas\u2026\"Wro\u2026!\",",
+   "status": "open",
+   "title": "Hard-coded password or secret"
+  },
+  "723b023d9b2a": {
+   "advice": "Move the value to an environment variable or secret manager; never commit real credentials.",
+   "file": "tests/test_integration_flow.py",
+   "first_seen": "2026-12-13 01:47",
+   "last_seen": "2026-12-13 01:47",
+   "line": 149,
+   "rule": "SEC004",
+   "severity": "medium",
+   "snippet": "\"/au\u2026\", json={\"use\u2026\": use\u2026, \"pas\u2026\": \"int\u2026\"}",
+   "status": "open",
+   "title": "Hard-coded password or secret"
+  },
+  "72bfed9eb60d": {
+   "advice": "Move the value to an environment variable or secret manager; never commit real credentials.",
+   "file": "tests/test_integration_flow.py",
+   "first_seen": "2026-12-13 01:47",
+   "last_seen": "2026-12-13 01:47",
+   "line": 144,
+   "rule": "SEC004",
+   "severity": "medium",
+   "snippet": "\"pas\u2026\": \"int\u2026\",",
+   "status": "open",
+   "title": "Hard-coded password or secret"
+  },
+  "8980f028a8ee": {
+   "advice": "Move the value to an environment variable or secret manager; never commit real credentials.",
+   "file": "tests/test_integration_flow.py",
+   "first_seen": "2026-12-13 01:47",
+   "last_seen": "2026-12-13 01:47",
+   "line": 382,
+   "rule": "SEC004",
+   "severity": "medium",
+   "snippet": "\"/au\u2026\", json={\"use\u2026\": \"oth\u2026\", \"pas\u2026\": \"int\u2026\"}",
    "status": "open",
    "title": "Hard-coded password or secret"
   },
@@ -660,7 +712,7 @@
    "title": "Hard-coded password or secret"
   }
  },
- "last_scan": 1797105194.590661,
+ "last_scan": 1797106654.7475727,
  "log": [
   {
    "at": "2026-11-28 07:14",
@@ -1395,6 +1447,22 @@
    "files": 1,
    "new": 0,
    "open": "9 open (9 medium)",
+   "resolved": 0,
+   "what": "after task: You have access to all the files in my project root director"
+  },
+  {
+   "at": "2026-12-13 01:29",
+   "files": 1,
+   "new": 0,
+   "open": "9 open (9 medium)",
+   "resolved": 0,
+   "what": "after task: @TASKS.md kindly change the status of P9-1 to Done \u2705 <attach"
+  },
+  {
+   "at": "2026-12-13 01:47",
+   "files": 4,
+   "new": 4,
+   "open": "13 open (13 medium)",
    "resolved": 0,
    "what": "after task: You have access to all the files in my project root director"
   }

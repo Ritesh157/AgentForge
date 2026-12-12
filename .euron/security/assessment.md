@@ -4,7 +4,7 @@ Kept by Euron Code since day zero (2026-11-28 07:14). Every scan is logged at th
 
 These are automatic, pattern-based checks run on this computer. They point at places to look at, not proof of a vulnerability: review each one. To accept a line as safe, add `euron: ignore-security` in a comment on it.
 
-## Open findings (9)
+## Open findings (13)
 
 | Severity | Where | Issue | What to do | Since |
 |---|---|---|---|---|
@@ -14,6 +14,10 @@ These are automatic, pattern-based checks run on this computer. They point at pl
 | medium | `tests/test_auth_endpoints.py:180` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-02 |
 | medium | `tests/test_auth_endpoints.py:227` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-02 |
 | medium | `tests/test_dpdp_compliance.py:57` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-12 |
+| medium | `tests/test_integration_flow.py:144` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-13 |
+| medium | `tests/test_integration_flow.py:149` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-13 |
+| medium | `tests/test_integration_flow.py:377` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-13 |
+| medium | `tests/test_integration_flow.py:382` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-13 |
 | medium | `tests/test_openai_client.py:109` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-02 |
 | medium | `tests/test_openai_client.py:218` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-02 |
 | medium | `tests/test_openai_client.py:294` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-02 |
@@ -24,6 +28,8 @@ Nothing resolved yet.
 
 ## Scan log
 
+- 2026-12-13 01:47 · after task: You have access to all the files in my project root director · 4 files · 4 new, 0 resolved · 13 open (13 medium)
+- 2026-12-13 01:29 · after task: @TASKS.md kindly change the status of P9-1 to Done ✅ <attach · 1 files · 0 new, 0 resolved · 9 open (9 medium)
 - 2026-12-13 01:23 · after task: You have access to all the files in my project root director · 1 files · 0 new, 0 resolved · 9 open (9 medium)
 - 2026-12-13 01:16 · 25 files changed outside Euron Code · 25 files · 0 new, 0 resolved · 9 open (9 medium)
 - 2026-12-12 03:28 · after task: In Phase 8, We have created many code components. Create the · 1 files · 0 new, 0 resolved · 9 open (9 medium)
