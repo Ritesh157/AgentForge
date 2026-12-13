@@ -24,6 +24,12 @@ router = APIRouter(prefix="/users", tags=["users"])
 
 def _load_user(db: Session, token: str, message="Could not validate credentials") -> User:
     """Decode token, load user from DB; raise 401 on failure or inactive."""
+    if token is None:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail=message,
+            headers={"WWW-Authenticate": "Bearer"},
+        )
     payload = auth_manager.decode_token(token)
     user_id: str = payload["sub"]
     user = db.query(User).filter(User.id == user_id).first()

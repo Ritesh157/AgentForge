@@ -22,8 +22,8 @@
    12701
   ],
   "TASKS.md": [
-   1797106463.044,
-   9116
+   1797121078.456,
+   9113
   ],
   "_Infra_design_evolution.md": [
    1796338586.994,
@@ -126,8 +126,8 @@
    6869
   ],
   "app/routers/users.py": [
-   1797024729.89,
-   4777
+   1797120414.597,
+   4978
   ],
   "app/schemas/__init__.py": [
    1797024729.89,
@@ -405,6 +405,10 @@
    1796580408.455,
    6943
   ],
+  "tests/test_api_endpoints.py": [
+   1797120809.741,
+   32758
+  ],
   "tests/test_app.py": [
    1797022940.186,
    1528
@@ -579,6 +583,42 @@
    "status": "open",
    "title": "Hard-coded password or secret"
   },
+  "1be0e32aefdc": {
+   "advice": "Move the value to an environment variable or secret manager; never commit real credentials.",
+   "file": "tests/test_api_endpoints.py",
+   "first_seen": "2026-12-13 05:42",
+   "last_seen": "2026-12-13 05:50",
+   "line": 62,
+   "rule": "SEC004",
+   "severity": "medium",
+   "snippet": "resp = await cli\u2026(\"/au\u2026\", json={\"use\u2026\": \"root\", \"pas\u2026\": \"adm\u2026\"})",
+   "status": "open",
+   "title": "Hard-coded password or secret"
+  },
+  "2e28287268f1": {
+   "advice": "Move the value to an environment variable or secret manager; never commit real credentials.",
+   "file": "tests/test_api_endpoints.py",
+   "first_seen": "2026-12-13 05:42",
+   "last_seen": "2026-12-13 05:50",
+   "line": 43,
+   "rule": "SEC004",
+   "severity": "medium",
+   "snippet": "json={\"use\u2026\": \"root\", \"email\": \"root@exa\u2026\", \"pas\u2026\": \"adm\u2026\"},",
+   "status": "open",
+   "title": "Hard-coded password or secret"
+  },
+  "3d16ddb308dc": {
+   "advice": "Move the value to an environment variable or secret manager; never commit real credentials.",
+   "file": "tests/test_api_endpoints.py",
+   "first_seen": "2026-12-13 05:42",
+   "last_seen": "2026-12-13 05:50",
+   "line": 274,
+   "rule": "SEC004",
+   "severity": "medium",
+   "snippet": "\"/au\u2026\", json={\"use\u2026\": \"plain\", \"email\": \"p@exa\u2026\", \"pas\u2026\": \"pas\u2026\"}",
+   "status": "open",
+   "title": "Hard-coded password or secret"
+  },
   "40ce5e884f09": {
    "advice": "Move the value to an environment variable or secret manager; never commit real credentials.",
    "file": "tests/test_openai_client.py",
@@ -627,6 +667,18 @@
    "status": "open",
    "title": "Hard-coded password or secret"
   },
+  "60d1fc31f237": {
+   "advice": "Move the value to an environment variable or secret manager; never commit real credentials.",
+   "file": "tests/test_api_endpoints.py",
+   "first_seen": "2026-12-13 05:42",
+   "last_seen": "2026-12-13 05:50",
+   "line": 189,
+   "rule": "SEC004",
+   "severity": "medium",
+   "snippet": "resp = await cli\u2026(\"/au\u2026\", json={\"use\u2026\": \"alice\", \"pas\u2026\": \"wro\u2026\"})",
+   "status": "open",
+   "title": "Hard-coded password or secret"
+  },
   "723b023d9b2a": {
    "advice": "Move the value to an environment variable or secret manager; never commit real credentials.",
    "file": "tests/test_integration_flow.py",
@@ -663,6 +715,18 @@
    "status": "open",
    "title": "Hard-coded password or secret"
   },
+  "9d4c2d2b9a07": {
+   "advice": "Move the value to an environment variable or secret manager; never commit real credentials.",
+   "file": "tests/test_api_endpoints.py",
+   "first_seen": "2026-12-13 05:42",
+   "last_seen": "2026-12-13 05:50",
+   "line": 172,
+   "rule": "SEC004",
+   "severity": "medium",
+   "snippet": "json={\"use\u2026\": \"no spa\u2026!\", \"email\": \"ok@exa\u2026\", \"pas\u2026\": \"lon\u2026\"},",
+   "status": "open",
+   "title": "Hard-coded password or secret"
+  },
   "a970af9e463f": {
    "advice": "Move the value to an environment variable or secret manager; never commit real credentials.",
    "file": "tests/test_openai_client.py",
@@ -684,6 +748,30 @@
    "rule": "SEC004",
    "severity": "medium",
    "snippet": "async def _ma\u2026(cli\u2026, use\u2026\"root\", pas\u2026\"adm\u2026\"):",
+   "status": "open",
+   "title": "Hard-coded password or secret"
+  },
+  "b7dc311b7f84": {
+   "advice": "Move the value to an environment variable or secret manager; never commit real credentials.",
+   "file": "tests/test_api_endpoints.py",
+   "first_seen": "2026-12-13 05:42",
+   "last_seen": "2026-12-13 05:50",
+   "line": 164,
+   "rule": "SEC004",
+   "severity": "medium",
+   "snippet": "json={\"use\u2026\": \"bad\u2026\", \"email\": \"not\u2026\", \"pas\u2026\": \"lon\u2026\"},",
+   "status": "open",
+   "title": "Hard-coded password or secret"
+  },
+  "d7a9170990a8": {
+   "advice": "Move the value to an environment variable or secret manager; never commit real credentials.",
+   "file": "tests/test_api_endpoints.py",
+   "first_seen": "2026-12-13 05:42",
+   "last_seen": "2026-12-13 05:50",
+   "line": 194,
+   "rule": "SEC004",
+   "severity": "medium",
+   "snippet": "resp = await cli\u2026(\"/au\u2026\", json={\"use\u2026\": \"ghost\", \"pas\u2026\": \"wha\u2026\"})",
    "status": "open",
    "title": "Hard-coded password or secret"
   },
@@ -712,7 +800,7 @@
    "title": "Hard-coded password or secret"
   }
  },
- "last_scan": 1797106654.7475727,
+ "last_scan": 1797121231.5205455,
  "log": [
   {
    "at": "2026-11-28 07:14",
@@ -1465,6 +1553,22 @@
    "open": "13 open (13 medium)",
    "resolved": 0,
    "what": "after task: You have access to all the files in my project root director"
+  },
+  {
+   "at": "2026-12-13 05:42",
+   "files": 2,
+   "new": 7,
+   "open": "20 open (20 medium)",
+   "resolved": 0,
+   "what": "after task: You have access to all the files in my project root director"
+  },
+  {
+   "at": "2026-12-13 05:50",
+   "files": 2,
+   "new": 0,
+   "open": "20 open (20 medium)",
+   "resolved": 0,
+   "what": "after task: continue"
   }
  ],
  "rules": 2

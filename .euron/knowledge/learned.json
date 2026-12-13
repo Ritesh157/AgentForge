@@ -140,12 +140,26 @@
    "last_code": 0,
    "ok": 1
   },
+  "python -m pytest \"tests/test_api_endpoints.py::TestAgentsApi::test_run_status_llm_failure_is_recorded_as_failed\" -q 2>&\u2026": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-13",
+   "last_code": 1,
+   "ok": 0
+  },
   "python -m pytest \"tests/test_general_skills.py::TestDocumentQASkill::test_answer_with_evidence\" -q 2>&1 | Select-String\u2026": {
    "fail": 2,
    "kind": "test",
    "last": "2026-12-07",
    "last_code": 1,
    "ok": 0
+  },
+  "python -m pytest --collect-only -q 2>&1 | Select-Object -Last 3": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-13",
+   "last_code": 0,
+   "ok": 1
   },
   "python -m pytest -q 2>&1 | Select-Object -Last 3": {
    "fail": 1,
@@ -285,7 +299,7 @@
    "kind": "test",
    "last": "2026-12-13",
    "last_code": 0,
-   "ok": 14
+   "ok": 16
   },
   "python -m pytest 2>&1 | Select-Object -Last 4": {
    "fail": 0,
@@ -468,6 +482,62 @@
    "last": "2026-12-04",
    "last_code": 0,
    "ok": 1
+  },
+  "python -m pytest tests/test_api_endpoints.py -q 2>&1 | Select-Object -Last 25": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-13",
+   "last_code": 1,
+   "ok": 0
+  },
+  "python -m pytest tests/test_api_endpoints.py -q 2>&1 | Select-Object -Last 3": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-13",
+   "last_code": 0,
+   "ok": 1
+  },
+  "python -m pytest tests/test_api_endpoints.py -q 2>&1 | Select-Object -Last 30": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-13",
+   "last_code": 1,
+   "ok": 0
+  },
+  "python -m pytest tests/test_api_endpoints.py -q 2>&1 | Select-Object -Last 4": {
+   "fail": 2,
+   "kind": "test",
+   "last": "2026-12-13",
+   "last_code": 1,
+   "ok": 0
+  },
+  "python -m pytest tests/test_api_endpoints.py -q 2>&1 | Select-Object -Last 6": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-13",
+   "last_code": 1,
+   "ok": 0
+  },
+  "python -m pytest tests/test_api_endpoints.py -q 2>&1 | Select-Object -Last 8": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-13",
+   "last_code": 1,
+   "ok": 0
+  },
+  "python -m pytest tests/test_api_endpoints.py -q 2>&1 | Select-String -Pattern \"^FAILED|^E |assert\" | Select-Object -Fir\u2026": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-13",
+   "last_code": 4294967295,
+   "ok": 0
+  },
+  "python -m pytest tests/test_api_endpoints.py::TestAuthRequired::test_no_token_gets_401 -k \"users/me\" -v 2>&1 | Select-S\u2026": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-13",
+   "last_code": 4294967295,
+   "ok": 0
   },
   "python -m pytest tests/test_app.py -q 2>&1 | Select-Object -Last 3": {
    "fail": 1,
