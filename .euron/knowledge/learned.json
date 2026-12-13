@@ -1,5 +1,12 @@
 {
  "commands": {
+  "$env:APP_ENV = \"development\"; $env:SECRET_KEY = \"ci-test-secret-key\"; $env:DATABASE_URL = \"sqlite:///./ci-test.db\"; pyt\u2026": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-14",
+   "last_code": 0,
+   "ok": 1
+  },
   "$env:TEST_POSTGRES_URL = \"postgresql+psycopg2://agentforge_test:testpass_only_for_tests@localhost:5433/postgres\"; pytho\u2026": {
    "fail": 5,
    "kind": "test",
@@ -133,6 +140,13 @@
    "last_code": 1,
    "ok": 0
   },
+  "python -c \" import ast,pathlib,collections c=collections.Counter() for p in pathlib.Path('app').rglob('*.py'): t=ast.pa\u2026": {
+   "fail": 1,
+   "kind": "lint",
+   "last": "2026-12-14",
+   "last_code": 2,
+   "ok": 0
+  },
   "python -c \" import re t = open('internal/design_evolution/Phase7_Project_System_Design_Evolution.md', encoding='utf-8')\u2026": {
    "fail": 0,
    "kind": "test",
@@ -151,6 +165,20 @@
    "fail": 0,
    "kind": "test",
    "last": "2026-12-04",
+   "last_code": 0,
+   "ok": 1
+  },
+  "python -m pip install \"ruff==0.17.7\" 2>&1 | Select-Object -Last 2; python -m ruff --version; python -m ruff check . --s\u2026": {
+   "fail": 1,
+   "kind": "lint",
+   "last": "2026-12-14",
+   "last_code": 4294967295,
+   "ok": 0
+  },
+  "python -m pip install \"ruff==0.8.6\" 2>&1 | Select-Object -Last 3; python -m ruff --version": {
+   "fail": 0,
+   "kind": "lint",
+   "last": "2026-12-14",
    "last_code": 0,
    "ok": 1
   },
@@ -182,6 +210,13 @@
    "last_code": 0,
    "ok": 1
   },
+  "python -m pytest -q --collect-only 2>&1 | Select-Object -Last 5; echo \"=== ruff? ===\"; python -m ruff --version 2>&1 | \u2026": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-14",
+   "last_code": 1,
+   "ok": 0
+  },
   "python -m pytest -q 2>&1 | Select-Object -Last 3": {
    "fail": 1,
    "kind": "test",
@@ -199,9 +234,9 @@
   "python -m pytest -q 2>&1 | Select-Object -Last 5": {
    "fail": 1,
    "kind": "test",
-   "last": "2026-12-07",
+   "last": "2026-12-14",
    "last_code": 0,
-   "ok": 2
+   "ok": 3
   },
   "python -m pytest -v 2>&1": {
    "fail": 0,
@@ -1243,6 +1278,83 @@
    "fail": 0,
    "kind": "test",
    "last": "2026-12-13",
+   "last_code": 0,
+   "ok": 1
+  },
+  "python -m ruff --version; python -c \"import ruff, pathlib; print(pathlib.Path(ruff.__file__).parent)\" 2>$null; Get-Comm\u2026": {
+   "fail": 0,
+   "kind": "lint",
+   "last": "2026-12-14",
+   "last_code": 0,
+   "ok": 1
+  },
+  "python -m ruff check . --output-format concise 2>&1": {
+   "fail": 1,
+   "kind": "lint",
+   "last": "2026-12-14",
+   "last_code": 1,
+   "ok": 0
+  },
+  "python -m ruff check . --output-format concise 2>&1 | Select-Object -First 40": {
+   "fail": 1,
+   "kind": "lint",
+   "last": "2026-12-14",
+   "last_code": 1,
+   "ok": 0
+  },
+  "python -m ruff check . --select E4,E7,E9,F --output-format concise 2>&1": {
+   "fail": 1,
+   "kind": "lint",
+   "last": "2026-12-14",
+   "last_code": 1,
+   "ok": 0
+  },
+  "python -m ruff check . --select E4,E7,E9,F --output-format concise 2>&1 | Measure-Object -Line | Select-Object Lines": {
+   "fail": 1,
+   "kind": "lint",
+   "last": "2026-12-14",
+   "last_code": 1,
+   "ok": 0
+  },
+  "python -m ruff check . --select E4,E7,E9,F --output-format concise 2>&1 | Select-Object -First 60": {
+   "fail": 1,
+   "kind": "lint",
+   "last": "2026-12-14",
+   "last_code": 1,
+   "ok": 0
+  },
+  "python -m ruff check . --select E4,E7,E9,F 2>&1 | Select-String -Pattern \"^\\S+\\.py:\" | ForEach-Object { $_.Line -replac\u2026": {
+   "fail": 1,
+   "kind": "lint",
+   "last": "2026-12-14",
+   "last_code": 1,
+   "ok": 0
+  },
+  "python -m ruff check . --select F401,F821,F841,E402,E741 2>&1 | Select-String -Pattern \"^\\S+\\.py\" | Select-Object -Firs\u2026": {
+   "fail": 1,
+   "kind": "lint",
+   "last": "2026-12-14",
+   "last_code": 4294967295,
+   "ok": 0
+  },
+  "python -m ruff check . --statistics --select F401,F821,F841,E402,E741 --output-format concise 2>&1 | Select-Object -Fir\u2026": {
+   "fail": 1,
+   "kind": "lint",
+   "last": "2026-12-14",
+   "last_code": 1,
+   "ok": 0
+  },
+  "python -m ruff check . --statistics 2>&1 | Select-Object -First 30": {
+   "fail": 1,
+   "kind": "lint",
+   "last": "2026-12-14",
+   "last_code": 1,
+   "ok": 0
+  },
+  "python -m ruff check . 2>&1": {
+   "fail": 0,
+   "kind": "lint",
+   "last": "2026-12-14",
    "last_code": 0,
    "ok": 1
   }

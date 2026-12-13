@@ -9,6 +9,10 @@
    1797024729.889,
    759
   ],
+  ".github/workflows/ci-cd.yml": [
+   1797189591.672,
+   5139
+  ],
   ".gitignore": [
    1797188391.278,
    779
@@ -34,8 +38,8 @@
    12701
   ],
   "TASKS.md": [
-   1797188416.212,
-   9101
+   1797190937.328,
+   9098
   ],
   "_Infra_design_evolution.md": [
    1796338586.994,
@@ -432,6 +436,10 @@
   "k8s/kustomization.yaml": [
    1797188373.474,
    913
+  ],
+  "pyproject.toml": [
+   1797189576.52,
+   1909
   ],
   "requirements-prod.txt": [
    1797187200.808,
@@ -920,7 +928,7 @@
    "title": "Hard-coded password or secret"
   }
  },
- "last_scan": 1797188604.7494645,
+ "last_scan": 1797190941.5200858,
  "log": [
   {
    "at": "2026-11-28 07:14",
@@ -1777,6 +1785,22 @@
    "open": "0 open; plus 20 in tests",
    "resolved": 0,
    "what": "after task: You have access to all the files in my project root director"
+  },
+  {
+   "at": "2026-12-14 00:53",
+   "files": 2,
+   "new": 0,
+   "open": "0 open; plus 20 in tests",
+   "resolved": 0,
+   "what": "after task: You have access to all the files in my project root director"
+  },
+  {
+   "at": "2026-12-14 01:12",
+   "files": 1,
+   "new": 0,
+   "open": "0 open; plus 20 in tests",
+   "resolved": 0,
+   "what": "after task: @TASKS.md change the status of P10-3 to Done \u2705 only if it is"
   }
  ],
  "rules": 3
