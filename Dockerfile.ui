@@ -1,0 +1,56 @@
+# ============================================================
+# AgentForge — UI image (Streamlit) · P10-1
+# Multi-stage production build (same venv pattern as Dockerfile.api).
+#
+# The UI talks to the API over REST only: set API_BASE_URL
+# (e.g. http://api:8000 in Docker / k8s). Never the DB or CrewAI.
+#
+# Build:  docker build -f Dockerfile.ui -t agentforge-ui .
+# Run:    docker run -e API_BASE_URL=http://localhost:8000 -p 8501:8501 agentforge-ui
+# ============================================================
+
+# ---------- Stage 1: builder ----------
+FROM python:3.11-slim AS builder
+
+WORKDIR /app
+
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends gcc libpq-dev && \
+    rm -rf /var/lib/apt/lists/*
+
+COPY requirements-prod.txt .
+RUN python -m venv /opt/venv && \
+    /opt/venv/bin/pip install --no-cache-dir --upgrade pip && \
+    /opt/venv/bin/pip install --no-cache-dir -r requirements-prod.txt
+
+# ---------- Stage 2: runtime ----------
+FROM python:3.11-slim AS runtime
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PATH="/opt/venv/bin:$PATH"
+
+WORKDIR /app
+
+RUN groupadd --system agentforge && \
+    useradd --system --gid agentforge --create-home agentforge
+
+COPY --from=builder /opt/venv /opt/venv
+
+# ui/ package only — the image must NOT ship app/, alembic/ or backend code
+COPY ui/ ./ui/
+
+RUN chown -R agentforge:agentforge /app
+USER agentforge
+
+EXPOSE 8501
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
+    CMD python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=4).status == 200 else 1)"
+
+# /health endpoint is the standard Streamlit readiness probe
+CMD ["streamlit", "run", "ui/app.py", \
+     "--server.port=8501", \
+     "--server.address=0.0.0.0", \
+     "--server.headless=true", \
+     "--browser.gatherUsageStats=false"]

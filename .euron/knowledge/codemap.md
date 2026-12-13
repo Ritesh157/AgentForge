@@ -1,6 +1,6 @@
 # Code map: AgentForge
 
-Built by Euron Code on 2026-12-13 01:16 from 136 files (92 source, 34 test). Local analysis, no model call. Rebuilt automatically when the code moves on.
+Built by Euron Code on 2026-12-13 06:44 from 140 files (96 source, 38 test). Local analysis, no model call. Rebuilt automatically when the code moves on.
 
 Stack: Python, FastAPI, pytest, SQLAlchemy, Streamlit, LangChain, Docker, Docker Compose
 
@@ -31,7 +31,7 @@ internal/  (32 files)
   explain_codebase/
   Infra_design_evolution/
   QnA/
-tests/  (34 files)
+tests/  (38 files)
 ui/  (11 files)
 alembic.ini
 CLAUDE.md
@@ -73,14 +73,14 @@ Entry points: app/main.py, ui/app.py
 - PUT /me  (app/routers/users.py)
 
 ## Environment variables read by the code (names only)
-`OPENAI_API_KEY`, `API_BASE_URL`, `APP_ENV`, `DATABASE_URL`, `SECRET_KEY`
+`OPENAI_API_KEY`, `API_BASE_URL`, `APP_ENV`, `DATABASE_URL`, `SECRET_KEY`, `TEST_POSTGRES_URL`
 
 ## Config and CI
 - `Dockerfile`
 - `docker-compose.yml`
 - `requirements.txt`
 
-## Tests (34 files)
+## Tests (38 files)
 - `tests/__init__.py`
 - `tests/conftest.py`
 - `tests/test_admin_users.py`
@@ -91,6 +91,7 @@ Entry points: app/main.py, ui/app.py
 - `tests/test_agents_deploy.py`
 - `tests/test_agents_logs.py`
 - `tests/test_agents_run.py`
+- `tests/test_api_endpoints.py`
 - `tests/test_app.py`
 - `tests/test_audit_log.py`
 - `tests/test_auth_endpoints.py`
@@ -101,12 +102,11 @@ Entry points: app/main.py, ui/app.py
 - `tests/test_general_skills.py`
 - `tests/test_healthcare_skills.py`
 - `tests/test_healthcare_templates.py`
+- `tests/test_integration_flow.py`
 - `tests/test_library_api.py`
 - `tests/test_library_import_export.py`
-- `tests/test_openai_client.py`
-- `tests/test_phi_masking.py`
-- `tests/test_profile.py`
-- ... 9 more
+- `tests/test_models.py`
+- ... 13 more
 
 ## Source files (58 of 58 indexed)
 - `app/__init__.py` (4 lines): AgentForge — FastAPI Backend
@@ -125,11 +125,11 @@ Entry points: app/main.py, ui/app.py
 - `app/models/breach_report.py` (40 lines): AgentForge — BreachReport Model (P8-4, DPDP Act 2025) [BreachReport]
 - `app/models/user.py` (37 lines): AgentForge — User Model [User]
 - `app/routers/__init__.py` (8 lines): AgentForge — API Routers Package"""
-- `app/routers/agents.py` (578 lines): AgentForge — Agent CRUD Router [list_agents, create_agent, get_agent, update_agent, delete_agent, deploy_agent, run_agent, list_runs]
+- `app/routers/agents.py` (581 lines): AgentForge — Agent CRUD Router [list_agents, create_agent, get_agent, update_agent, delete_agent, deploy_agent, run_agent, list_runs]
 - `app/routers/auth.py` (143 lines): AgentForge — Auth Router [register, login]
 - `app/routers/compliance.py` (233 lines): AgentForge — Compliance Router (P8-4, DPDP Act 2025) [retention_purge, create_breach, list_breaches, get_breach, close_breach]
 - `app/routers/library.py` (190 lines): AgentForge — Agent Library Router (P5-2, P5-5) [get_library, list_templates, get_template, export_template, import_template]
-- `app/routers/users.py` (137 lines): AgentForge — Users Router [get_my_profile, update_my_profile, list_users]
+- `app/routers/users.py` (143 lines): AgentForge — Users Router [get_my_profile, update_my_profile, list_users]
 - `app/schemas/__init__.py` (58 lines): AgentForge — Pydantic Schemas Package"""
 - `app/schemas/agent.py` (71 lines): AgentForge — Agent CRUD Schemas [AgentConfigInput, CreateAgent, UpdateAgent, AgentResponse, AgentListResponse, DeployResponse, ErrorResponse]
 - `app/schemas/agent_executor.py` (54 lines): AgentForge — Agent Execution Schemas [AgentRunRequest, AgentRunResponse, AgentRunStatus, AgentRunListResponse, AgentConfigSchema]

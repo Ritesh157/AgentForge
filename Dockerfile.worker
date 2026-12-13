@@ -1,0 +1,28 @@
+# ============================================================
+# AgentForge — Worker image (async agent runs) · P10-1
+# Built FROM the API image's runtime stage (tagged
+# 'agentforge-api-base' in Dockerfile.api), so dependencies are
+# identical and nothing is rebuilt here.
+#
+# Phase 10 keeps the proven in-process executor: the worker runs
+# AgentExecutor jobs with the same status-in-DB contract the API
+# already uses (AgentLog written before execution, status updated
+# after). When a real queue (Celery/Redis) arrives, only the CMD
+# changes — image, env and DB contract stay the same.
+#
+# Build (needs Dockerfile.api built first — see docker-compose):
+#   docker build --target runtime -f Dockerfile.api -t agentforge-api-base .
+#   docker build -f Dockerfile.worker -t agentforge-worker .
+# Run:
+#   docker run --env-file .env agentforge-worker
+# ============================================================
+
+FROM agentforge-api-base
+
+# Worker mode: no HTTP server; run jobs off the DB queue
+ENV WORKER_MODE=1 \
+    WORKER_POLL_INTERVAL=5
+
+# No EXPOSE — the worker is a background poller, not a server
+
+CMD ["python", "-m", "app.worker"]

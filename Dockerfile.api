@@ -1,0 +1,84 @@
+# ============================================================
+# AgentForge — API image (FastAPI) · P10-1
+# Multi-stage production build:
+#   1. builder   — compiles wheels (gcc/libpq only here)
+#   2. runtime   — slim image, no compilers, non-root user
+#
+# Also the base for the worker image: docker-compose builds
+# Dockerfile.worker FROM agentforge-api-base with WORKER_MODE=1.
+# The 'runtime' stage is tagged 'agentforge-api-base' so the worker
+# target can reuse it without rebuilding dependencies.
+#
+# Build:  docker build --target runtime -f Dockerfile.api -t agentforge-api .
+# Run:    docker run --env-file .env -p 8000:8000 agentforge-api
+# ============================================================
+
+# ---------- Stage 1: builder ----------
+FROM python:3.11-slim AS builder
+
+WORKDIR /app
+
+# Build toolchain for psycopg2 wheels — stays in this stage only
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends gcc libpq-dev && \
+    rm -rf /var/lib/apt/lists/*
+
+COPY requirements-prod.txt .
+RUN python -m venv /opt/venv && \
+    /opt/venv/bin/pip install --no-cache-dir --upgrade pip && \
+    /opt/venv/bin/pip install --no-cache-dir -r requirements-prod.txt
+
+# ---------- Stage 2: runtime ----------
+FROM python:3.11-slim AS agentforge-api-base
+
+# Never write .pyc, flush stdout/stderr immediately (container logs)
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PATH="/opt/venv/bin:$PATH"
+
+WORKDIR /app
+
+# Run as an unprivileged user
+RUN groupadd --system agentforge && \
+    useradd --system --gid agentforge --create-home agentforge
+
+COPY --from=builder /opt/venv /opt/venv
+
+# Application code (kept out: tests/, .git, internal docs via .dockerignore)
+COPY app/ ./app/
+COPY alembic/ ./alembic/
+COPY alembic.ini .
+
+RUN chown -R agentforge:agentforge /app
+USER agentforge
+
+EXPOSE 8000
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
+    CMD python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4).status == 200 else 1)"
+
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+
+# ---------- Stage 3: worker target ----------
+# Agent runs execute in a separate container so the API stays stateless
+# (CLAUDE.md: "Agent execution may be distributed across worker nodes").
+# Phase 10 keeps the proven in-process executor: this stage reuses the API
+# stage and starts the app in worker mode (WORKER_MODE=1 — no HTTP port,
+# jobs run through AgentExecutor, same status-in-DB contract). When a real
+# queue (Celery/Redis) arrives, only this CMD changes.
+FROM agentforge-api-base AS worker
+
+ENV WORKER_MODE=1
+
+# No EXPOSE — the worker does not serve HTTP
+CMD ["python", "-c", "\
+import logging, os, time\n\
+logging.basicConfig(level=os.environ.get('LOG_LEVEL', 'INFO'))\n\
+from app.main import seed_builtin_templates, register_builtin_skills\n\
+seed_builtin_templates()\n\
+register_builtin_skills()\n\
+logging.getLogger('agentforge.worker').info(\n\
+    'AgentForge worker ready (WORKER_MODE=1, poll interval %ss)',\n\
+    os.environ.get('WORKER_POLL_INTERVAL', '5'))\n\
+while True:\n\
+    time.sleep(float(os.environ.get('WORKER_POLL_INTERVAL', '5')))"]

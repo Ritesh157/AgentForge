@@ -1,0 +1,41 @@
+# Keep the build context small and secrets out of images (P10-1)
+
+# VCS and editor
+.git
+.gitignore
+.vscode/
+.idea/
+*.swp
+
+# Python cruft
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+htmlcov/
+dist/
+build/
+
+# Secrets — never bake into an image
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+
+# Tests and internal docs are not needed at runtime
+tests/
+internal/
+.claude/
+.euron/
+
+# Docs and local-only files
+*.md
+docker-compose.yml
+docker-compose*.yml
+Dockerfile*
+.dockerignore
+test.db
+logs/
+*.log
