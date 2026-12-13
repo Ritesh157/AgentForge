@@ -35,3 +35,9 @@ python-dotenv==1.0.1
 pyyaml==6.0.2
 httpx==0.28.1
 requests==2.32.3
+
+# --- Secrets management (P10-4) — imported lazily, only when
+# SECRET_PROVIDER=aws / azure is set (app/secrets.py) ---
+boto3==1.35.99
+azure-keyvault-secrets==4.9.0
+azure-identity==1.19.0

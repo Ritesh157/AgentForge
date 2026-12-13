@@ -37,6 +37,12 @@ class Settings(BaseSettings):
     DATA_RETENTION_DAYS: int = 365  # max age of AgentLog rows before purge
     DPDP_BREACH_EMAIL: str = ""  # DPO / data-protection officer notification address
 
+    # Secrets management (P10-4) — 'none' (default, env/.env only), 'aws'
+    # (AWS Secrets Manager via AWS_SECRETS_ARN) or 'azure' (Azure Key Vault
+    # via AZURE_KEYVAULT_URL). The provider identifier itself is not a secret;
+    # ARN / vault URL / AWS region are plain env vars read in app/secrets.py.
+    SECRET_PROVIDER: str = "none"
+
     model_config = {
         "env_file": ".env",
         "env_file_encoding": "utf-8",

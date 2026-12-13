@@ -24,6 +24,11 @@ resources:
 #   - name: agentforge-secrets
 #     envs:
 #       - secret.env        # git-ignored; KEY=value lines only
+#
+# P10-4 (preferred): use AWS Secrets Manager instead — see
+# 21-secrets-manager.yaml (CSI driver or IRSA) and set
+# SECRET_PROVIDER=aws in the ConfigMap; then drop the
+# secretRef from 30-api.yaml / 40-worker.yaml.
 
 labels:
   - includeSelectors: false

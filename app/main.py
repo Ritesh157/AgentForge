@@ -17,6 +17,7 @@ from sqlalchemy.exc import OperationalError
 from .config import settings
 from .database import engine, Base
 from .logging_config import setup_logging
+from .secrets import REQUIRED_SECRET_FIELDS, load_secrets
 from .middleware import setup_middleware
 from .auth_manager import auth_manager
 from .routers import auth_router
@@ -57,6 +58,10 @@ def register_builtin_skills() -> None:
 async def lifespan(app: FastAPI):
     """Create tables on startup (dev only); production uses Alembic migrations."""
     setup_logging()
+    # P10-4: pull secrets from the configured provider (AWS Secrets Manager /
+    # Azure Key Vault) before anything reads settings. Env vars always win;
+    # in production a provider failure is fatal (crash fast, no placeholder creds).
+    load_secrets(settings, REQUIRED_SECRET_FIELDS)
     seed_builtin_templates()
     register_builtin_skills()
     if settings.APP_ENV == "development":
