@@ -1,0 +1,174 @@
+# ============================================================
+# AgentForge — CI/CD Pipeline · P10-3
+#
+# Triggers:
+#   - push / PR to main  → lint + test
+#   - merge to main       → lint + test + docker build & push
+#
+# Secrets (set in GitHub repo):
+#   DOCKER_USERNAME    — Docker Hub username
+#   DOCKER_PASSWORD    — Docker Hub PAT or password
+# ============================================================
+
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  # Pin tool versions for reproducibility
+  RUFF_VERSION: "0.17.7"
+  PYTHON_VERSION: "3.11"
+  # Image tags — latest for each merge, plus commit SHA for traceability
+  DOCKER_REGISTRY: docker.io
+  API_IMAGE: agentforge/api
+  UI_IMAGE: agentforge/ui
+  WORKER_IMAGE: agentforge/worker
+
+jobs:
+  # -----------------------------------------------------------
+  # Lint — static analysis with ruff (select F- and E-class errors)
+  # -----------------------------------------------------------
+  lint:
+    name: Lint
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ env.PYTHON_VERSION }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install ruff
+        run: python -m pip install "ruff==${{ env.RUFF_VERSION }}"
+
+      - name: Run lint
+        run: python -m ruff check .
+
+  # -----------------------------------------------------------
+  # Test — full test suite (fast, deterministic, no network)
+  # -----------------------------------------------------------
+  test:
+    name: Test
+    needs: lint
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ env.PYTHON_VERSION }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Cache pip
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ hashFiles('requirements.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Run tests
+        env:
+          APP_ENV: development
+          SECRET_KEY: ci-test-secret-key
+          DATABASE_URL: sqlite:///./ci-test.db
+        run: python -m pytest -q --tb=short 2>&1
+
+  # -----------------------------------------------------------
+  # Docker build & push — only on merge to main (not PRs)
+  # -----------------------------------------------------------
+  build:
+    name: Build & Push
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    needs: test
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
+
+      # API image
+      - name: Build & push API
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile.api
+          target: runtime
+          push: true
+          tags: |
+            ${{ env.DOCKER_REGISTRY }}/${{ env.API_IMAGE }}:latest
+            ${{ env.DOCKER_REGISTRY }}/${{ env.API_IMAGE }}:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      # UI image
+      - name: Build & push UI
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile.ui
+          target: runtime
+          push: true
+          tags: |
+            ${{ env.DOCKER_REGISTRY }}/${{ env.UI_IMAGE }}:latest
+            ${{ env.DOCKER_REGISTRY }}/${{ env.UI_IMAGE }}:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      # Worker image — Dockerfile.worker uses FROM api-base as a child
+      # image, so we build the API first (loading it into the daemon),
+      # then build the worker from the same context. Loading is a local
+      # registry transfer (fast), not a full rebuild.
+      - name: Build & load API base for worker
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile.api
+          target: agentforge-api-base
+          load: true
+          tags: agentforge-api-base
+          cache-from: type=gha
+
+      - name: Build & push Worker
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile.worker
+          push: true
+          tags: |
+            ${{ env.DOCKER_REGISTRY }}/${{ env.WORKER_IMAGE }}:latest
+            ${{ env.DOCKER_REGISTRY }}/${{ env.WORKER_IMAGE }}:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
