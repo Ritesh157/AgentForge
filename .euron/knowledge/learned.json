@@ -42,6 +42,13 @@
    "last_code": 0,
    "ok": 1
   },
+  "Get-Service -Name \"*postgres*\",\"*pgsql*\" -ErrorAction SilentlyContinue; Test-Path \"C:\\Program Files\\PostgreSQL\"; python\u2026": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-13",
+   "last_code": 5,
+   "ok": 0
+  },
   "Remove-Item Env:TEST_POSTGRES_URL -ErrorAction SilentlyContinue; python -m pytest 2>&1 | Select-Object -Last 4": {
    "fail": 0,
    "kind": "test",
@@ -313,7 +320,7 @@
    "kind": "test",
    "last": "2026-12-13",
    "last_code": 0,
-   "ok": 18
+   "ok": 20
   },
   "python -m pytest 2>&1 | Select-Object -Last 4": {
    "fail": 0,
@@ -1222,6 +1229,20 @@
    "fail": 0,
    "kind": "test",
    "last": "2026-12-08",
+   "last_code": 0,
+   "ok": 1
+  },
+  "python -m pytest tests/test_ui_smoke.py -v 2>&1": {
+   "fail": 2,
+   "kind": "test",
+   "last": "2026-12-13",
+   "last_code": 1,
+   "ok": 0
+  },
+  "python -m pytest tests/test_ui_smoke.py -v 2>&1 | Select-Object -Last 12": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-13",
    "last_code": 0,
    "ok": 1
   }
