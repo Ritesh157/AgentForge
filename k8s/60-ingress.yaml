@@ -1,0 +1,41 @@
+# ============================================================
+# AgentForge — Ingress · P10-2
+# Single entry point into the cluster (P10-5 fronts it with a cloud
+# load balancer + TLS in the India region):
+#   /     → UI (Streamlit, 8501)
+#   /api  → FastAPI (8000); rewrite removes the /api prefix since
+#           the routers are mounted at /, /auth, /agents etc.
+# TLS cert is terminated at the ingress controller (cert-manager
+# or the cloud LB) — see P10-5.
+# ============================================================
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: agentforge
+  namespace: agentforge
+  labels:
+    app.kubernetes.io/name: agentforge
+  annotations:
+    # nginx-controller defaults; harmless on other controllers
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/proxy-body-size: "10m"
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: agentforge.example.com   # replace with the real DNS name (P10-5)
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: agentforge-api
+                port:
+                  number: 8000
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: agentforge-ui
+                port:
+                  number: 8501

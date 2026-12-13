@@ -1,0 +1,53 @@
+# ============================================================
+# AgentForge — Worker Deployment · P10-2
+# Background agent runs (Dockerfile.worker). No HTTP server, so no
+# Service and no probes: the pod is either running its loop or it
+# restarts per restartPolicy. Same status-in-DB contract as the API
+# (AgentLog written before execution, status updated after).
+# ============================================================
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agentforge-worker
+  namespace: agentforge
+  labels:
+    app.kubernetes.io/name: agentforge
+    app.kubernetes.io/component: worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: agentforge
+      app.kubernetes.io/component: worker
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: agentforge
+        app.kubernetes.io/component: worker
+    spec:
+      securityContext:
+        runAsNonRoot: true
+      containers:
+        - name: worker
+          image: agentforge/worker:latest   # CI/CD (P10-3) sets the digest/tag
+          envFrom:
+            - configMapRef:
+                name: agentforge-config
+            - secretRef:
+                name: agentforge-secrets
+          env:
+            - name: WORKER_MODE
+              value: "1"
+            - name: WORKER_POLL_INTERVAL
+              value: "5"
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: "1"
+              memory: 1Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]

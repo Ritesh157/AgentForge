@@ -1,0 +1,45 @@
+# ============================================================
+# AgentForge — DB migration Job TEMPLATE · P10-2
+# Production runs Alembic only (APP_ENV=production disables the
+# dev auto-create-tables). Apply this Job BEFORE rolling out a new
+# API version, or wire it into P10-3's deploy pipeline:
+#   kubectl apply -f k8s/90-migrate-job.yaml -n agentforge
+# The Job is idempotent: alembic upgrade head is a no-op when the
+# schema is already at head.
+# ============================================================
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: agentforge-migrate
+  namespace: agentforge
+  labels:
+    app.kubernetes.io/name: agentforge
+    app.kubernetes.io/component: migration
+spec:
+  backoffLimit: 2
+  ttlSecondsAfterFinished: 600
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: agentforge
+        app.kubernetes.io/component: migration
+    spec:
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+      containers:
+        - name: migrate
+          image: agentforge/api:latest   # same image as the API
+          command: ["alembic", "upgrade", "head"]
+          envFrom:
+            - configMapRef:
+                name: agentforge-config
+            - secretRef:
+                name: agentforge-secrets
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: "500m"
+              memory: 256Mi

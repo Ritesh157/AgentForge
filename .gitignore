@@ -39,6 +39,12 @@ Thumbs.db
 # .dockerignore is committed on purpose (P10-1): it keeps secrets,
 # tests and docs out of the production build context.
 
+# Kubernetes
+# Real k8s secrets are never committed (P10-2): only the
+# *.example.yaml template is tracked.
+k8s/20-secret.yaml
+k8s/secret.env
+
 # Logs
 *.log
 logs/

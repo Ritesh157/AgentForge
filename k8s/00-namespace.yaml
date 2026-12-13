@@ -1,0 +1,13 @@
+# ============================================================
+# AgentForge — Namespace · P10-2
+# Everything (API, worker, UI, Ingress, ConfigMap, Secrets) lives
+# in the "agentforge" namespace so it can be isolated, quota'd and
+# torn down as one unit.
+# ============================================================
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: agentforge
+  labels:
+    app.kubernetes.io/name: agentforge
+    app.kubernetes.io/part-of: agentforge

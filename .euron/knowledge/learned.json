@@ -320,7 +320,7 @@
    "kind": "test",
    "last": "2026-12-14",
    "last_code": 0,
-   "ok": 21
+   "ok": 22
   },
   "python -m pytest 2>&1 | Select-Object -Last 4": {
    "fail": 0,
