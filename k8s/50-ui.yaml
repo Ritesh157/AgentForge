@@ -1,0 +1,91 @@
+# ============================================================
+# AgentForge — UI Deployment + Service · P10-2
+# Streamlit (Dockerfile.ui), port 8501. Talks to the API over REST
+# only (API_BASE_URL) — never the DB or CrewAI (hard rule).
+# Probe path: Streamlit's built-in /_stcore/health.
+# ============================================================
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agentforge-ui
+  namespace: agentforge
+  labels:
+    app.kubernetes.io/name: agentforge
+    app.kubernetes.io/component: ui
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: agentforge
+      app.kubernetes.io/component: ui
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: agentforge
+        app.kubernetes.io/component: ui
+    spec:
+      securityContext:
+        runAsNonRoot: true
+      containers:
+        - name: ui
+          image: agentforge/ui:latest   # CI/CD (P10-3) sets the digest/tag
+          ports:
+            - name: http
+              containerPort: 8501
+          env:
+            - name: API_BASE_URL
+              value: "http://agentforge-api:8000"
+            # Non-secret UI settings mirror the API config
+          envFrom:
+            - configMapRef:
+                name: agentforge-config
+          livenessProbe:
+            httpGet:
+              path: /_stcore/health
+              port: http
+            initialDelaySeconds: 20
+            periodSeconds: 30
+            timeoutSeconds: 5
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /_stcore/health
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 15
+            timeoutSeconds: 5
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: "500m"
+              memory: 512Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: agentforge-ui
+  namespace: agentforge
+  labels:
+    app.kubernetes.io/name: agentforge
+    app.kubernetes.io/component: ui
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: agentforge
+    app.kubernetes.io/component: ui
+  ports:
+    - name: http
+      port: 8501
+      targetPort: http

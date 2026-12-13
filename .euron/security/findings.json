@@ -10,8 +10,8 @@
    759
   ],
   ".gitignore": [
-   1797187351.455,
-   630
+   1797188391.278,
+   779
   ],
   "Dockerfile.api": [
    1797187285.215,
@@ -34,8 +34,8 @@
    12701
   ],
   "TASKS.md": [
-   1797187661.507,
-   9104
+   1797188416.212,
+   9101
   ],
   "_Infra_design_evolution.md": [
    1796338586.994,
@@ -392,6 +392,46 @@
   "internal/explain_codebase/phase9_explained.md": [
    1797124548.21,
    14927
+  ],
+  "k8s/00-namespace.yaml": [
+   1797188240.079,
+   470
+  ],
+  "k8s/10-configmap.yaml": [
+   1797188255.411,
+   969
+  ],
+  "k8s/20-secret.example.yaml": [
+   1797188367.771,
+   1164
+  ],
+  "k8s/30-api.yaml": [
+   1797188285.044,
+   2508
+  ],
+  "k8s/40-worker.yaml": [
+   1797188291.691,
+   1637
+  ],
+  "k8s/50-ui.yaml": [
+   1797188294.027,
+   2491
+  ],
+  "k8s/60-ingress.yaml": [
+   1797188315.015,
+   1384
+  ],
+  "k8s/90-migrate-job.yaml": [
+   1797188317.261,
+   1453
+  ],
+  "k8s/README.md": [
+   1797188387.724,
+   2261
+  ],
+  "k8s/kustomization.yaml": [
+   1797188373.474,
+   913
   ],
   "requirements-prod.txt": [
    1797187200.808,
@@ -880,7 +920,7 @@
    "title": "Hard-coded password or secret"
   }
  },
- "last_scan": 1797187663.214497,
+ "last_scan": 1797188604.7494645,
  "log": [
   {
    "at": "2026-11-28 07:14",
@@ -1729,6 +1769,14 @@
    "open": "0 open; plus 20 in tests",
    "resolved": 0,
    "what": "after task: @TASKS.md change the status of P10-1 to Done \u2705 if it is done"
+  },
+  {
+   "at": "2026-12-14 00:33",
+   "files": 12,
+   "new": 0,
+   "open": "0 open; plus 20 in tests",
+   "resolved": 0,
+   "what": "after task: You have access to all the files in my project root director"
   }
  ],
  "rules": 3

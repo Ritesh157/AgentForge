@@ -1,0 +1,31 @@
+# ============================================================
+# AgentForge — Kustomize root · P10-2
+# Deploy everything:   kubectl apply -k k8s/
+# kustomization.yaml lists every resource EXCEPT the secret:
+# copy 20-secret.example.yaml to 20-secret.yaml (git-ignored),
+# fill real values, and uncomment the generator below — so a
+# fresh clone can never accidentally commit a real secret.
+# ============================================================
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: agentforge
+
+resources:
+  - 00-namespace.yaml
+  - 10-configmap.yaml
+  - 30-api.yaml
+  - 40-worker.yaml
+  - 50-ui.yaml
+  - 60-ingress.yaml
+  - 90-migrate-job.yaml
+
+# secretGenerator:
+#   - name: agentforge-secrets
+#     envs:
+#       - secret.env        # git-ignored; KEY=value lines only
+
+labels:
+  - includeSelectors: false
+    pairs:
+      app.kubernetes.io/part-of: agentforge

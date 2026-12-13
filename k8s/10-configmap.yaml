@@ -1,0 +1,27 @@
+# ============================================================
+# AgentForge — ConfigMap · P10-2
+# NON-SECRET configuration only. Secrets (SECRET_KEY,
+# OPENAI_API_KEY, DATABASE_URL password) come from the Secret
+# in 20-secret.example.yaml — never from a ConfigMap.
+# ============================================================
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: agentforge-config
+  namespace: agentforge
+  labels:
+    app.kubernetes.io/name: agentforge
+data:
+  # Non-sensitive app settings (app/config.py reads these names)
+  APP_NAME: "AgentForge"
+  APP_ENV: "production"        # production → no auto create_all; Alembic only
+  LOG_LEVEL: "INFO"
+  ACCESS_TOKEN_EXPIRE_MINUTES: "30"
+  REFRESH_TOKEN_EXPIRE_DAYS: "7"
+  RUN_TIMEOUT_SECONDS: "300"
+  DATA_RETENTION_DAYS: "365"   # DPDP Act 2025 retention TTL
+  # DPDP breach-notification mailbox (DPO address)
+  DPDP_BREACH_EMAIL: ""
+  # Worker tuning
+  WORKER_MODE: "1"
+  WORKER_POLL_INTERVAL: "5"
