@@ -2,6 +2,23 @@
 
 What Euron Code did in this project, newest first. Read before starting a task.
 
+## 2026-12-13 05:50 · continue
+
+Files: `tests/test_api_endpoints.py`, `TASKS.md`
+Commands: `python -m pytest "tests/test_api_endpoints.py::TestAgentsApi::test_run_status_llm_failure…` exit 1; `python -m pytest tests/test_api_endpoints.py -q 2>&1 | Select-Object -Last 3` ok; `python -m pytest 2>&1 | Select-Object -Last 3` ok
+Tests: passing (`python -m pytest 2>&1 | Select-Object -Last 3`)
+Reused: nothing (written from scratch)
+Result: end_turn: Verified: `python -m pytest` → **827 passed, 1 skipped** (exit 0).
+
+## 2026-12-13 05:42 · You have access to all the files in my project root directory. I am following the TASKS.md file for structured development. Go ahead and com
+
+Files: `tests/test_api_endpoints.py`, `app/routers/users.py`
+Commands: `Select-String -Path app/routers/auth.py,app/routers/users.py,app/routers/agents.py,app/ro…` ok; `python -m pytest --collect-only -q 2>&1 | Select-Object -Last 3` ok; `python -m pytest tests/test_api_endpoints.py -q 2>&1 | Select-Object -Last 25` exit 1; `python -m pytest tests/test_api_endpoints.py -q 2>&1 | Select-String -Pattern "^FAILED|^E…` exit 4294967295; `$r = python -c "from app.auth_manager import auth_manager; auth_manager.decode_token(None…` exit 1; `python -m pytest tests/test_api_endpoints.py -q 2>&1 | Select-Object -Last 30` exit 1; `python -m pytest tests/test_api_endpoints.py::TestAuthRequired::test_no_token_gets_401 -k…` exit 4294967295; `python -m pytest tests/test_api_endpoints.py -q 2>&1 | Select-Object -Last 8` exit 1; `python -m pytest tests/test_api_endpoints.py -q 2>&1 | Select-Object -Last 6` exit 1; `python -m pytest tests/test_api_endpoints.py -q 2>&1 | Select-Object -Last 4` exit 1
+Tests: FAILING (exit 1) (`python -m pytest tests/test_api_endpoints.py -q 2>&1 | Sele…`)
+Reused: nothing (written from scratch)
+Security: 7 new finding(s), e.g. Hard-coded password or secret in tests/test_api_endpoints.py:43
+Result: stuck: **1) What works**
+
 ## 2026-12-13 01:47 · You have access to all the files in my project root directory. I am following the TASKS.md file for structured development. Go ahead and com
 
 Files: `requirements.txt`, `tests/test_integration_flow.py`, `app/routers/agents.py`, `TASKS.md`
