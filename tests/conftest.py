@@ -20,43 +20,53 @@ def anyio_backend():
 
 
 @pytest.fixture
-def transport():
+def test_db_path():
+    """Path to a temp-file SQLite DB shared by tests that need raw DB access
+    (in-memory DB would create a new DB per connection)."""
+    fd, db_path = tempfile.mkstemp(suffix=".db")
+    os.close(fd)
+    try:
+        yield db_path
+    finally:
+        try:
+            os.unlink(db_path)
+        except (FileNotFoundError, PermissionError):
+            pass
+
+
+@pytest.fixture
+def transport(test_db_path):
     from app.main import app
     from app.database import Base, get_db
     from app.config import settings
 
     # Use a temp-file SQLite so multiple connections from different threads
     # see the same data (in-memory DB would create a new DB per connection).
-    fd, db_path = tempfile.mkstemp(suffix=".db")
-    os.close(fd)
+    db_path = test_db_path
+    db_url = f"sqlite:///{db_path}"
+    settings.DATABASE_URL = db_url
+
+    from sqlalchemy import create_engine
+    from sqlalchemy.orm import sessionmaker
+
+    test_engine = create_engine(db_url, connect_args={"check_same_thread": False})
+    Base.metadata.create_all(bind=test_engine)
+
+    # Patch the app's dependency
+    def override_get_db():
+        SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=test_engine)
+        db = SessionLocal()
+        try:
+            yield db
+        finally:
+            db.close()
+
+    app.dependency_overrides[get_db] = override_get_db
     try:
-        db_url = f"sqlite:///{db_path}"
-        settings.DATABASE_URL = db_url
-
-        from sqlalchemy import create_engine
-        from sqlalchemy.orm import sessionmaker
-
-        test_engine = create_engine(db_url, connect_args={"check_same_thread": False})
-        Base.metadata.create_all(bind=test_engine)
-
-        # Patch the app's dependency
-        def override_get_db():
-            SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=test_engine)
-            db = SessionLocal()
-            try:
-                yield db
-            finally:
-                db.close()
-
-        app.dependency_overrides[get_db] = override_get_db
         yield ASGITransport(app=app)
+    finally:
         test_engine.dispose()
         app.dependency_overrides.clear()
-    finally:
-        try:
-            os.unlink(db_path)
-        except (FileNotFoundError, PermissionError):
-            pass
 
 
 @pytest.fixture

@@ -22,8 +22,8 @@
    12701
   ],
   "TASKS.md": [
-   1797121078.456,
-   9113
+   1797122691.0,
+   9110
   ],
   "_Infra_design_evolution.md": [
    1796338586.994,
@@ -370,8 +370,8 @@
    32
   ],
   "tests/conftest.py": [
-   1796325138.846,
-   2686
+   1797122370.435,
+   2894
   ],
   "tests/test_admin_users.py": [
    1797024729.89,
@@ -470,8 +470,8 @@
    12331
   ],
   "tests/test_phi_masking.py": [
-   1796580408.455,
-   10859
+   1797122473.944,
+   19153
   ],
   "tests/test_profile.py": [
    1797024729.89,
@@ -800,7 +800,7 @@
    "title": "Hard-coded password or secret"
   }
  },
- "last_scan": 1797121231.5205455,
+ "last_scan": 1797122846.472485,
  "log": [
   {
    "at": "2026-11-28 07:14",
@@ -1569,6 +1569,14 @@
    "open": "20 open (20 medium)",
    "resolved": 0,
    "what": "after task: continue"
+  },
+  {
+   "at": "2026-12-13 06:17",
+   "files": 3,
+   "new": 0,
+   "open": "20 open (20 medium)",
+   "resolved": 0,
+   "what": "after task: You have access to all the files in my project root director"
   }
  ],
  "rules": 2

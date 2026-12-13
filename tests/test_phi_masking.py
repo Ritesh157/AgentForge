@@ -7,6 +7,8 @@ Covers:
 - Round-trip: mask → restore returns the original text
 - AgentExecutor.run(): input masked before the LLM call, output restored
 - run_agent endpoint: AgentLog row stores masked input (identifiers out of logs)
+- P9-4: no raw identifier ever reaches the mocked OpenAI boundary
+  (litellm.completion payload, AgentLog row, audit details)
 """
 
 import re
@@ -271,3 +273,209 @@ class TestRunEndpointPHIMasking:
         assert resp.status_code == 200
         assert "9876543210" not in resp.json()["input"]
         assert "Meena" not in resp.json()["input"]
+
+
+# -----------------------------------------------------------------------
+# P9-4 — no raw identifiers reach the OpenAI mock
+# -----------------------------------------------------------------------
+
+
+_RAW_PII = [
+    "Aarav",
+    "Sharma",
+    "aarav.sharma@example.com",
+    "9876543210",
+    "1234 5678 9012",
+    "ABCDE1234F",
+    "PT-99887",
+]
+
+
+def _assert_no_raw_pii(payload) -> None:
+    """Assert that none of the raw identifiers appear anywhere in *payload*
+    (string, dict, list — checked recursively)."""
+    if isinstance(payload, str):
+        for identifier in _RAW_PII:
+            assert identifier not in payload, (
+                f"raw identifier {identifier!r} leaked into LLM payload"
+            )
+    elif isinstance(payload, dict):
+        for value in payload.values():
+            _assert_no_raw_pii(value)
+    elif isinstance(payload, (list, tuple)):
+        for value in payload:
+            _assert_no_raw_pii(value)
+
+
+class TestNoRawIdentifiersReachOpenAIMock:
+    """P9-4: confirm no raw identifiers reach the OpenAI mock.
+
+    The OpenAI boundary is patched at the lowest testable point: the real
+    AgentExecutor runs, but ``litellm.completion`` (what the OpenAI SDK
+    ultimately calls) is mocked and every prompt it receives is inspected.
+    """
+
+    PHI_INPUT = (
+        "Summarise patient Aarav Sharma: aarav.sharma@example.com, "
+        "9876543210, Aadhaar 1234 5678 9012, PAN ABCDE1234F, MRN: PT-99887."
+    )
+
+    def _config(self):
+        # The task description includes {input} so the agent's input text
+        # actually flows into the CrewAI prompt (and therefore into the
+        # captured litellm.completion payloads) — otherwise the check that
+        # no raw identifiers reach the LLM would be vacuous.
+        return {
+            "llm_params": {"model": "gpt-4o"},
+            "tools": [],
+            "crewai_config": {
+                "roles": [{"role": "Reviewer", "goal": "Summarise"}],
+                "tasks": [{"description": "Summarise this note: {input}"}],
+            },
+        }
+
+    def _run_capturing_llm_payload(self, input_text, mock_output="Final Answer: done"):
+        """Run AgentExecutor with litellm.completion mocked; return captured
+        JSON payloads (one per LLM call) and the run response."""
+        from app.services.agent_executor import AgentExecutor
+
+        captured_payloads: list[dict] = []
+
+        def _fake_completion(**kwargs):
+            captured_payloads.append(kwargs)
+            content = mock_output
+            from litellm.types.utils import Choices, Message, ModelResponse
+
+            msg = Message(content=content, role="assistant")
+            choice = Choices(message=msg, finish_reason="stop", index=0)
+            return ModelResponse(
+                id="phi-test-id",
+                choices=[choice],
+                created=0,
+                model="fake-model",
+                object="chat.completion",
+                usage=None,
+            )
+
+        with patch(
+            "app.services.openai_client.OpenAIClient"
+        ) as MockClient, patch("litellm.completion", side_effect=_fake_completion):
+            MockClient.return_value.sanitize_llm_params.side_effect = (
+                lambda p: p
+            )
+            response = AgentExecutor().run(input_text=input_text, config=self._config())
+
+        return captured_payloads, response
+
+    def test_llm_prompt_contains_no_raw_identifiers(self):
+        """Every prompt sent to the OpenAI mock is masked."""
+        captured, response = self._run_capturing_llm_payload(self.PHI_INPUT)
+        assert response.status == "completed"
+        assert captured, "the OpenAI mock was never called"
+        for payload in captured:
+            _assert_no_raw_pii(payload)
+
+    def test_llm_prompt_carries_no_raw_input(self):
+        """The raw user text never reaches the LLM — neither raw nor partial."""
+        captured, _ = self._run_capturing_llm_payload(self.PHI_INPUT)
+        prompts = [
+            str(message.get("content", ""))
+            for payload in captured
+            for message in payload.get("messages", [])
+        ]
+        assert prompts, "no prompt messages captured"
+        # No prompt carries any fragment of the raw identifiers.
+        for prompt in prompts:
+            for fragment in ("Aarav", "aarav", "9876543210", "ABCDE", "PT-99887"):
+                assert fragment not in prompt
+
+    def test_output_tokens_restored_no_raw_token_in_final_output(self):
+        """Model output echoing tokens is restored before returning."""
+        _, response = self._run_capturing_llm_payload(
+            self.PHI_INPUT,
+            mock_output="Final Answer: [[NAME_1]] and [[AADHAAR_1]] reviewed.",
+        )
+        assert "Aarav Sharma" in response.output
+        assert "1234 5678 9012" in response.output
+        assert "[[" not in response.output
+
+
+class TestAuditLogPHIMasking:
+    """P9-4: the audit trail (P8-1) must also stay free of raw identifiers."""
+
+    @pytest.fixture
+    async def run_with_phi(self, client, token_a, test_db_path):
+        """Create + run an agent with PHI; return (run_id, masked input)."""
+        resp = await client.post(
+            "/api/agents/",
+            json={"name": "PHI audit agent"},
+            headers={"Authorization": f"Bearer {token_a}"},
+        )
+        agent_id = resp.json()["id"]
+        resp = await client.post(
+            f"/api/agents/{agent_id}/run",
+            json={"input": "Review Aarav Sharma, aarav.sharma@example.com, 9876543210"},
+            headers={"Authorization": f"Bearer {token_a}"},
+        )
+        data = resp.json()
+        return data["id"], data["input"]
+
+    @pytest.mark.anyio
+    async def test_audit_details_store_masked_input_only(self, run_with_phi, test_db_path):
+        """audit_logs.details contains the masked input, never the raw text."""
+        import json
+
+        from sqlalchemy import create_engine
+        from sqlalchemy.orm import sessionmaker
+
+        from app.models.audit_log import AuditLog
+
+        run_id, masked_input = run_with_phi
+
+        engine = create_engine(f"sqlite:///{test_db_path}", connect_args={"check_same_thread": False})
+        db = sessionmaker(bind=engine)()
+        try:
+            audits = (
+                db.query(AuditLog)
+                .filter(AuditLog.action == "agent.run")
+                .all()
+            )
+            assert audits, "no agent.run audit rows recorded"
+            matching = [
+                audit
+                for audit in audits
+                if run_id in (audit.details or "")
+            ]
+            assert matching, "no audit row for this run"
+            for audit in matching:
+                _assert_no_raw_pii(audit.details)
+                # And the masked input really is what got recorded.
+                details = json.loads(audit.details)
+                assert details["input"] == masked_input
+        finally:
+            db.close()
+            engine.dispose()
+
+    @pytest.mark.anyio
+    async def test_agent_log_row_free_of_raw_phi(self, run_with_phi, test_db_path):
+        """The AgentLog row (and its output once filled) stays identifier-free."""
+        from sqlalchemy import create_engine
+        from sqlalchemy.orm import sessionmaker
+
+        from app.models.agent_log import AgentLog
+
+        run_id, _ = run_with_phi
+
+        engine = create_engine(f"sqlite:///{test_db_path}", connect_args={"check_same_thread": False})
+        db = sessionmaker(bind=engine)()
+        try:
+            log_row = db.query(AgentLog).filter(AgentLog.id == run_id).first()
+            assert log_row is not None
+            _assert_no_raw_pii(log_row.input)
+            # The output may be NULL if the background task has not finished;
+            # whatever it holds must not be raw PHI either.
+            if log_row.output:
+                _assert_no_raw_pii(log_row.output)
+        finally:
+            db.close()
+            engine.dispose()
