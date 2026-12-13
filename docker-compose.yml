@@ -5,6 +5,9 @@
 #   docker-compose up -d postgres # start DB only (run API/UI locally)
 #   docker-compose down           # stop all services
 #
+# Production images are built from Dockerfile.api / Dockerfile.ui /
+# Dockerfile.worker (P10-1, multi-stage). Compose here uses the API
+# image for dev (single-stage convenience) plus the worker.
 
 services:
   # ---- PostgreSQL ----
@@ -21,11 +24,12 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
 
-  # ---- FastAPI Backend ----
+  # ---- FastAPI Backend (production image: Dockerfile.api) ----
   api:
     build:
       context: .
-      dockerfile: Dockerfile
+      dockerfile: Dockerfile.api
+      target: agentforge-api-base
     container_name: agentforge-api
     restart: unless-stopped
     ports:
@@ -37,18 +41,35 @@ services:
     environment:
       DATABASE_URL: postgresql+psycopg2://agentforge:agentforge_dev@postgres:5432/agentforge
 
-  # ---- Streamlit UI ----
+  # ---- Agent Worker (Dockerfile.worker, FROM agentforge-api-base) ----
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.worker
+    container_name: agentforge-worker
+    restart: unless-stopped
+    env_file:
+      - .env
+    depends_on:
+      - api
+    environment:
+      DATABASE_URL: postgresql+psycopg2://agentforge:agentforge_dev@postgres:5432/agentforge
+      WORKER_MODE: "1"
+      WORKER_POLL_INTERVAL: "5"
+
+  # ---- Streamlit UI (production image: Dockerfile.ui) ----
   ui:
     build:
       context: .
-      dockerfile: Dockerfile
+      dockerfile: Dockerfile.ui
     container_name: agentforge-ui
     restart: unless-stopped
     ports:
       - "8501:8501"
     depends_on:
       - api
-    command: streamlit run ui/app.py --server.port 8501 --server.headless true
+    environment:
+      API_BASE_URL: http://api:8000
 
 volumes:
   pgdata:

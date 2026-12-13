@@ -318,9 +318,9 @@
   "python -m pytest 2>&1 | Select-Object -Last 3": {
    "fail": 1,
    "kind": "test",
-   "last": "2026-12-13",
+   "last": "2026-12-14",
    "last_code": 0,
-   "ok": 20
+   "ok": 21
   },
   "python -m pytest 2>&1 | Select-Object -Last 4": {
    "fail": 0,

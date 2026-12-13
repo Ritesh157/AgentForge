@@ -36,7 +36,8 @@ Thumbs.db
 *.swp
 
 # Docker
-.dockerignore
+# .dockerignore is committed on purpose (P10-1): it keeps secrets,
+# tests and docs out of the production build context.
 
 # Logs
 *.log

@@ -4,30 +4,34 @@ Kept by Euron Code since day zero (2026-11-28 07:14). Every scan is logged at th
 
 These are automatic, pattern-based checks run on this computer. They point at places to look at, not proof of a vulnerability: review each one. To accept a line as safe, add `euron: ignore-security` in a comment on it.
 
-## Open findings (20)
+## Open findings in your code (0)
+
+None. Keep it that way: Euron Code rescans every file it changes.
+
+## In tests and fixtures (shown at lower severity: usually dummy values) (20)
 
 | Severity | Where | Issue | What to do | Since |
 |---|---|---|---|---|
-| medium | `tests/test_api_endpoints.py:43` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-13 |
-| medium | `tests/test_api_endpoints.py:62` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-13 |
-| medium | `tests/test_api_endpoints.py:164` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-13 |
-| medium | `tests/test_api_endpoints.py:172` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-13 |
-| medium | `tests/test_api_endpoints.py:189` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-13 |
-| medium | `tests/test_api_endpoints.py:194` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-13 |
-| medium | `tests/test_api_endpoints.py:274` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-13 |
-| medium | `tests/test_audit_log.py:189` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-12 |
-| medium | `tests/test_auth_endpoints.py:27` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-02 |
-| medium | `tests/test_auth_endpoints.py:80` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-02 |
-| medium | `tests/test_auth_endpoints.py:180` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-02 |
-| medium | `tests/test_auth_endpoints.py:227` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-02 |
-| medium | `tests/test_dpdp_compliance.py:57` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-12 |
-| medium | `tests/test_integration_flow.py:144` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-13 |
-| medium | `tests/test_integration_flow.py:149` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-13 |
-| medium | `tests/test_integration_flow.py:377` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-13 |
-| medium | `tests/test_integration_flow.py:382` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-13 |
-| medium | `tests/test_openai_client.py:109` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-02 |
-| medium | `tests/test_openai_client.py:218` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-02 |
-| medium | `tests/test_openai_client.py:294` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-02 |
+| low | `tests/test_api_endpoints.py:164` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-13 |
+| low | `tests/test_api_endpoints.py:172` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-13 |
+| low | `tests/test_api_endpoints.py:189` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-13 |
+| low | `tests/test_api_endpoints.py:194` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-13 |
+| low | `tests/test_api_endpoints.py:274` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-13 |
+| low | `tests/test_api_endpoints.py:43` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-13 |
+| low | `tests/test_api_endpoints.py:62` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-13 |
+| low | `tests/test_audit_log.py:189` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-12 |
+| low | `tests/test_auth_endpoints.py:180` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-02 |
+| low | `tests/test_auth_endpoints.py:227` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-02 |
+| low | `tests/test_auth_endpoints.py:27` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-02 |
+| low | `tests/test_auth_endpoints.py:80` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-02 |
+| low | `tests/test_dpdp_compliance.py:57` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-12 |
+| low | `tests/test_integration_flow.py:144` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-13 |
+| low | `tests/test_integration_flow.py:149` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-13 |
+| low | `tests/test_integration_flow.py:377` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-13 |
+| low | `tests/test_integration_flow.py:382` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-13 |
+| low | `tests/test_openai_client.py:109` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-02 |
+| low | `tests/test_openai_client.py:218` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-02 |
+| low | `tests/test_openai_client.py:294` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-02 |
 
 ## Resolved (0)
 
@@ -35,6 +39,14 @@ Nothing resolved yet.
 
 ## Scan log
 
+- 2026-12-14 00:17 · after task: @TASKS.md change the status of P10-1 to Done ✅ if it is done · 1 files · 0 new, 0 resolved · 0 open; plus 20 in tests
+- 2026-12-14 00:16 · after task: You have access to all the files in my project root director · 9 files · 0 new, 0 resolved · 0 open; plus 20 in tests
+- 2026-12-13 23:27 · rules updated: rechecked 6 files · 6 files · 0 new, 0 resolved · 0 open; plus 20 in tests
+- 2026-12-13 06:53 · after task: In Phase 9, We have created many code components. Create the · 1 files · 0 new, 0 resolved · 20 open (20 medium)
+- 2026-12-13 06:51 · after task: In Phase 9, We have created many code components. Create a f · 1 files · 0 new, 0 resolved · 20 open (20 medium)
+- 2026-12-13 06:48 · after task: In Phase 9, We have created many code components. Create @in · 1 files · 0 new, 0 resolved · 20 open (20 medium)
+- 2026-12-13 06:46 · after task: In Phase 9, We have created many code components. I want to  · 1 files · 0 new, 0 resolved · 20 open (20 medium)
+- 2026-12-13 06:44 · 8 files changed outside Euron Code · 8 files · 0 new, 0 resolved · 20 open (20 medium)
 - 2026-12-13 06:38 · after task: You have access to all the files in my project root director · 2 files · 0 new, 0 resolved · 20 open (20 medium)
 - 2026-12-13 06:17 · after task: You have access to all the files in my project root director · 3 files · 0 new, 0 resolved · 20 open (20 medium)
 - 2026-12-13 05:50 · after task: continue · 2 files · 0 new, 0 resolved · 20 open (20 medium)
