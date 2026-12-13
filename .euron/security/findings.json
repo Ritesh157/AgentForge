@@ -6,8 +6,8 @@
    505
   ],
   ".env.example": [
-   1797024729.889,
-   759
+   1797192129.578,
+   1518
   ],
   ".github/workflows/ci-cd.yml": [
    1797189591.672,
@@ -38,8 +38,8 @@
    12701
   ],
   "TASKS.md": [
-   1797190937.328,
-   9098
+   1797192354.338,
+   9095
   ],
   "_Infra_design_evolution.md": [
    1796338586.994,
@@ -70,8 +70,8 @@
    10857
   ],
   "app/config.py": [
-   1797024729.89,
-   1215
+   1797191810.477,
+   1565
   ],
   "app/database.py": [
    1796060729.837,
@@ -82,8 +82,8 @@
    1676
   ],
   "app/main.py": [
-   1797024729.89,
-   4082
+   1797191898.955,
+   4434
   ],
   "app/middleware.py": [
    1796064030.605,
@@ -168,6 +168,10 @@
   "app/schemas/library.py": [
    1796496521.656,
    1358
+  ],
+  "app/secrets.py": [
+   1797191939.067,
+   9241
   ],
   "app/services/__init__.py": [
    1796492477.006,
@@ -406,8 +410,12 @@
    969
   ],
   "k8s/20-secret.example.yaml": [
-   1797188367.771,
-   1164
+   1797192108.853,
+   1303
+  ],
+  "k8s/21-secrets-manager.yaml": [
+   1797192098.199,
+   2985
   ],
   "k8s/30-api.yaml": [
    1797188285.044,
@@ -430,24 +438,24 @@
    1453
   ],
   "k8s/README.md": [
-   1797188387.724,
-   2261
+   1797192185.073,
+   3341
   ],
   "k8s/kustomization.yaml": [
-   1797188373.474,
-   913
+   1797192154.184,
+   1167
   ],
   "pyproject.toml": [
    1797189576.52,
    1909
   ],
   "requirements-prod.txt": [
-   1797187200.808,
-   900
+   1797192149.626,
+   1133
   ],
   "requirements.txt": [
-   1797105792.615,
-   960
+   1797192144.377,
+   1157
   ],
   "tests/__init__.py": [
    1796057859.667,
@@ -564,6 +572,10 @@
   "tests/test_rbac.py": [
    1796159335.633,
    6395
+  ],
+  "tests/test_secrets.py": [
+   1797192044.878,
+   12820
   ],
   "tests/test_skill_versioning.py": [
    1796587359.291,
@@ -928,7 +940,7 @@
    "title": "Hard-coded password or secret"
   }
  },
- "last_scan": 1797190941.5200858,
+ "last_scan": 1797192692.2462034,
  "log": [
   {
    "at": "2026-11-28 07:14",
@@ -1801,6 +1813,14 @@
    "open": "0 open; plus 20 in tests",
    "resolved": 0,
    "what": "after task: @TASKS.md change the status of P10-3 to Done \u2705 only if it is"
+  },
+  {
+   "at": "2026-12-14 01:41",
+   "files": 12,
+   "new": 0,
+   "open": "0 open; plus 20 in tests",
+   "resolved": 0,
+   "what": "after task: You have access to all the files in my project root director"
   }
  ],
  "rules": 3

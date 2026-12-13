@@ -137,7 +137,7 @@
 | P10-1 · Production Dockerfiles (multi-stage) for API, UI, and worker | `feature/docker-production` | Done ✅ |
 | P10-2 · Kubernetes manifests — Deployments, Services, Ingress, ConfigMaps | `feature/k8s-manifests` | Done ✅ |
 | P10-3 · GitHub Actions CI/CD — lint, test, build, push image on merge to `main` | `feature/ci-cd` | Done ✅ |
-| P10-4 · Secrets management — AWS Secrets Manager or Azure Key Vault wiring | `feature/secrets-management` | Pending ❌ |
+| P10-4 · Secrets management — AWS Secrets Manager or Azure Key Vault wiring | `feature/secrets-management` | Done ✅ |
 | P10-5 · Cloud deployment — AWS or Azure, India region; staging → production promotion | `feature/cloud-deploy` | Pending ❌ |
 
 ---
