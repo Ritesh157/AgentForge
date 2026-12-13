@@ -3,6 +3,12 @@
 # NON-SECRET configuration only. Secrets (SECRET_KEY,
 # OPENAI_API_KEY, DATABASE_URL password) come from the Secret
 # in 20-secret.example.yaml — never from a ConfigMap.
+#
+# P10-5: the per-environment overlays in deploy/overlays/<env>/
+# override these values with a strategic-merge patch
+# (patch-configmap.yaml) — kustomize cannot merge a generated
+# ConfigMap over a plain one, and this file stays a plain
+# manifest so `kubectl apply -k k8s/` works unchanged.
 # ============================================================
 apiVersion: v1
 kind: ConfigMap

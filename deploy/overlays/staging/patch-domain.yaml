@@ -1,0 +1,26 @@
+# Ingress host per environment (P10-5). The base manifest (k8s/60-ingress.yaml,
+# P10-2) ships the placeholder host agentforge.example.com; each overlay
+# replaces the whole rules list with its own DNS name. TLS is terminated on
+# the AWS load balancer in front of the ingress controller — see
+# deploy/k8s/README.md. Replace the host with the real DNS name when the
+# Route53 zone is created by deploy/k8s/bootstrap/10-cluster.sh.
+- op: replace
+  path: /spec/rules
+  value:
+    - host: staging.agentforge.example.com
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: agentforge-api
+                port:
+                  number: 8000
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: agentforge-ui
+                port:
+                  number: 8501

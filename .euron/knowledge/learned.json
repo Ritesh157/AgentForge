@@ -91,6 +91,83 @@
    "last_code": 1,
    "ok": 0
   },
+  "cd D:/AgentForge; Test-Path tests\\test_config.py, tests\\test_secrets.py, tests\\test_cloud_deploy.py; python -m pytest t\u2026": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-14",
+   "last_code": 4294967295,
+   "ok": 0
+  },
+  "cd D:/AgentForge; python -m pytest -q --tb=no 2>&1 | Select-String -Pattern \"passed|failed|error\" | Select-Object -Last\u2026": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-14",
+   "last_code": 0,
+   "ok": 1
+  },
+  "cd D:/AgentForge; python -m pytest 2>&1 | Select-Object -Last 3; python -m ruff check . 2>&1 | Select-Object -Last 3": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-14",
+   "last_code": 1,
+   "ok": 0
+  },
+  "cd D:/AgentForge; python -m pytest tests/test_cloud_deploy.py -q 2>&1 | Select-Object -Last 12": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-14",
+   "last_code": 0,
+   "ok": 1
+  },
+  "cd D:/AgentForge; python -m pytest tests/test_cloud_deploy.py -q 2>&1 | Select-Object -Last 25": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-14",
+   "last_code": 1,
+   "ok": 0
+  },
+  "cd D:/AgentForge; python -m pytest tests/test_cloud_deploy.py -q 2>&1 | Select-Object -Last 2; cd D:/; python -m pytest\u2026": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-14",
+   "last_code": 0,
+   "ok": 1
+  },
+  "cd D:/AgentForge; python -m pytest tests/test_cloud_deploy.py -q 2>&1 | Select-Object -Last 2; git check-ignore dev.db": {
+   "fail": 0,
+   "kind": "test",
+   "last": "2026-12-14",
+   "last_code": 0,
+   "ok": 1
+  },
+  "cd D:/AgentForge; python -m pytest tests/test_cloud_deploy.py -q 2>&1 | Select-Object -Last 8": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-14",
+   "last_code": 0,
+   "ok": 1
+  },
+  "cd D:/AgentForge; python -m pytest tests/test_cloud_deploy.py tests/test_secrets.py tests/test_config.py -q 2>&1 | Sele\u2026": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-14",
+   "last_code": 1,
+   "ok": 0
+  },
+  "cd D:/AgentForge; python -m pytest tests/test_cloud_deploy.py::TestOverlays -q 2>&1 | Select-Object -First 40": {
+   "fail": 1,
+   "kind": "test",
+   "last": "2026-12-14",
+   "last_code": 4294967295,
+   "ok": 0
+  },
+  "cd D:/AgentForge; python -m ruff check . 2>&1 | Select-Object -Last 3": {
+   "fail": 0,
+   "kind": "lint",
+   "last": "2026-12-14",
+   "last_code": 0,
+   "ok": 1
+  },
   "docker run -d --name agentforge-pg-verify -e POSTGRES_USER=agentforge_test -e POSTGRES_PASSWORD=testpass_only_for_tests\u2026": {
    "fail": 0,
    "kind": "test",

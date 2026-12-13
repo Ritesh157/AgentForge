@@ -5,6 +5,10 @@
    1797187346.075,
    505
   ],
+  ".env": [
+   1797195446.964,
+   719
+  ],
   ".env.example": [
    1797192129.578,
    1518
@@ -13,9 +17,13 @@
    1797189591.672,
    5139
   ],
+  ".github/workflows/deploy.yml": [
+   1797193666.361,
+   10430
+  ],
   ".gitignore": [
-   1797188391.278,
-   779
+   1797196263.813,
+   877
   ],
   "Dockerfile.api": [
    1797187285.215,
@@ -37,9 +45,13 @@
    1795832735.431,
    12701
   ],
+  "README.md": [
+   1797195257.499,
+   9511
+  ],
   "TASKS.md": [
-   1797192354.338,
-   9095
+   1797194656.175,
+   9092
   ],
   "_Infra_design_evolution.md": [
    1796338586.994,
@@ -70,8 +82,8 @@
    10857
   ],
   "app/config.py": [
-   1797191810.477,
-   1565
+   1797193300.782,
+   2083
   ],
   "app/database.py": [
    1796060729.837,
@@ -253,9 +265,69 @@
    1797187316.35,
    4258
   ],
+  "deploy/README.md": [
+   1797194596.452,
+   4338
+  ],
+  "deploy/k8s/bootstrap/00-ecr.sh": [
+   1797193409.646,
+   2143
+  ],
+  "deploy/k8s/bootstrap/10-cluster.sh": [
+   1797193452.786,
+   2502
+  ],
+  "deploy/k8s/bootstrap/20-database.sh": [
+   1797193465.78,
+   5870
+  ],
+  "deploy/k8s/bootstrap/25-secrets.sh": [
+   1797193558.232,
+   5638
+  ],
+  "deploy/k8s/bootstrap/30-ingress.sh": [
+   1797193562.128,
+   2866
+  ],
+  "deploy/k8s/bootstrap/40-deploy.sh": [
+   1797193617.896,
+   4857
+  ],
+  "deploy/k8s/bootstrap/env.sh": [
+   1797193402.526,
+   1314
+  ],
+  "deploy/overlays/production/kustomization.yaml": [
+   1797194266.726,
+   1456
+  ],
+  "deploy/overlays/production/patch-configmap.yaml": [
+   1797194269.696,
+   706
+  ],
+  "deploy/overlays/production/patch-domain.yaml": [
+   1797193380.171,
+   843
+  ],
+  "deploy/overlays/staging/kustomization.yaml": [
+   1797194399.894,
+   1516
+  ],
+  "deploy/overlays/staging/patch-configmap.yaml": [
+   1797194396.688,
+   762
+  ],
+  "deploy/overlays/staging/patch-domain.yaml": [
+   1797193377.917,
+   914
+  ],
   "docker-compose.yml": [
    1797187366.608,
    2028
+  ],
+  "internal/Infra_design_evolution/Phase10_Infra_design_evolution.md": [
+   1797197564.323,
+   38709
   ],
   "internal/Infra_design_evolution/Phase1_Infra_design_evolution.md": [
    1796068116.24,
@@ -293,6 +365,10 @@
    1797124861.374,
    29367
   ],
+  "internal/QnA/Phase10_Interview_QnA.md": [
+   1797197664.803,
+   23663
+  ],
   "internal/QnA/Phase1_Interview_QnA.md": [
    1796068380.686,
    23602
@@ -329,6 +405,10 @@
    1797125017.288,
    20312
   ],
+  "internal/design_evolution/Phase10_Project_System_Design_Evolution.md": [
+   1797197343.84,
+   35567
+  ],
   "internal/design_evolution/Phase1_Project_System_Design_Evolution.md": [
    1796067679.771,
    11836
@@ -364,6 +444,10 @@
   "internal/design_evolution/Phase9_Project_System_Design_Evolution.md": [
    1797124709.319,
    28370
+  ],
+  "internal/explain_codebase/phase10_explained.md": [
+   1797196879.386,
+   26204
   ],
   "internal/explain_codebase/phase1_explained.md": [
    1796067534.915,
@@ -406,8 +490,8 @@
    470
   ],
   "k8s/10-configmap.yaml": [
-   1797188255.411,
-   969
+   1797194187.967,
+   1297
   ],
   "k8s/20-secret.example.yaml": [
    1797192108.853,
@@ -516,6 +600,10 @@
   "tests/test_auth_manager.py": [
    1796156723.714,
    8419
+  ],
+  "tests/test_cloud_deploy.py": [
+   1797194823.405,
+   11390
   ],
   "tests/test_dpdp_compliance.py": [
    1797024729.89,
@@ -743,6 +831,20 @@
    "status": "open",
    "title": "Hard-coded password or secret"
   },
+  "4f383c8ed2e7": {
+   "advice": "Move the value to an environment variable or secret manager; never commit real credentials.",
+   "file": "tests/test_cloud_deploy.py",
+   "first_seen": "2026-12-14 02:06",
+   "group": "44bea31e9fff",
+   "last_seen": "2026-12-14 02:17",
+   "line": 188,
+   "origin": "test",
+   "rule": "SEC004",
+   "severity": "low",
+   "snippet": "ass\u2026 \"echo\" not in tex\u2026(\"pas\u2026\")[1].sp\u2026(\"\\n\")[0]",
+   "status": "open",
+   "title": "Hard-coded password or secret"
+  },
   "51a257861cb0": {
    "advice": "Move the value to an environment variable or secret manager; never commit real credentials.",
    "file": "tests/test_openai_client.py",
@@ -940,7 +1042,7 @@
    "title": "Hard-coded password or secret"
   }
  },
- "last_scan": 1797192692.2462034,
+ "last_scan": 1797197722.4424717,
  "log": [
   {
    "at": "2026-11-28 07:14",
@@ -1821,6 +1923,78 @@
    "open": "0 open; plus 20 in tests",
    "resolved": 0,
    "what": "after task: You have access to all the files in my project root director"
+  },
+  {
+   "at": "2026-12-14 02:06",
+   "files": 15,
+   "new": 1,
+   "open": "0 open; plus 21 in tests",
+   "resolved": 0,
+   "what": "after task: You have access to all the files in my project root director"
+  },
+  {
+   "at": "2026-12-14 02:17",
+   "files": 9,
+   "new": 0,
+   "open": "0 open; plus 21 in tests",
+   "resolved": 0,
+   "what": "after task: continue"
+  },
+  {
+   "at": "2026-12-14 02:24",
+   "files": 1,
+   "new": 0,
+   "open": "0 open; plus 21 in tests",
+   "resolved": 0,
+   "what": "after task: update @README.md such as Add a new section (e.g. \"Testing\","
+  },
+  {
+   "at": "2026-12-14 02:28",
+   "files": 1,
+   "new": 0,
+   "open": "0 open; plus 21 in tests",
+   "resolved": 0,
+   "what": "after task: can you run the application locally?"
+  },
+  {
+   "at": "2026-12-14 02:44",
+   "files": 1,
+   "new": 0,
+   "open": "0 open; plus 21 in tests",
+   "resolved": 0,
+   "what": "after task: At the end give me the short description what I have to writ"
+  },
+  {
+   "at": "2026-12-14 02:52",
+   "files": 1,
+   "new": 0,
+   "open": "0 open; plus 21 in tests",
+   "resolved": 0,
+   "what": "after task: In Phase 10, We have created many code components. I want to"
+  },
+  {
+   "at": "2026-12-14 02:59",
+   "files": 1,
+   "new": 0,
+   "open": "0 open; plus 21 in tests",
+   "resolved": 0,
+   "what": "after task: In Phase 10, We have created many code components. Create @i"
+  },
+  {
+   "at": "2026-12-14 03:03",
+   "files": 1,
+   "new": 0,
+   "open": "0 open; plus 21 in tests",
+   "resolved": 0,
+   "what": "after task: In Phase 10, We have created many code components. Create a "
+  },
+  {
+   "at": "2026-12-14 03:05",
+   "files": 1,
+   "new": 0,
+   "open": "0 open; plus 21 in tests",
+   "resolved": 0,
+   "what": "after task: In Phase 10, We have created many code components. Create th"
   }
  ],
  "rules": 3

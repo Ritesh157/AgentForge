@@ -7,6 +7,14 @@
    "You have access to all the files in my project root directory. I am following th"
   ]
  },
+ ".env": {
+  "exists": true,
+  "first": "2026-12-14 02:28",
+  "last": "2026-12-14 02:28",
+  "tasks": [
+   "can you run the application locally?"
+  ]
+ },
  ".env.example": {
   "exists": true,
   "first": "2026-11-30 22:11",
@@ -23,11 +31,20 @@
    "You have access to all the files in my project root directory. I am following th"
   ]
  },
+ ".github/workflows/deploy.yml": {
+  "exists": true,
+  "first": "2026-12-14 02:06",
+  "last": "2026-12-14 02:06",
+  "tasks": [
+   "You have access to all the files in my project root directory. I am following th"
+  ]
+ },
  ".gitignore": {
   "exists": true,
   "first": "2026-11-30 22:11",
-  "last": "2026-12-14 00:33",
+  "last": "2026-12-14 02:44",
   "tasks": [
+   "At the end give me the short description what I have to write in the \"Add a desc",
    "You have access to all the files in my project root directory. I am following th"
   ]
  },
@@ -79,15 +96,24 @@
    "with the help of plan above, create PLAN.md file"
   ]
  },
+ "README.md": {
+  "exists": true,
+  "first": "2026-12-14 02:17",
+  "last": "2026-12-14 02:24",
+  "tasks": [
+   "update @README.md such as Add a new section (e.g. \"Testing\", \"Contributing\", \"Pr",
+   "continue"
+  ]
+ },
  "TASKS.md": {
   "exists": true,
   "first": "2026-11-30 22:11",
-  "last": "2026-12-14 01:41",
+  "last": "2026-12-14 02:17",
   "tasks": [
+   "continue",
    "You have access to all the files in my project root directory. I am following th",
    "@TASKS.md change the status of P10-3 to Done \u2705 only if it is completed <attached",
    "@TASKS.md change the status of P10-1 to Done \u2705 if it is done <attached-file path",
-   "continue",
    "@TASKS.md kindly change the status of P9-1 to Done \u2705 <attached-file path=\"TASKS."
   ]
  },
@@ -154,7 +180,7 @@
  "app/config.py": {
   "exists": true,
   "first": "2026-11-30 23:03",
-  "last": "2026-12-14 01:41",
+  "last": "2026-12-14 02:06",
   "tasks": [
    "You have access to all the files in my project root directory. I am following th"
   ]
@@ -521,12 +547,166 @@
    "You have access to all the files in my project root directory. I am following th"
   ]
  },
+ "deploy/README.md": {
+  "exists": true,
+  "first": "2026-12-14 02:17",
+  "last": "2026-12-14 02:17",
+  "tasks": [
+   "continue"
+  ]
+ },
+ "deploy/k8s/bootstrap/00-ecr.sh": {
+  "exists": true,
+  "first": "2026-12-14 02:06",
+  "last": "2026-12-14 02:06",
+  "tasks": [
+   "You have access to all the files in my project root directory. I am following th"
+  ]
+ },
+ "deploy/k8s/bootstrap/10-cluster.sh": {
+  "exists": true,
+  "first": "2026-12-14 02:06",
+  "last": "2026-12-14 02:06",
+  "tasks": [
+   "You have access to all the files in my project root directory. I am following th"
+  ]
+ },
+ "deploy/k8s/bootstrap/20-database.sh": {
+  "exists": true,
+  "first": "2026-12-14 02:06",
+  "last": "2026-12-14 02:06",
+  "tasks": [
+   "You have access to all the files in my project root directory. I am following th"
+  ]
+ },
+ "deploy/k8s/bootstrap/25-secrets.sh": {
+  "exists": true,
+  "first": "2026-12-14 02:06",
+  "last": "2026-12-14 02:06",
+  "tasks": [
+   "You have access to all the files in my project root directory. I am following th"
+  ]
+ },
+ "deploy/k8s/bootstrap/30-ingress.sh": {
+  "exists": true,
+  "first": "2026-12-14 02:06",
+  "last": "2026-12-14 02:06",
+  "tasks": [
+   "You have access to all the files in my project root directory. I am following th"
+  ]
+ },
+ "deploy/k8s/bootstrap/40-deploy.sh": {
+  "exists": true,
+  "first": "2026-12-14 02:06",
+  "last": "2026-12-14 02:06",
+  "tasks": [
+   "You have access to all the files in my project root directory. I am following th"
+  ]
+ },
+ "deploy/k8s/bootstrap/env.sh": {
+  "exists": true,
+  "first": "2026-12-14 02:06",
+  "last": "2026-12-14 02:06",
+  "tasks": [
+   "You have access to all the files in my project root directory. I am following th"
+  ]
+ },
+ "deploy/k8s/overlays/production/kustomization.yaml": {
+  "exists": false,
+  "first": "2026-12-14 02:06",
+  "last": "2026-12-14 02:06",
+  "tasks": [
+   "You have access to all the files in my project root directory. I am following th"
+  ]
+ },
+ "deploy/k8s/overlays/production/patch-domain.yaml": {
+  "exists": false,
+  "first": "2026-12-14 02:06",
+  "last": "2026-12-14 02:06",
+  "tasks": [
+   "You have access to all the files in my project root directory. I am following th"
+  ]
+ },
+ "deploy/k8s/overlays/staging/kustomization.yaml": {
+  "exists": false,
+  "first": "2026-12-14 02:06",
+  "last": "2026-12-14 02:06",
+  "tasks": [
+   "You have access to all the files in my project root directory. I am following th"
+  ]
+ },
+ "deploy/k8s/overlays/staging/patch-domain.yaml": {
+  "exists": false,
+  "first": "2026-12-14 02:06",
+  "last": "2026-12-14 02:06",
+  "tasks": [
+   "You have access to all the files in my project root directory. I am following th"
+  ]
+ },
+ "deploy/overlays/production/kustomization.yaml": {
+  "exists": true,
+  "first": "2026-12-14 02:06",
+  "last": "2026-12-14 02:17",
+  "tasks": [
+   "continue",
+   "You have access to all the files in my project root directory. I am following th"
+  ]
+ },
+ "deploy/overlays/production/patch-configmap.yaml": {
+  "exists": true,
+  "first": "2026-12-14 02:17",
+  "last": "2026-12-14 02:17",
+  "tasks": [
+   "continue"
+  ]
+ },
+ "deploy/overlays/production/patch-domain.yaml": {
+  "exists": true,
+  "first": "2026-12-14 02:06",
+  "last": "2026-12-14 02:06",
+  "tasks": [
+   "You have access to all the files in my project root directory. I am following th"
+  ]
+ },
+ "deploy/overlays/staging/kustomization.yaml": {
+  "exists": true,
+  "first": "2026-12-14 02:06",
+  "last": "2026-12-14 02:17",
+  "tasks": [
+   "continue",
+   "You have access to all the files in my project root directory. I am following th"
+  ]
+ },
+ "deploy/overlays/staging/patch-configmap.yaml": {
+  "exists": true,
+  "first": "2026-12-14 02:17",
+  "last": "2026-12-14 02:17",
+  "tasks": [
+   "continue"
+  ]
+ },
+ "deploy/overlays/staging/patch-domain.yaml": {
+  "exists": true,
+  "first": "2026-12-14 02:06",
+  "last": "2026-12-14 02:06",
+  "tasks": [
+   "You have access to all the files in my project root directory. I am following th"
+  ]
+ },
  "docker-compose.yml": {
   "exists": true,
   "first": "2026-12-01 00:51",
   "last": "2026-12-14 00:16",
   "tasks": [
    "You have access to all the files in my project root directory. I am following th"
+  ]
+ },
+ "internal/Infra_design_evolution/Phase10_Infra_design_evolution.md": {
+  "exists": true,
+  "first": "2026-12-14 03:03",
+  "last": "2026-12-14 03:03",
+  "tasks": [
+   "In Phase 10, We have created many code components. Create a file @internal/Infra"
   ]
  },
  "internal/Infra_design_evolution/Phase1_Infra_design_evolution.md": {
@@ -601,6 +781,14 @@
    "In Phase 9, We have created many code components. Create a file @internal/Infra_"
   ]
  },
+ "internal/QnA/Phase10_Interview_QnA.md": {
+  "exists": true,
+  "first": "2026-12-14 03:05",
+  "last": "2026-12-14 03:05",
+  "tasks": [
+   "In Phase 10, We have created many code components. Create the @internal/QnA/Phas"
+  ]
+ },
  "internal/QnA/Phase1_Interview_QnA.md": {
   "exists": true,
   "first": "2026-12-01 01:23",
@@ -673,6 +861,14 @@
    "In Phase 9, We have created many code components. Create the @internal/QnA/Phase"
   ]
  },
+ "internal/design_evolution/Phase10_Project_System_Design_Evolution.md": {
+  "exists": true,
+  "first": "2026-12-14 02:59",
+  "last": "2026-12-14 02:59",
+  "tasks": [
+   "In Phase 10, We have created many code components. Create @internal/design_evolu"
+  ]
+ },
  "internal/design_evolution/Phase1_Project_System_Design_Evolution.md": {
   "exists": true,
   "first": "2026-12-01 01:12",
@@ -743,6 +939,14 @@
   "last": "2026-12-13 06:48",
   "tasks": [
    "In Phase 9, We have created many code components. Create @internal/design_evolut"
+  ]
+ },
+ "internal/explain_codebase/phase10_explained.md": {
+  "exists": true,
+  "first": "2026-12-14 02:52",
+  "last": "2026-12-14 02:52",
+  "tasks": [
+   "In Phase 10, We have created many code components. I want to explain this to the"
   ]
  },
  "internal/explain_codebase/phase1_explained.md": {
@@ -828,8 +1032,9 @@
  "k8s/10-configmap.yaml": {
   "exists": true,
   "first": "2026-12-14 00:33",
-  "last": "2026-12-14 00:33",
+  "last": "2026-12-14 02:17",
   "tasks": [
+   "continue",
    "You have access to all the files in my project root directory. I am following th"
   ]
  },
@@ -1051,6 +1256,15 @@
   "first": "2026-12-02 01:46",
   "last": "2026-12-02 01:46",
   "tasks": [
+   "You have access to all the files in my project root directory. I am following th"
+  ]
+ },
+ "tests/test_cloud_deploy.py": {
+  "exists": true,
+  "first": "2026-12-14 02:06",
+  "last": "2026-12-14 02:17",
+  "tasks": [
+   "continue",
    "You have access to all the files in my project root directory. I am following th"
   ]
  },

@@ -8,7 +8,7 @@ These are automatic, pattern-based checks run on this computer. They point at pl
 
 None. Keep it that way: Euron Code rescans every file it changes.
 
-## In tests and fixtures (shown at lower severity: usually dummy values) (20)
+## In tests and fixtures (shown at lower severity: usually dummy values) (21)
 
 | Severity | Where | Issue | What to do | Since |
 |---|---|---|---|---|
@@ -24,6 +24,7 @@ None. Keep it that way: Euron Code rescans every file it changes.
 | low | `tests/test_auth_endpoints.py:227` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-02 |
 | low | `tests/test_auth_endpoints.py:27` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-02 |
 | low | `tests/test_auth_endpoints.py:80` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-02 |
+| low | `tests/test_cloud_deploy.py:188` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-14 |
 | low | `tests/test_dpdp_compliance.py:57` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-12 |
 | low | `tests/test_integration_flow.py:144` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-13 |
 | low | `tests/test_integration_flow.py:149` | Hard-coded password or secret (SEC004) | Move the value to an environment variable or secret manager; never commit real credentials. | 2026-12-13 |
@@ -39,6 +40,15 @@ Nothing resolved yet.
 
 ## Scan log
 
+- 2026-12-14 03:05 · after task: In Phase 10, We have created many code components. Create th · 1 files · 0 new, 0 resolved · 0 open; plus 21 in tests
+- 2026-12-14 03:03 · after task: In Phase 10, We have created many code components. Create a  · 1 files · 0 new, 0 resolved · 0 open; plus 21 in tests
+- 2026-12-14 02:59 · after task: In Phase 10, We have created many code components. Create @i · 1 files · 0 new, 0 resolved · 0 open; plus 21 in tests
+- 2026-12-14 02:52 · after task: In Phase 10, We have created many code components. I want to · 1 files · 0 new, 0 resolved · 0 open; plus 21 in tests
+- 2026-12-14 02:44 · after task: At the end give me the short description what I have to writ · 1 files · 0 new, 0 resolved · 0 open; plus 21 in tests
+- 2026-12-14 02:28 · after task: can you run the application locally? · 1 files · 0 new, 0 resolved · 0 open; plus 21 in tests
+- 2026-12-14 02:24 · after task: update @README.md such as Add a new section (e.g. "Testing", · 1 files · 0 new, 0 resolved · 0 open; plus 21 in tests
+- 2026-12-14 02:17 · after task: continue · 9 files · 0 new, 0 resolved · 0 open; plus 21 in tests
+- 2026-12-14 02:06 · after task: You have access to all the files in my project root director · 15 files · 1 new, 0 resolved · 0 open; plus 21 in tests
 - 2026-12-14 01:41 · after task: You have access to all the files in my project root director · 12 files · 0 new, 0 resolved · 0 open; plus 20 in tests
 - 2026-12-14 01:12 · after task: @TASKS.md change the status of P10-3 to Done ✅ only if it is · 1 files · 0 new, 0 resolved · 0 open; plus 20 in tests
 - 2026-12-14 00:53 · after task: You have access to all the files in my project root director · 2 files · 0 new, 0 resolved · 0 open; plus 20 in tests

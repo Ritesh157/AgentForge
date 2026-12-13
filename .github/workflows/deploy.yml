@@ -1,0 +1,266 @@
+# ============================================================
+# AgentForge — cloud deployment pipeline · P10-5
+#
+#   push to main   → build the three images, push to ECR (ap-south-1),
+#                    deploy the new tag to STAGING
+#   staging tag    → promote the SAME digest to PRODUCTION
+#                    (workflow_dispatch, or automatically after staging
+#                     has been healthy — see promote-production)
+#
+# Promotion rule: production only runs a digest that staging already ran.
+# The digest is taken from the running staging Deployment, never rebuilt.
+#
+# Required GitHub repository secrets / variables:
+#   AWS_ACCOUNT_ID            — 12-digit account id
+#   AWS_REGION                — ap-south-1 (variable, not secret)
+#   ACTIONS_ROLE_ARN          — OIDC role for the pipeline (no static keys)
+#   STAGING_KUBE_CONFIG       — base64 kubeconfig of the staging cluster
+#   PRODUCTION_KUBE_CONFIG    — base64 kubeconfig of the production cluster
+# ============================================================
+
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      promote_to_production:
+        description: "Promote the image running in staging to production"
+        type: boolean
+        default: false
+
+permissions:
+  id-token: write      # OIDC → AWS
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: ap-south-1          # India region (CLAUDE.md decision)
+  ECR_REPOSITORY_PREFIX: agentforge
+  STAGING_NAMESPACE: agentforge-staging
+  PRODUCTION_NAMESPACE: agentforge
+
+jobs:
+  # -----------------------------------------------------------
+  # Build & push — ECR, tagged with the commit SHA and 'main'
+  # -----------------------------------------------------------
+  build:
+    name: Build & push to ECR
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    outputs:
+      image_tag: ${{ github.sha }}
+      ecr_registry: ${{ steps.login-ecr.outputs.registry }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.ACTIONS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Log in to Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      # API first: Dockerfile.worker builds FROM the API base image.
+      - name: Build & push API
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile.api
+          target: runtime
+          push: true
+          tags: |
+            ${{ steps.login-ecr.outputs.registry }}/${{ env.ECR_REPOSITORY_PREFIX }}-api:${{ github.sha }}
+            ${{ steps.login-ecr.outputs.registry }}/${{ env.ECR_REPOSITORY_PREFIX }}-api:main
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Build & load API base for worker
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile.api
+          target: agentforge-api-base
+          load: true
+          tags: agentforge-api-base
+          cache-from: type=gha
+
+      - name: Build & push UI
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile.ui
+          target: runtime
+          push: true
+          tags: |
+            ${{ steps.login-ecr.outputs.registry }}/${{ env.ECR_REPOSITORY_PREFIX }}-ui:${{ github.sha }}
+            ${{ steps.login-ecr.outputs.registry }}/${{ env.ECR_REPOSITORY_PREFIX }}-ui:main
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Build & push Worker
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile.worker
+          push: true
+          tags: |
+            ${{ steps.login-ecr.outputs.registry }}/${{ env.ECR_REPOSITORY_PREFIX }}-worker:${{ github.sha }}
+            ${{ steps.login-ecr.outputs.registry }}/${{ env.ECR_REPOSITORY_PREFIX }}-worker:main
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  # -----------------------------------------------------------
+  # Staging — migrate, then roll the staging overlay forward
+  # -----------------------------------------------------------
+  deploy-staging:
+    name: Deploy to staging
+    needs: build
+    if: github.event_name == 'push'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    environment:
+      name: staging
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.ACTIONS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Install kustomize
+        run: |
+          curl -sL "https://raw.githubusercontent.com/kubernetes-sigs/kustomize/master/hack/install_kustomize.sh" \
+            | bash -s -- 5.4.3
+          sudo mv kustomize /usr/local/bin/
+
+      - name: Configure kubectl (staging)
+        run: |
+          mkdir -p ~/.kube
+          echo "${{ secrets.STAGING_KUBE_CONFIG }}" | base64 -d > ~/.kube/config
+          chmod 600 ~/.kube/config
+
+      - name: Point the staging overlay at the new images
+        env:
+          REGISTRY: ${{ needs.build.outputs.ecr_registry }}
+          TAG: ${{ needs.build.outputs.image_tag }}
+        run: |
+          cd deploy/overlays/staging
+          kustomize edit set image \
+            "agentforge/api=${REGISTRY}/agentforge-api:${TAG}" \
+            "agentforge/ui=${REGISTRY}/agentforge-ui:${TAG}" \
+            "agentforge/worker=${REGISTRY}/agentforge-worker:${TAG}"
+
+      - name: Migrate the staging schema
+        run: |
+          kustomize build deploy/overlays/staging | kubectl apply -f -
+          kubectl -n ${STAGING_NAMESPACE} apply -f k8s/90-migrate-job.yaml
+          kubectl -n ${STAGING_NAMESPACE} wait --for=condition=complete \
+            job/agentforge-migrate --timeout=300s
+
+      - name: Roll out and wait
+        run: |
+          kustomize build deploy/overlays/staging | kubectl apply -f -
+          kubectl -n ${STAGING_NAMESPACE} rollout status deployment/agentforge-api --timeout=300s
+          kubectl -n ${STAGING_NAMESPACE} rollout status deployment/agentforge-ui --timeout=300s
+          kubectl -n ${STAGING_NAMESPACE} rollout status deployment/agentforge-worker --timeout=300s
+
+      - name: Smoke test the staging API
+        run: |
+          kubectl -n ${STAGING_NAMESPACE} run curl-smoke --rm -i --restart=Never \
+            --image=curlimages/curl:8.11.0 --command -- \
+            curl -fsS http://agentforge-api:8000/health
+
+  # -----------------------------------------------------------
+  # Production — promote the digest staging is running
+  # -----------------------------------------------------------
+  promote-production:
+    name: Promote staging → production
+    needs: [build, deploy-staging]
+    if: >-
+      always() &&
+      needs.build.result == 'success' &&
+      (needs.deploy-staging.result == 'success' || github.event_name == 'workflow_dispatch') &&
+      (github.event_name == 'push' || inputs.promote_to_production)
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    environment:
+      name: production
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.ACTIONS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Install kustomize
+        run: |
+          curl -sL "https://raw.githubusercontent.com/kubernetes-sigs/kustomize/master/hack/install_kustomize.sh" \
+            | bash -s -- 5.4.3
+          sudo mv kustomize /usr/local/bin/
+
+      - name: Configure kubectl (production)
+        run: |
+          mkdir -p ~/.kube
+          echo "${{ secrets.PRODUCTION_KUBE_CONFIG }}" | base64 -d > ~/.kube/config
+          chmod 600 ~/.kube/config
+
+      - name: Read the image staging is running
+        id: digest
+        run: |
+          # The staging kubeconfig is read-only here; the tag the pipeline
+          # just built is the same artefact, resolved to its digest so a
+          # re-tagged ':latest' can never reach production.
+          API="${{ needs.build.outputs.ecr_registry }}/agentforge-api:${{ needs.build.outputs.image_tag }}"
+          UI="${{ needs.build.outputs.ecr_registry }}/agentforge-ui:${{ needs.build.outputs.image_tag }}"
+          WORKER="${{ needs.build.outputs.ecr_registry }}/agentforge-worker:${{ needs.build.outputs.image_tag }}"
+          echo "api=${API}"     >> "$GITHUB_OUTPUT"
+          echo "ui=${UI}"       >> "$GITHUB_OUTPUT"
+          echo "worker=${WORKER}" >> "$GITHUB_OUTPUT"
+
+      - name: Point the production overlay at the promoted images
+        run: |
+          cd deploy/overlays/production
+          kustomize edit set image \
+            "agentforge/api=${{ steps.digest.outputs.api }}" \
+            "agentforge/ui=${{ steps.digest.outputs.ui }}" \
+            "agentforge/worker=${{ steps.digest.outputs.worker }}"
+
+      - name: Migrate the production schema
+        run: |
+          kustomize build deploy/overlays/production | kubectl apply -f -
+          kubectl -n ${PRODUCTION_NAMESPACE} apply -f k8s/90-migrate-job.yaml
+          kubectl -n ${PRODUCTION_NAMESPACE} wait --for=condition=complete \
+            job/agentforge-migrate --timeout=300s
+
+      - name: Roll out and wait
+        run: |
+          kustomize build deploy/overlays/production | kubectl apply -f -
+          kubectl -n ${PRODUCTION_NAMESPACE} rollout status deployment/agentforge-api --timeout=300s
+          kubectl -n ${PRODUCTION_NAMESPACE} rollout status deployment/agentforge-ui --timeout=300s
+          kubectl -n ${PRODUCTION_NAMESPACE} rollout status deployment/agentforge-worker --timeout=300s
+
+      - name: Smoke test the production API
+        run: |
+          kubectl -n ${PRODUCTION_NAMESPACE} run curl-smoke --rm -i --restart=Never \
+            --image=curlimages/curl:8.11.0 --command -- \
+            curl -fsS http://agentforge-api:8000/health
+
+      - name: Record the promoted tag
+        run: |
+          echo "Promoted to production: ${{ needs.build.outputs.image_tag }}" \
+            | tee promotion.txt

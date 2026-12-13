@@ -2,6 +2,79 @@
 
 What Euron Code did in this project, newest first. Read before starting a task.
 
+## 2026-12-14 03:05 · In Phase 10, We have created many code components. Create the @internal/QnA/Phase#_Interview_QnA.md file with all possible interview questio
+
+Files: `internal/QnA/Phase10_Interview_QnA.md`
+Commands: `Get-ChildItem "internal\QnA" -Name; $c = Get-Content "internal\QnA\Phase9_Interview_QnA.m…` ok; `$f="internal\QnA\Phase10_Interview_QnA.md"; $c=Get-Content $f; Write-Host "lines: $($c.Co…` ok; `Get-ChildItem "internal\QnA" -Name; Write-Host "---"; Get-Item "internal\QnA\Phase10_Inte…` ok
+Tests: not run in this task
+Reused: nothing (written from scratch)
+Result: end_turn: The file already exists exactly at the named place — no move needed:
+
+## 2026-12-14 03:03 · In Phase 10, We have created many code components. Create a file @internal/Infra_design_evolution/Phase#_Infra_design_evolution.md to explai
+
+Files: `internal/Infra_design_evolution/Phase10_Infra_design_evolution.md`
+Commands: `Get-ChildItem "internal\Infra_design_evolution" -Name` ok; `Write-Host "=== k8s/60-ingress.yaml ==="; Get-Content k8s\60-ingress.yaml | Out-String; W…` ok; `$f = "internal\Infra_design_evolution\Phase10_Infra_design_evolution.md"; $c = Get-Conten…` ok; `Get-ChildItem "internal\Infra_design_evolution" -Name; Write-Host "---"; Get-Item "intern…` ok
+Tests: not run in this task
+Reused: nothing (written from scratch)
+Result: end_turn: The file already exists exactly at the named place — no move needed:
+
+## 2026-12-14 02:59 · In Phase 10, We have created many code components. Create @internal/design_evolution/Phase#_Project_System_Design_Evolution.md file with the
+
+Files: `internal/design_evolution/Phase10_Project_System_Design_Evolution.md`
+Commands: `Get-Content requirements-prod.txt | Out-String; Write-Host "---dockerignore---"; Get-Cont…` ok; `$f = "internal\design_evolution\Phase10_Project_System_Design_Evolution.md"; $c = Get-Con…` ok; `Get-ChildItem internal\design_evolution | Select-Object Name, Length; Write-Host "---"; G…` ok; `Write-Host (Test-Path "internal\design_evolution"); Get-ChildItem "internal" -Name; Get-C…` ok
+Tests: not run in this task
+Reused: nothing (written from scratch)
+Result: end_turn: The file already exists exactly at the named place — no move needed:
+
+## 2026-12-14 02:52 · In Phase 10, We have created many code components. I want to explain this to the recruiters how these are working. Create an easy to underst
+
+Files: `internal/explain_codebase/phase10_explained.md`
+Commands: `Test-Path "internal\explain_codebase\phase10_explained.md"; (Get-Item "internal\explain_c…` ok; `Get-Location; Test-Path "internal/explain_codebase/phase10_explained.md"; Get-ChildItem i…` ok; `Get-Location | Out-String; Write-Host "---"; Get-ChildItem "internal\explain_codebase" | …` ok
+Tests: not run in this task
+Reused: nothing (written from scratch)
+Result: end_turn: The file is exactly where it was asked for — nothing to move.
+
+## 2026-12-14 02:44 · At the end give me the short description what I have to write in the "Add a description" box in the github pull request
+
+Files: `.gitignore`
+Commands: `cd D:/AgentForge; git status --short; Write-Output "---"; git log --oneline -5` ok; `cd D:/AgentForge; python -m pytest tests/test_cloud_deploy.py -q 2>&1 | Select-Object -La…` ok; `cd D:/AgentForge; python -m pytest -q --tb=no 2>&1 | Select-String -Pattern "passed|faile…` ok
+Tests: passing (`cd D:/AgentForge; python -m pytest -q --tb=no 2>&1 | Select…`)
+Reused: nothing (written from scratch)
+Result: end_turn: All verified — no import errors:
+
+## 2026-12-14 02:28 · can you run the application locally?
+
+Files: `.env`
+Commands: `cd D:/AgentForge; if (Test-Path .env) { "ENV EXISTS"; Get-Content .env | ForEach-Object {…` ok; `cd D:/AgentForge; Select-String -Path .env.example,ui\api_client.py -Pattern "STREAMLIT_P…` ok
+Tests: not run in this task
+Reused: nothing (written from scratch)
+Result: budget: ## 1) What is done
+
+## 2026-12-14 02:24 · update @README.md such as Add a new section (e.g. "Testing", "Contributing", "Project Structure") <attached-file path="README.md"> README.md
+
+Files: `README.md`
+Commands: `cd D:/AgentForge; python -m pytest -q --tb=no 2>&1 | Select-String -Pattern "passed|faile…` exit 1
+Tests: FAILING (exit 1) (`cd D:/AgentForge; python -m pytest -q --tb=no 2>&1 | Select…`)
+Reused: nothing (written from scratch)
+Result: end_turn: Done.
+
+## 2026-12-14 02:17 · continue
+
+Files: `k8s/10-configmap.yaml`, `deploy/overlays/staging/patch-configmap.yaml`, `deploy/overlays/production/patch-configmap.yaml`, `deploy/overlays/staging/kustomization.yaml`, `deploy/overlays/production/kustomization.yaml`, `tests/test_cloud_deploy.py`, `deploy/README.md`, `TASKS.md`, `README.md`
+Commands: `cd D:/AgentForge; (Get-Content .github\workflows\deploy.yml -Raw) -replace 'deploy/k8s/ov…` ok; `cd D:/AgentForge; Select-String -Path deploy\k8s\bootstrap\40-deploy.sh -Pattern "overlay…` ok; `cd D:/AgentForge; (Get-Content deploy\k8s\bootstrap\40-deploy.sh -Raw) -replace 'deploy/k…` ok; `cd D:/AgentForge; (Get-Content deploy\k8s\bootstrap\25-secrets.sh -Raw) -replace 'deploy/…` ok; `cd D:/AgentForge; Select-String -Path TASKS.md -Pattern "P10-5" -Context 2,6 | Out-String…` ok; `cd D:/AgentForge; python -m pytest 2>&1 | Select-Object -Last 3; python -m ruff check . 2…` exit 1; `cd D:/AgentForge; python -m pytest tests/test_cloud_deploy.py tests/test_secrets.py tests…` exit 1; `cd D:/AgentForge; Test-Path tests\test_config.py, tests\test_secrets.py, tests\test_cloud…` exit 4294967295; `cd D:/AgentForge; python -m ruff check . 2>&1 | Select-Object -Last 3` ok; `cd D:/AgentForge; Get-ChildItem deploy -Recurse -Name | Select-Object -First 30` ok
+Tests: FAILING (exit 4294967295) (`cd D:/AgentForge; Test-Path tests\test_config.py, tests\tes…`)
+Reused: nothing (written from scratch)
+Result: end_turn: No new generated files need gitignoring — overlays contain only committed YAML, bootstrap scripts are committed, no auto-generated secret files.
+
+## 2026-12-14 02:06 · You have access to all the files in my project root directory. I am following the TASKS.md file for structured development. Go ahead and com
+
+Files: `app/config.py`, `deploy/k8s/overlays/staging/kustomization.yaml`, `deploy/k8s/overlays/production/kustomization.yaml`, `deploy/k8s/overlays/staging/patch-domain.yaml`, `deploy/k8s/overlays/production/patch-domain.yaml`, `deploy/k8s/bootstrap/env.sh`, `deploy/k8s/bootstrap/00-ecr.sh`, `deploy/k8s/bootstrap/10-cluster.sh`, `deploy/k8s/bootstrap/20-database.sh`, `deploy/k8s/bootstrap/25-secrets.sh`, `deploy/k8s/bootstrap/30-ingress.sh`, `deploy/k8s/bootstrap/40-deploy.sh`, `.github/workflows/deploy.yml`, `tests/test_cloud_deploy.py`, `deploy/overlays/staging/kustomization.yaml`, `deploy/overlays/staging/patch-domain.yaml`, `deploy/overlays/production/kustomization.yaml`, `deploy/overlays/production/patch-domain.yaml`, `k8s/10-configmap.yaml`
+Commands: `cd D:/AgentForge; Get-Content deploy/overlays/staging/kustomization.yaml | Select-String …` ok; `cd D:/AgentForge; Get-Content k8s\kustomization.yaml` ok; `cd D:/AgentForge; New-Item -ItemType Directory -Force -Path deploy\overlays\staging, depl…` ok; `cd D:/AgentForge; cmd /c "dir /b /s deploy"` ok; `cd D:/AgentForge; Select-String -Path deploy\overlays\*\kustomization.yaml -Pattern "\.\.…` ok; `cd D:/AgentForge; kubectl kustomize deploy/overlays/staging 2>&1 | Out-String -Width 400` exit 1; `cd D:/AgentForge; Get-Content k8s\kustomization.yaml | Select-String -Pattern "10-configm…` ok; `cd D:/AgentForge; $d="$env:TEMP\kt"; New-Item -ItemType Directory -Force -Path $d\base | …` ok; `cd D:/AgentForge; Copy-Item k8s "$env:TEMP\kt\base2" -Recurse -Force; Remove-Item "$env:T…` exit 1; `cd D:/AgentForge; Copy-Item k8s\10-configmap.yaml "$env:TEMP\kt\base2\10-configmap2.yaml"…` exit 1
+Tests: passing (`cd D:/AgentForge; python -m pytest tests/test_cloud_deploy.…`)
+Reused: nothing (written from scratch)
+Security: 1 new finding(s), e.g. Hard-coded password or secret in tests/test_cloud_deploy.py:175
+Result: stuck: ## What works (files written, checks that passed)
+
 ## 2026-12-14 01:41 · You have access to all the files in my project root directory. I am following the TASKS.md file for structured development. Go ahead and com
 
 Files: `app/secrets.py`, `app/config.py`, `tests/test_secrets.py`, `app/main.py`, `k8s/21-secrets-manager.yaml`, `k8s/20-secret.example.yaml`, `.env.example`, `requirements.txt`, `requirements-prod.txt`, `k8s/kustomization.yaml`, `k8s/README.md`, `TASKS.md`

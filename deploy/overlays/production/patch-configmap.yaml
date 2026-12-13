@@ -1,0 +1,17 @@
+# Strategic-merge patch over the base ConfigMap (k8s/10-configmap.yaml) · P10-5
+# Only the production-specific values differ; everything else inherits from the base.
+# No secrets here — SECRET_PROVIDER=aws + AWS_SECRETS_ARN point at the
+# bundle in AWS Secrets Manager (P10-4).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: agentforge-config
+  namespace: agentforge
+data:
+  LOG_LEVEL: "INFO"
+  CLOUD_PROVIDER: "aws"
+  CLOUD_REGION: "ap-south-1"    # AWS Mumbai (India region)
+  AWS_REGION: "ap-south-1"
+  SECRET_PROVIDER: "aws"
+  AWS_SECRETS_ARN: "arn:aws:secretsmanager:ap-south-1:ACCOUNT_ID:secret:agentforge/app/production-PLACEHOLDER"
+  DATA_RETENTION_DAYS: "365"    # DPDP Act 2025 retention TTL
