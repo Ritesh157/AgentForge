@@ -1,0 +1,53 @@
+# ============================================================
+# AgentForge — staging overlay · P10-5
+#   kubectl apply -k deploy/overlays/staging
+# Smaller footprint than production: 1 replica each, staging DB
+# and staging secrets bundle (agentforge/app/staging), lower
+# resource ceilings so the cluster stays cheap while it is not
+# serving users.
+# ============================================================
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: agentforge-staging
+resources:
+  # Base manifests (P10-2) live in k8s/ at the repo root.
+  - ../../../k8s
+
+labels:
+  # includeSelectors keeps the Deployment/Service label selectors in sync
+  - includeSelectors: true
+    pairs:
+      agentforge.io/env: staging
+
+replicas:
+  - name: agentforge-api
+    count: 1
+  - name: agentforge-ui
+    count: 1
+  - name: agentforge-worker
+    count: 1
+
+patches:
+  # staging-specific ConfigMap values (log level, region, secrets ARN,
+  # short DPDP retention) — strategic merge over the base ConfigMap.
+  # The namespace must match the rendered one (agentforge-staging), not
+  # the base's agentforge.
+  - path: patch-configmap.yaml
+    target:
+      kind: ConfigMap
+      name: agentforge-config
+      namespace: agentforge
+  # staging domain on the ingress
+  - path: patch-domain.yaml
+    target:
+      kind: Ingress
+      name: agentforge
+
+images:
+  - name: agentforge/api
+    newTag: staging
+  - name: agentforge/ui
+    newTag: staging
+  - name: agentforge/worker
+    newTag: staging

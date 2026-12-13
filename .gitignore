@@ -45,6 +45,9 @@ Thumbs.db
 k8s/20-secret.yaml
 k8s/secret.env
 
+# Local dev database (created by uvicorn startup with DATABASE_URL=sqlite:///./dev.db)
+dev.db
+
 # Logs
 *.log
 logs/

@@ -43,6 +43,14 @@ class Settings(BaseSettings):
     # ARN / vault URL / AWS region are plain env vars read in app/secrets.py.
     SECRET_PROVIDER: str = "none"
 
+    # Cloud deployment (P10-5) — which cloud and which region the platform
+    # runs in. The decision (CLAUDE.md): AWS, India region. These are plain,
+    # non-secret values rendered per environment by the kustomize overlays
+    # in deploy/k8s/overlays/{staging,production}/ and exported by the
+    # deploy/k8s/bootstrap scripts.
+    CLOUD_PROVIDER: str = "aws"        # 'aws' (EKS + RDS) or 'azure' (AKS + PostgreSQL)
+    CLOUD_REGION: str = "ap-south-1"   # AWS Mumbai — India region, DPDP Act 2025
+
     model_config = {
         "env_file": ".env",
         "env_file_encoding": "utf-8",

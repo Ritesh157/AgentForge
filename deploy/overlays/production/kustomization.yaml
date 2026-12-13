@@ -1,0 +1,47 @@
+# ============================================================
+# AgentForge — production overlay · P10-5
+#   kubectl apply -k deploy/overlays/production
+# Promotion target: the image tags rendered here are the ones CI/CD
+# promotes from staging (.github/workflows/deploy.yml, the
+# promote-production job). Nothing is edited by hand for a release —
+# the pipeline writes the new tag with `kustomize edit set image`
+# and commits it.
+#
+# Differences from staging: 2 replicas per service (base default),
+# 365-day DPDP retention, the production secrets bundle and the
+# production domain.
+# ============================================================
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: agentforge
+resources:
+  # Base manifests (P10-2) live in k8s/ at the repo root.
+  - ../../../k8s
+
+labels:
+  - includeSelectors: true
+    pairs:
+      agentforge.io/env: production
+
+patches:
+  # production-specific ConfigMap values (log level, region, secrets
+  # ARN, DPDP retention) — strategic merge over the base ConfigMap
+  - path: patch-configmap.yaml
+    target:
+      kind: ConfigMap
+      name: agentforge-config
+      namespace: agentforge
+  # production domain on the ingress
+  - path: patch-domain.yaml
+    target:
+      kind: Ingress
+      name: agentforge
+
+images:
+  - name: agentforge/api
+    newTag: production
+  - name: agentforge/ui
+    newTag: production
+  - name: agentforge/worker
+    newTag: production

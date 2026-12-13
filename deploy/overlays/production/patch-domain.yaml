@@ -1,0 +1,25 @@
+# Ingress host per environment (P10-5). The base manifest (k8s/60-ingress.yaml,
+# P10-2) ships the placeholder host agentforge.example.com; production
+# replaces the whole rules list with the production DNS name. TLS is
+# terminated on the AWS load balancer in front of the ingress controller —
+# see deploy/k8s/README.md.
+- op: replace
+  path: /spec/rules
+  value:
+    - host: agentforge.example.com   # replace with the real production DNS name
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: agentforge-api
+                port:
+                  number: 8000
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: agentforge-ui
+                port:
+                  number: 8501
